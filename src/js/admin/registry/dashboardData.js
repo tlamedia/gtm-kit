@@ -8,9 +8,8 @@
 import { __, sprintf } from '@wordpress/i18n';
 
 import { safeHref } from '../utils/safeUrl';
+import { isOn as on } from '../utils/readBoolean';
 import SettingsService from '../services/SettingsService';
-
-const on = ( value ) => value === true || value === 1 || value === '1';
 
 /**
  * The headline status metric cards, derived from the live settings.
@@ -29,22 +28,25 @@ export const getDashboardMetrics = ( settings ) => {
 	const siteKind = SettingsService.getSiteEnvironment();
 	const withheld =
 		! siteKind.isProduction && ! on( g.load_on_non_production );
+	const injected = !! g.gtm_id && on( g.container_active ) && ! withheld;
+
+	let containerSubtitle = __( 'Not injected', 'gtm-kit' );
+	if ( withheld ) {
+		containerSubtitle = sprintf(
+			/* translators: %s: the kind of site WordPress reports, for example "staging". */
+			__( 'Not loaded while this site is %s', 'gtm-kit' ),
+			siteKind.type
+		);
+	} else if ( injected ) {
+		containerSubtitle = __( 'Injected on all pages', 'gtm-kit' );
+	}
 
 	return [
 		{
 			label: __( 'Container', 'gtm-kit' ),
 			value: g.gtm_id || __( 'Not set', 'gtm-kit' ),
-			badge:
-				g.gtm_id && on( g.container_active ) && ! withheld
-					? 'active'
-					: 'off',
-			subtitle: withheld
-				? sprintf(
-						/* translators: %s: the kind of site WordPress reports, for example "staging". */
-						__( 'Not loaded while this site is %s', 'gtm-kit' ),
-						siteKind.type
-					)
-				: __( 'Injected on all pages', 'gtm-kit' ),
+			badge: injected ? 'active' : 'off',
+			subtitle: containerSubtitle,
 		},
 		{
 			label: __( 'Consent Mode v2', 'gtm-kit' ),

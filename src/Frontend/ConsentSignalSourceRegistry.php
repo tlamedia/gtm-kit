@@ -136,13 +136,13 @@ final class ConsentSignalSourceRegistry {
 			$consent_defaults = apply_filters(
 				'gtmkit_consent_default_state',
 				[
-					'ad_personalization'      => $options->get( 'general', 'gcm_ad_personalization' ) ? 'granted' : 'denied',
-					'ad_storage'              => $options->get( 'general', 'gcm_ad_storage' ) ? 'granted' : 'denied',
-					'ad_user_data'            => $options->get( 'general', 'gcm_ad_user_data' ) ? 'granted' : 'denied',
-					'analytics_storage'       => $options->get( 'general', 'gcm_analytics_storage' ) ? 'granted' : 'denied',
-					'personalization_storage' => $options->get( 'general', 'gcm_personalization_storage' ) ? 'granted' : 'denied',
-					'functionality_storage'   => $options->get( 'general', 'gcm_functionality_storage' ) ? 'granted' : 'denied',
-					'security_storage'        => $options->get( 'general', 'gcm_security_storage' ) ? 'granted' : 'denied',
+					'ad_personalization'      => Options::read_boolean( $options->get( 'general', 'gcm_ad_personalization' ) ) === true ? 'granted' : 'denied',
+					'ad_storage'              => Options::read_boolean( $options->get( 'general', 'gcm_ad_storage' ) ) === true ? 'granted' : 'denied',
+					'ad_user_data'            => Options::read_boolean( $options->get( 'general', 'gcm_ad_user_data' ) ) === true ? 'granted' : 'denied',
+					'analytics_storage'       => Options::read_boolean( $options->get( 'general', 'gcm_analytics_storage' ) ) === true ? 'granted' : 'denied',
+					'personalization_storage' => Options::read_boolean( $options->get( 'general', 'gcm_personalization_storage' ) ) === true ? 'granted' : 'denied',
+					'functionality_storage'   => Options::read_boolean( $options->get( 'general', 'gcm_functionality_storage' ) ) === true ? 'granted' : 'denied',
+					'security_storage'        => Options::read_boolean( $options->get( 'general', 'gcm_security_storage' ) ) === true ? 'granted' : 'denied',
 				]
 			);
 
@@ -155,7 +155,7 @@ final class ConsentSignalSourceRegistry {
 			'is_active'    => static function () use ( $options ): bool {
 				return (bool) apply_filters(
 					'gtmkit_consent_default_settings_enabled',
-					(bool) $options->get( 'general', 'gcm_default_settings' )
+					Options::to_boolean( $options->get( 'general', 'gcm_default_settings' ) )
 				);
 			},
 			'read'         => $read,

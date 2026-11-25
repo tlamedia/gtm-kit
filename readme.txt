@@ -4,7 +4,7 @@ Donate link: https://github.com/tlamedia/gtm-kit
 Tags: google tag manager, gtm, woocommerce, analytics, ga4
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 2.24.0
+Stable tag: 2.25.0-rc2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -142,6 +142,25 @@ Stape privacy policy: https://stape.io/privacy-notice
 
 == Changelog ==
 
+= 2.25.0 =
+
+Release date: 2026-12-01
+
+Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm-kit-2-25/).
+
+#### New:
+* GTM Kit now tells you when your CDN or host adds its own Google tag loader for your container, as Cloudflare's Google tag gateway does.
+
+#### Bugfixes:
+* Saving the settings no longer fails because of a switch stored in an older format, such as "on" or "yes", and such a switch no longer locks the WooCommerce settings or shows the wrong state. GTM Kit converts it and saves, converts such switches once when you update, and a refused save now names each setting the way the settings screen shows it.
+* Dismissing a GTM Kit notice now sticks. Viewing your site or the dashboard while logged in no longer clears your notices, which made the Dismiss button stop working.
+* A switch saved as text such as "false" by another tool, for example WP-CLI, is now read as off everywhere, the Google tag gateway included. Before, it acted as on until the settings were next saved.
+* Uninstalling GTM Kit now removes all of its data, including the review prompt state and any leftover locks from settings changes.
+* The dashboard no longer says GTM Kit is sending data to your container when it may not be, and the Container card reads "Not injected" when the container is switched off or not set.
+
+#### Other:
+* Add-ons can now show their own cards on the GTM Kit dashboard.
+
 = 2.24.0 =
 
 Release date: 2026-11-10
@@ -188,23 +207,6 @@ Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm
 
 #### Other:
 * The event deferral warning in the settings, shown when GTM Kit cannot see a consent state, now names the two fixes that work with a consent banner running inside Google Tag Manager: the GTM Kit consent bridge tag in the container, or a consent plugin that supports the WP Consent API. It no longer suggests turning on Consent Mode.
-
-= 2.22.0 =
-
-Release date: 2026-10-13
-
-Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm-kit-2-22/).
-
-#### New:
-* Consent set by a consent platform that runs inside Google Tag Manager can now reach GTM Kit's purchase consent check through GTM Kit's consent bridge template, which you can add to your container from the Template Assistant. The template reports the visitor's consent state to GTM Kit through Google Tag Manager's documented template interfaces.
-* System data you share with GTM Kit support now includes the installed versions of GTM Kit Premium and the GTM Kit Woo Add-On, so support can see which build a site runs. The anonymised site data is unchanged.
-
-#### Bugfixes:
-* Product variations loaded over admin-ajax, which some themes use instead of the WooCommerce variation form, now carry the tax-resolved price GTM Kit adds to every variation, so the variation events those themes send report the same price as the rest of the data layer.
-
-#### Other:
-* Add-ons can now add data stored on a cart line or an order line to the items of the cart, checkout and purchase events through two new filters that receive the WooCommerce line next to the item.
-* The cart tracking for WooCommerce blocks now keeps the last reported cart in one shared place (window.gtmkit.wc.cartSnapshot), so a cart change another script has already recorded there is not reported again by the block tracking.
 
 = Earlier versions =
 For the changelog of earlier versions, please refer to [the changelog on gtmkit.com](https://gtmkit.com/changelog/).

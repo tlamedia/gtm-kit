@@ -505,7 +505,7 @@ final class SiteHealth {
 
 		$fields['consent_mode_defaults'] = [
 			'label' => __( 'Consent Mode defaults', 'gtm-kit' ),
-			'value' => $this->options->get( 'general', 'gcm_default_settings' )
+			'value' => Options::to_boolean( $this->options->get( 'general', 'gcm_default_settings' ) )
 				? __( 'Enabled', 'gtm-kit' )
 				: __( 'Disabled', 'gtm-kit' ),
 		];
@@ -571,7 +571,7 @@ final class SiteHealth {
 	 */
 	private function get_container_output_label(): string {
 
-		if ( ! $this->options->get( 'general', 'container_active' ) ) {
+		if ( ! Options::to_boolean( $this->options->get( 'general', 'container_active' ) ) ) {
 			return __( 'No', 'gtm-kit' );
 		}
 
@@ -679,7 +679,7 @@ final class SiteHealth {
 	public function test_container(): array {
 
 		$gtm_id        = (string) $this->options->get( 'general', 'gtm_id' );
-		$option_active = (bool) $this->options->get( 'general', 'container_active' );
+		$option_active = Options::to_boolean( $this->options->get( 'general', 'container_active' ) );
 		$filter_active = (bool) apply_filters( 'gtmkit_container_active', true );
 
 		$settings_link = $this->action_link(
@@ -794,7 +794,7 @@ final class SiteHealth {
 	 */
 	public function test_consent(): array {
 
-		$defaults = (bool) $this->options->get( 'general', 'gcm_default_settings' );
+		$defaults = Options::to_boolean( $this->options->get( 'general', 'gcm_default_settings' ) );
 		$cmp      = CMPDetection::detect_active_cmp();
 		$cmp_name = CMPDetection::get_display_name( $cmp );
 

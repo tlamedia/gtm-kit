@@ -76,7 +76,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 	 */
 	public function enqueue_scripts(): void {
 
-		if ( $this->options->get( 'integrations', 'edd_dequeue_script' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'edd_dequeue_script' ) ) ) {
 			return;
 		}
 
@@ -98,7 +98,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 	 */
 	public function get_global_settings( array $global_settings ): array {
 
-		$global_settings['edd']['use_sku']                    = (bool) $this->options->get( 'integrations', 'edd_use_sku' );
+		$global_settings['edd']['use_sku']                    = Options::to_boolean( $this->options->get( 'integrations', 'edd_use_sku' ) );
 		$global_settings['edd']['add_payment_info']['config'] = (int) $this->options->get( 'integrations', 'edd_payment_info' );
 		$global_settings['edd']['text']                       = [
 			'payment-method-not-found' => __( 'Payment method not found', 'gtm-kit' ),
@@ -169,7 +169,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 			return $data_layer;
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'product-page';
 		}
 
@@ -193,7 +193,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 	 */
 	public function get_datalayer_content_product_category( array $data_layer ): array {
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'product-category';
 		}
 
@@ -209,7 +209,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 	 */
 	public function get_datalayer_content_product_tag( array $data_layer ): array {
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'product-tag';
 		}
 
@@ -224,7 +224,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 	 * @return array<string, mixed> The datalayer content
 	 */
 	public function get_datalayer_content_checkout( array $data_layer ): array {
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'checkout';
 		}
 
@@ -275,11 +275,11 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 			return $data_layer;
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'order-received';
 		}
 
-		if ( $this->options->get( 'integrations', 'edd_exclude_tax' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'edd_exclude_tax' ) ) ) {
 			$order_value = $order->total - $order->tax;
 		} else {
 			$order_value = $order->total;
@@ -321,7 +321,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 			'items'          => $order_items,
 		];
 
-		if ( $this->options->get( 'integrations', 'edd_include_customer_data' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'edd_include_customer_data' ) ) ) {
 			$data_layer = $this->include_customer_data( $data_layer, $order );
 		}
 
@@ -387,7 +387,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 	 */
 	public function get_item_data( EDD_Download $download, array $options = [], array $additional_item_attributes = [], string $event_context = '' ): array {
 
-		if ( $this->options->get( 'integrations', 'edd_use_sku' ) && edd_use_skus() ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'edd_use_sku' ) ) && edd_use_skus() ) {
 			$item_id = ( $download->get_sku() === '-' ) ? $download->get_ID() : $download->get_sku();
 		} else {
 			$item_id = $download->get_ID();

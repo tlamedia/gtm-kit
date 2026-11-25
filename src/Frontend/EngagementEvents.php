@@ -85,16 +85,16 @@ class EngagementEvents {
 	public static function register( Options $options, ?callable $cookie_writer = null ): self {
 		$instance = new self( $options, $cookie_writer );
 
-		if ( $options->get( 'general', 'engagement_event_login_enabled' ) ) {
+		if ( Options::to_boolean( $options->get( 'general', 'engagement_event_login_enabled' ) ) ) {
 			add_action( 'wp_login', [ $instance, 'on_login' ], 10, 2 );
 		}
 
-		if ( $options->get( 'general', 'engagement_event_signup_enabled' ) ) {
+		if ( Options::to_boolean( $options->get( 'general', 'engagement_event_signup_enabled' ) ) ) {
 			add_action( 'user_register', [ $instance, 'on_user_register' ], 10, 1 );
 			add_action( 'woocommerce_created_customer', [ $instance, 'on_woocommerce_created_customer' ], 99, 1 );
 		}
 
-		if ( $options->get( 'general', 'engagement_event_search_enabled' ) ) {
+		if ( Options::to_boolean( $options->get( 'general', 'engagement_event_search_enabled' ) ) ) {
 			add_filter( 'body_class', [ $instance, 'filter_body_class' ], 10, 1 );
 			// Priority 1 so the marker lands before any integration that
 			// adds content via `wp_body_open` and reads `document.body`.

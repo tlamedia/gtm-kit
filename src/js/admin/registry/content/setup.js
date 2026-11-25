@@ -99,6 +99,16 @@ export const SETUP_CONTENT = {
 		],
 	},
 
+	'setup/google-tag-gateway': {
+		inline: [
+			{
+				type: 'component',
+				order: 20,
+				component: 'cdn-gateway-status',
+			},
+		],
+	},
+
 	'setup/sgtm': {
 		inline: [
 			{

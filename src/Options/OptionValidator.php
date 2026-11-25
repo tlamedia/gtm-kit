@@ -92,8 +92,8 @@ final class OptionValidator {
 			}
 		}
 
-		// Handle boolean coercion (accept 1/0 and 'true'/'false', which the save coerces to booleans).
-		if ( $expected_type === 'boolean' && ( is_bool( $value ) || in_array( $value, [ 1, 0, '1', '0', 'true', 'false' ], true ) ) ) {
+		// Accept every value with a readable boolean meaning, which the save coerces to that boolean.
+		if ( $expected_type === 'boolean' && null !== Options::read_boolean( $value ) ) {
 			return ValidationResult::valid();
 		}
 
@@ -116,6 +116,67 @@ final class OptionValidator {
 			),
 			'type_mismatch'
 		);
+	}
+
+	/**
+	 * Repair the values a save carries unchanged from the stored settings.
+	 *
+	 * The settings screen sends every stored value of a group back with each
+	 * save, so a value stored with the wrong type would block every save
+	 * although the user never touched it, and a toggle cannot send it back in
+	 * any other shape. Such a value is repaired instead of refused. A value
+	 * that differs from the stored one is left for validation to judge.
+	 *
+	 * @param array<string, mixed> $options Options by group.
+	 * @return array<string, mixed> The options, with untouched values of the wrong type repaired.
+	 */
+	public function repair_stored_values( array $options ): array {
+		foreach ( $options as $group => $keys ) {
+			if ( ! is_array( $keys ) ) {
+				continue;
+			}
+
+			foreach ( $keys as $key => $value ) {
+				$schema = OptionSchema::get_option_schema( (string) $group, (string) $key );
+
+				if ( ! isset( $schema['type'] )
+					|| $this->validate_type( $value, (string) $schema['type'], (string) $key )->is_valid()
+					|| ! OptionSchema::is_stored_value( (string) $group, (string) $key, $value ) ) {
+					continue;
+				}
+
+				$options[ $group ][ $key ] = $this->normalise( (string) $group, (string) $key, $value );
+			}
+		}
+
+		return $options;
+	}
+
+	/**
+	 * The value a setting is stored as once its type is put right.
+	 *
+	 * A boolean with a readable meaning becomes that boolean, and one without
+	 * becomes the setting's default. A value of any other type is kept when
+	 * its type is valid and replaced by the default when it is not. A setting
+	 * with no declared type is kept as it is.
+	 *
+	 * @param string $group Option group.
+	 * @param string $key Option key.
+	 * @param mixed  $value The stored or submitted value.
+	 * @return mixed
+	 */
+	public function normalise( string $group, string $key, $value ) {
+		$schema = OptionSchema::get_option_schema( $group, $key );
+
+		if ( ! isset( $schema['type'] ) ) {
+			return $value;
+		}
+
+		if ( 'boolean' === $schema['type'] ) {
+			return Options::read_boolean( $value ) ?? Options::to_boolean( $schema['default'] ?? false );
+		}
+
+		return $this->validate_type( $value, (string) $schema['type'], $key )->is_valid() ? $value : ( $schema['default'] ?? null );
 	}
 
 	/**

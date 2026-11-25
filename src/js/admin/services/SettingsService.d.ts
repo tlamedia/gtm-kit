@@ -298,6 +298,20 @@ declare class SettingsService {
 	/**
 	 * Get the loader Stape issued for this site, as the frontend uses it.
 	 */
+	/**
+	 * Get the Google tag gateway finding and what the browser check needs.
+	 */
+	getCdnGateway(): {
+		finding: {
+			found: boolean;
+			path: string;
+			container: string;
+			cdn: string;
+		} | null;
+		checkDue: boolean;
+		scanUrl: string;
+	};
+
 	getSgtmLoader(): { source: string; region: string; fetchedAt: number };
 
 	/**

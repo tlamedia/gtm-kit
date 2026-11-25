@@ -586,14 +586,15 @@ final class OptionSchema {
 	 * settings screen sends every stored value back with each save, so a
 	 * rule that refuses a value saved before the rule existed would refuse
 	 * every save. Rules for settings that existed without one let the stored
-	 * value through and apply to new values only.
+	 * value through and apply to new values only. A save repairs a stored
+	 * value of the wrong type for the same reason, instead of refusing it.
 	 *
 	 * @param string $group Option group.
 	 * @param string $key Option key.
 	 * @param mixed  $value Value to compare.
 	 * @return bool
 	 */
-	private static function is_stored_value( string $group, string $key, $value ): bool {
+	public static function is_stored_value( string $group, string $key, $value ): bool {
 		$stored = get_option( Options::OPTION_NAME, [] );
 
 		return is_array( $stored )

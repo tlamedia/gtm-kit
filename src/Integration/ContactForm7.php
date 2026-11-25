@@ -95,7 +95,7 @@ final class ContactForm7 extends AbstractIntegration {
 		// payload override so the second push fires alongside the
 		// existing `gtmkit.CF7MailSent` event without requiring a
 		// second `wpcf7mailsent` listener.
-		$generate_lead_enabled = (bool) $this->options->get( 'general', 'engagement_event_generate_lead_enabled' );
+		$generate_lead_enabled = Options::to_boolean( $this->options->get( 'general', 'engagement_event_generate_lead_enabled' ) );
 
 		/**
 		 * Extra fields merged into the `generate_lead` payload. Sites

@@ -158,7 +158,7 @@ final class WooCommerce extends AbstractEcommerce {
 			}
 		);
 
-		if ( $options->get( 'integrations', 'woocommerce_custom_order_received_page_enabled' ) ) {
+		if ( Options::to_boolean( $options->get( 'integrations', 'woocommerce_custom_order_received_page_enabled' ) ) ) {
 			add_filter( 'woocommerce_is_order_received_page', [ self::$instance, 'is_custom_order_received_page' ] );
 		}
 
@@ -216,7 +216,7 @@ final class WooCommerce extends AbstractEcommerce {
 	 */
 	public function enqueue_scripts(): void {
 
-		if ( $this->options->get( 'integrations', 'woocommerce_dequeue_script' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_dequeue_script' ) ) ) {
 			return;
 		}
 
@@ -245,7 +245,7 @@ final class WooCommerce extends AbstractEcommerce {
 	 */
 	public function get_global_settings( array $global_settings ): array {
 
-		$global_settings['wc']['use_sku']                     = (bool) $this->options->get( 'integrations', 'woocommerce_use_sku' );
+		$global_settings['wc']['use_sku']                     = Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_use_sku' ) );
 		$global_settings['wc']['pid_prefix']                  = $this->prefix_item_id();
 		$global_settings['wc']['add_shipping_info']['config'] = (int) $this->options->get( 'integrations', 'woocommerce_shipping_info' );
 		$global_settings['wc']['add_payment_info']['config']  = (int) $this->options->get( 'integrations', 'woocommerce_payment_info' );
@@ -364,11 +364,11 @@ final class WooCommerce extends AbstractEcommerce {
 			$data_layer = $this->get_datalayer_content_cart( $data_layer );
 		}
 
-		if ( $this->options->get( 'integrations', 'woocommerce_include_permalink_structure' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_include_permalink_structure' ) ) ) {
 			$data_layer = $this->get_permalink_structure_property( $data_layer );
 		}
 
-		if ( $this->options->get( 'integrations', 'woocommerce_include_pages' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_include_pages' ) ) ) {
 			$data_layer = $this->get_pages_property( $data_layer );
 		}
 
@@ -390,7 +390,7 @@ final class WooCommerce extends AbstractEcommerce {
 			return $data_layer;
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'product-page';
 		}
 
@@ -420,7 +420,7 @@ final class WooCommerce extends AbstractEcommerce {
 	 */
 	public function get_datalayer_content_product_category( array $data_layer ): array {
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'product-category';
 		}
 
@@ -436,7 +436,7 @@ final class WooCommerce extends AbstractEcommerce {
 	 */
 	public function get_datalayer_content_product_tag( array $data_layer ): array {
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'product-tag';
 		}
 
@@ -455,7 +455,7 @@ final class WooCommerce extends AbstractEcommerce {
 		$exclude_tax = $this->tax_resolver->resolve_tax_mode();
 		$cart_value  = $this->tax_resolver->resolve_cart_total( WC()->cart, $exclude_tax );
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'cart';
 		}
 
@@ -478,7 +478,7 @@ final class WooCommerce extends AbstractEcommerce {
 	 */
 	public function get_datalayer_content_checkout( array $data_layer ): array {
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'checkout';
 		}
 
@@ -550,13 +550,13 @@ final class WooCommerce extends AbstractEcommerce {
 				$data_layer['debug'] = 'order-already-tracked';
 			}
 
-			if ( $this->options->get( 'general', 'debug_log' ) ) {
+			if ( Options::to_boolean( $this->options->get( 'general', 'debug_log' ) ) ) {
 				$logger = wc_get_logger();
 				$logger->info( 'Order already tracked: ' . $order->get_id(), [ 'source' => 'gtmkit-order-already-tracked' ] );
 			}
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$data_layer['pageType'] = 'order-received';
 		}
 
@@ -564,7 +564,7 @@ final class WooCommerce extends AbstractEcommerce {
 
 		$data_layer = $this->get_purchase_event( $order, $data_layer );
 
-		if ( $this->options->get( 'integrations', 'woocommerce_include_customer_data' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_include_customer_data' ) ) ) {
 			$data_layer = $this->include_customer_data( $data_layer, $order, $order_value );
 		}
 
@@ -657,7 +657,7 @@ final class WooCommerce extends AbstractEcommerce {
 		$order_value = $this->tax_resolver->resolve_order_total( $order, $exclude_tax );
 
 		$shipping_total = (float) $order->get_shipping_total();
-		if ( $this->options->get( 'integrations', 'woocommerce_exclude_shipping' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_exclude_shipping' ) ) ) {
 			$order_value -= $shipping_total;
 		}
 
@@ -679,7 +679,7 @@ final class WooCommerce extends AbstractEcommerce {
 
 		$data_layer['ecommerce']['items'] = $this->get_order_items( $order );
 
-		if ( $this->options->get( 'general', 'debug_log' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'debug_log' ) ) ) {
 			$logger = wc_get_logger();
 			$logger->info( wc_print_r( $data_layer, true ), [ 'source' => 'gtmkit-purchase' ] );
 		}
@@ -855,7 +855,7 @@ final class WooCommerce extends AbstractEcommerce {
 	 * @return string The prefixed item ID.
 	 */
 	private function get_item_id( WC_Product $product ): string {
-		if ( $this->options->get( 'integrations', 'woocommerce_use_sku' ) && $product->get_sku() ) {
+		if ( Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_use_sku' ) ) && $product->get_sku() ) {
 			return $this->prefix_item_id( $product->get_sku() );
 		}
 

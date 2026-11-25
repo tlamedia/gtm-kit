@@ -1,4 +1,4 @@
-		window.gtmkit_settings = {"datalayer_name":"dataLayer","console_log":""};
+		window.gtmkit_settings = {"datalayer_name":"dataLayer","console_log":false};
 		window.gtmkit_data = {};
 		window.dataLayer = window.dataLayer || [];
 		window.gtmkit = window.gtmkit || {};
@@ -13,7 +13,7 @@
 				'functionality_storage': 'denied',
 				'security_storage': 'denied'
 			});
-								} else if ( window.gtmkit_settings.console_log === 'on' ) {
+								} else if ( window.gtmkit_settings.console_log === true || window.gtmkit_settings.console_log === 'on' ) {
 			console.warn('GTM Kit: gtag is already defined')
 		}
 		window.gtmkit.consent = {

@@ -26,6 +26,13 @@ use WP_Error;
  * browser, so an absent container is reported as "not found in the response",
  * never as "not loading". That distinction is what the third result state,
  * `inconclusive`, and the deliberately narrow wording exist for.
+ *
+ * A CDN can vary the page on the request's `Accept` header, adding a Google
+ * tag gateway loader only for requests that accept HTML, so the scan asks for
+ * the page the way a browser does. Where the server cannot reach the CDN at
+ * all, because it resolves its own name internally, the settings app makes
+ * the same request from the browser and posts the page back; only the
+ * gateway finding derived from it is kept.
  */
 final class SnippetScan {
 
@@ -39,6 +46,23 @@ final class SnippetScan {
 	 * @var string
 	 */
 	public const OPTION = 'gtmkit_snippet_scan';
+
+	/**
+	 * The standalone option holding the gateway finding of the last browser check.
+	 *
+	 * Never autoloaded, and never holding the page itself: only the finding
+	 * derived from it and when it was made.
+	 *
+	 * @var string
+	 */
+	public const BROWSER_CHECK_OPTION = 'gtmkit_cdn_gateway_check';
+
+	/**
+	 * The largest page the browser check accepts, in bytes.
+	 *
+	 * @var int
+	 */
+	public const BROWSER_CHECK_MAX_BYTES = 2097152;
 
 	/**
 	 * The scheduled event that performs the scan.
@@ -215,6 +239,13 @@ final class SnippetScan {
 			'name'    => 'Google for WooCommerce',
 		],
 	];
+
+	/**
+	 * The `Accept` header a browser sends for a page.
+	 *
+	 * @var string
+	 */
+	private const ACCEPT_HTML = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
 
 	/**
 	 * Seconds to wait for the sample page.
@@ -395,6 +426,10 @@ final class SnippetScan {
 				// No cookies and no cache-busting argument: the scan must see
 				// what an anonymous visitor receives, full-page cache and all.
 				'cookies'     => [],
+				// Asked for the way a browser asks for a page, because an edge
+				// that varies the response on this header serves visitors a
+				// different page than it serves a bare request.
+				'headers'     => [ 'Accept' => self::ACCEPT_HTML ],
 			]
 		);
 
@@ -435,7 +470,8 @@ final class SnippetScan {
 				$status,
 				$final_url,
 				$implementations,
-				$this->analyse_duplicates( $implementations, $body )
+				$this->analyse_duplicates( $implementations, $body ),
+				$this->analyse_gateway( $implementations )
 			);
 		}
 
@@ -577,10 +613,11 @@ final class SnippetScan {
 	 * @param string                           $final_url The URL after redirects.
 	 * @param array<int, array<string, mixed>> $implementations The identified implementations.
 	 * @param array<string, mixed>|null        $duplicate The duplicate finding, or null for none.
+	 * @param array<string, mixed>|null        $gateway The gateway finding, or null for none.
 	 *
 	 * @return array<string, mixed>
 	 */
-	private function build_result( string $url, string $state, string $reason, int $status = 0, string $final_url = '', array $implementations = [], ?array $duplicate = null ): array {
+	private function build_result( string $url, string $state, string $reason, int $status = 0, string $final_url = '', array $implementations = [], ?array $duplicate = null, ?array $gateway = null ): array {
 
 		return [
 			'schema'           => self::SCHEMA_VERSION,
@@ -594,7 +631,65 @@ final class SnippetScan {
 			'container_output' => $this->container_output_is_on(),
 			'cmp'              => CMPDetection::detect_active_cmp(),
 			'duplicate'        => $duplicate ?? self::no_duplicate(),
+			'gateway'          => $gateway ?? self::no_gateway(),
 		];
+	}
+
+	/**
+	 * The gateway finding of a page that carries no loader from a CDN or host.
+	 *
+	 * @return array{found: bool, path: string, container: string, cdn: string}
+	 */
+	private static function no_gateway(): array {
+
+		return [
+			'found'     => false,
+			'path'      => '',
+			'container' => '',
+			'cdn'       => '',
+		];
+	}
+
+	/**
+	 * Find a loader a CDN or host added for this site's own container.
+	 *
+	 * A gateway loader for some other container is not this finding: it is a
+	 * second container, and {@see self::analyse_duplicates()} reports it so.
+	 *
+	 * @param array<int, array<string, mixed>> $implementations The identified implementations.
+	 *
+	 * @return array{found: bool, path: string, container: string, cdn: string}
+	 */
+	private function analyse_gateway( array $implementations ): array {
+
+		foreach ( $implementations as $implementation ) {
+			if ( $this->is_own_gateway_loader( $implementation ) ) {
+				return [
+					'found'     => true,
+					'path'      => (string) ( $implementation['path'] ?? '' ),
+					'container' => strtoupper( (string) $implementation['container'] ),
+					'cdn'       => (string) ( $implementation['cdn'] ?? '' ),
+				];
+			}
+		}
+
+		return self::no_gateway();
+	}
+
+	/**
+	 * Whether an implementation is a CDN or host gateway loader for this site's container.
+	 *
+	 * @param array<string, mixed> $implementation An identified implementation.
+	 *
+	 * @return bool
+	 */
+	private function is_own_gateway_loader( array $implementation ): bool {
+
+		$own = (string) $this->options->get( 'general', 'gtm_id' );
+
+		return SnippetScanDetector::is_gateway_loader( $implementation )
+			&& $own !== ''
+			&& strcasecmp( (string) $implementation['container'], $own ) === 0;
 	}
 
 	/**
@@ -622,7 +717,11 @@ final class SnippetScan {
 	 *
 	 * Only script elements and inline bootstraps count as loads. The noscript
 	 * iframe is the fallback of an implementation that is already counted,
-	 * and a bare container ID is not loaded by anything.
+	 * and a bare container ID is not loaded by anything. A loader a CDN or
+	 * host adds for this site's own container is reported as a finding of
+	 * its own, not as a second load: the container starts from whichever
+	 * loader runs first. Its container still counts, so a different
+	 * container beside it is reported as a second container.
 	 *
 	 * @param array<int, array<string, mixed>> $implementations The identified implementations.
 	 * @param string                           $body The response body, for naming a culprit.
@@ -637,6 +736,16 @@ final class SnippetScan {
 
 		foreach ( $implementations as $implementation ) {
 			if ( ! SnippetScanDetector::counts_as_load( $implementation ) ) {
+				continue;
+			}
+
+			// The gateway's container is running on the page, so a different
+			// container beside it is a second container. Its load is not
+			// counted, so GTM Kit's loader for the same container is not
+			// reported as the container loading twice.
+			if ( $this->is_own_gateway_loader( $implementation ) ) {
+				$container                = strtoupper( (string) $implementation['container'] );
+				$containers[ $container ] = $container;
 				continue;
 			}
 
@@ -738,7 +847,7 @@ final class SnippetScan {
 			return false;
 		}
 
-		return (bool) $this->options->get( 'general', 'container_active' )
+		return Options::to_boolean( $this->options->get( 'general', 'container_active' ) )
 			&& (bool) apply_filters( 'gtmkit_container_active', true )
 			&& (string) $this->options->get( 'general', 'gtm_id' ) !== '';
 	}
@@ -802,6 +911,175 @@ final class SnippetScan {
 		}
 
 		return (string) $result['duplicate']['type'] !== '';
+	}
+
+	/**
+	 * Whether a CDN or host adds its own loader for this site's container.
+	 *
+	 * Three-valued like {@see self::has_container()}. Answered from the daily
+	 * scan and the latest browser check together: present when either found
+	 * the loader, absent when the latest of each that settled the question
+	 * did not, and `null` while neither has.
+	 *
+	 * @return bool|null True or false when settled, null otherwise.
+	 */
+	public function has_cdn_gateway(): ?bool {
+
+		$finding = $this->get_cdn_gateway();
+
+		return ( $finding === null ) ? null : $finding['found'];
+	}
+
+	/**
+	 * The gateway finding, from the daily scan and the latest browser check together.
+	 *
+	 * @return array{found: bool, path: string, container: string, cdn: string}|null The finding, or null while neither has settled it.
+	 */
+	public function get_cdn_gateway(): ?array {
+
+		$daily   = null;
+		$browser = null;
+		$result  = $this->get_result();
+
+		if ( $result !== null && $result['state'] !== self::STATE_INCONCLUSIVE ) {
+			// A result stored before the finding existed carries no key, and
+			// reads as not found.
+			$daily = self::normalise_gateway( $result['gateway'] ?? null );
+		}
+
+		$check = $this->get_browser_check();
+
+		if ( $check !== null ) {
+			$browser = $check['gateway'];
+		}
+
+		foreach ( [ $browser, $daily ] as $finding ) {
+			if ( $finding !== null && $finding['found'] ) {
+				return $finding;
+			}
+		}
+
+		return ( $daily === null && $browser === null ) ? null : self::no_gateway();
+	}
+
+	/**
+	 * Analyse a page the settings app fetched in the browser, and keep the gateway finding.
+	 *
+	 * The page goes through the same detector and analysis as the daily scan.
+	 * Only the derived finding and a timestamp are stored; the page itself is
+	 * discarded.
+	 *
+	 * @param string $html The page as the browser received it.
+	 *
+	 * @return array{found: bool, path: string, container: string, cdn: string}|null The finding, or null when the page is not HTML and nothing was stored.
+	 */
+	public function record_browser_check( string $html ): ?array {
+
+		if ( strlen( $html ) > self::BROWSER_CHECK_MAX_BYTES || ! $this->looks_like_html( $html, '' ) ) {
+			return null;
+		}
+
+		$finding = $this->analyse_gateway( SnippetScanDetector::detect( $html, $this->get_own_output_fingerprint() ) );
+
+		update_option(
+			self::BROWSER_CHECK_OPTION,
+			[
+				'checked_at' => time(),
+				'gateway'    => $finding,
+			],
+			false
+		);
+
+		return $finding;
+	}
+
+	/**
+	 * The stored result of the latest browser check.
+	 *
+	 * @return array{checked_at: int, gateway: array{found: bool, path: string, container: string, cdn: string}}|null The check, or null when none is stored.
+	 */
+	public function get_browser_check(): ?array {
+
+		$stored = get_option( self::BROWSER_CHECK_OPTION );
+
+		if ( ! is_array( $stored ) || ! isset( $stored['checked_at'] ) ) {
+			return null;
+		}
+
+		$gateway = self::normalise_gateway( $stored['gateway'] ?? null );
+
+		return [
+			'checked_at' => (int) $stored['checked_at'],
+			'gateway'    => $gateway,
+		];
+	}
+
+	/**
+	 * Whether the settings app should run the browser check now.
+	 *
+	 * At most once a day: the check is due when none is stored or the stored
+	 * one is more than a day old. It is also due when the stored check found
+	 * a loader and a later daily scan settled without one. The daily scan may
+	 * not see a loader the browser does, so it cannot clear that finding on
+	 * its own, but the loader may also be gone, and only the browser can tell
+	 * which. Without this, a loader that was switched off would be reported
+	 * for up to a day after the daily scan stopped seeing it.
+	 *
+	 * @return bool
+	 */
+	public function is_browser_check_due(): bool {
+
+		$check = $this->get_browser_check();
+
+		if ( $check === null || ( time() - $check['checked_at'] ) > DAY_IN_SECONDS ) {
+			return true;
+		}
+
+		if ( ! $check['gateway']['found'] ) {
+			return false;
+		}
+
+		$result = $this->get_result();
+
+		return $result !== null
+			&& $result['state'] !== self::STATE_INCONCLUSIVE
+			&& (int) ( $result['scanned_at'] ?? 0 ) > $check['checked_at']
+			&& ! self::normalise_gateway( $result['gateway'] ?? null )['found'];
+	}
+
+	/**
+	 * What the settings app needs to run the browser check and report the finding.
+	 *
+	 * @return array{finding: array{found: bool, path: string, container: string, cdn: string}|null, checkDue: bool, scanUrl: string}
+	 */
+	public function get_cdn_gateway_client_state(): array {
+
+		return [
+			'finding'  => $this->get_cdn_gateway(),
+			'checkDue' => $this->is_browser_check_due(),
+			'scanUrl'  => $this->get_scan_url(),
+		];
+	}
+
+	/**
+	 * Read a stored gateway finding defensively.
+	 *
+	 * @param mixed $stored The stored finding.
+	 *
+	 * @return array{found: bool, path: string, container: string, cdn: string}
+	 */
+	private static function normalise_gateway( $stored ): array {
+
+		if ( ! is_array( $stored ) || empty( $stored['found'] ) ) {
+			return self::no_gateway();
+		}
+
+		return [
+			'found'     => true,
+			'path'      => (string) ( $stored['path'] ?? '' ),
+			'container' => (string) ( $stored['container'] ?? '' ),
+			'cdn'       => (string) ( $stored['cdn'] ?? '' ),
+		];
 	}
 
 	/**

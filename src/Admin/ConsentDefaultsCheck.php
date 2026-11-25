@@ -80,7 +80,7 @@ final class ConsentDefaultsCheck {
 	 * @return bool
 	 */
 	public function are_defaults_on(): bool {
-		return (bool) $this->options->get( 'general', 'gcm_default_settings' );
+		return Options::to_boolean( $this->options->get( 'general', 'gcm_default_settings' ) );
 	}
 
 	/**
@@ -126,7 +126,7 @@ final class ConsentDefaultsCheck {
 			return 'granted' === $state['analytics_storage'];
 		}
 
-		return (bool) $this->options->get( 'general', 'gcm_analytics_storage' );
+		return Options::to_boolean( $this->options->get( 'general', 'gcm_analytics_storage' ) );
 	}
 
 	/**

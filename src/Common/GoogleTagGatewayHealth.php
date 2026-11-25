@@ -175,7 +175,7 @@ final class GoogleTagGatewayHealth {
 	 */
 	public function schedule_daily_event(): void {
 
-		if ( (bool) $this->options->get( 'general', 'google_tag_gateway' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'google_tag_gateway' ) ) ) {
 			self::schedule();
 		}
 	}
@@ -230,7 +230,7 @@ final class GoogleTagGatewayHealth {
 	 */
 	public function run_scheduled_check(): void {
 
-		if ( ! (bool) $this->options->get( 'general', 'google_tag_gateway' ) ) {
+		if ( ! Options::to_boolean( $this->options->get( 'general', 'google_tag_gateway' ) ) ) {
 			self::clear_scheduled_event();
 
 			return;

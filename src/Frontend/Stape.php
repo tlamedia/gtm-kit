@@ -78,7 +78,7 @@ final class Stape {
 			return;
 		}
 
-		if ( ! $this->options->get( 'general', 'sgtm_cookie_keeper' ) ) {
+		if ( ! Options::to_boolean( $this->options->get( 'general', 'sgtm_cookie_keeper' ) ) ) {
 			if ( ! empty( $_COOKIE[ self::COOKIE_KEEPER_NAME ] ) ) {
 				$this->delete_cookie();
 			}

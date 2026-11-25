@@ -50,9 +50,9 @@ final class UserData {
 	 */
 	public function get_datalayer_content( array $datalayer ): array {
 
-		$include_logged_in = $this->options->get( 'general', 'datalayer_logged_in' );
-		$include_user_id   = $this->options->get( 'general', 'datalayer_user_id' );
-		$include_user_role = $this->options->get( 'general', 'datalayer_user_role' );
+		$include_logged_in = Options::to_boolean( $this->options->get( 'general', 'datalayer_logged_in' ) );
+		$include_user_id   = Options::to_boolean( $this->options->get( 'general', 'datalayer_user_id' ) );
+		$include_user_role = Options::to_boolean( $this->options->get( 'general', 'datalayer_user_role' ) );
 
 		$current_user_id = 0;
 		if ( $include_logged_in || $include_user_id || $include_user_role ) {

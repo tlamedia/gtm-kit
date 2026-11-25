@@ -169,7 +169,7 @@ final class AutomaticUpdates {
 	 * @return void
 	 */
 	public function activation_sync(): void {
-		$enabled = $this->options->get( 'misc', 'auto_update' );
+		$enabled = Options::to_boolean( $this->options->get( 'misc', 'auto_update' ) );
 		if ( ! $enabled ) {
 			return;
 		}
