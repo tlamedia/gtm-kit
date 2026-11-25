@@ -56,7 +56,7 @@ final class Analytics {
 	public static function register( Options $options, Util $util ): void {
 		self::$instance = new Analytics( $options, $util );
 
-		if ( $options->get( 'general', 'analytics_active' ) ) {
+		if ( Options::to_boolean( $options->get( 'general', 'analytics_active' ) ) ) {
 			add_action( 'init', [ self::$instance, 'schedule_daily_event' ] );
 			add_action( 'gtmkit_send_anonymous_data', [ self::$instance, 'send_anonymous_data' ] );
 		}

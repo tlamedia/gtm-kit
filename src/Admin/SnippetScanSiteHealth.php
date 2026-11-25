@@ -147,7 +147,7 @@ final class SnippetScanSiteHealth {
 				'good',
 				'<p>' . sprintf(
 					/* translators: %s is the scanned URL, as a link. */
-					esc_html__( 'A request for %s returned a page with one tracking implementation in it.', 'gtm-kit' ),
+					esc_html__( 'A request for %s returned a page that loads tracking, with no duplicate tracking in it.', 'gtm-kit' ),
 					$this->scanned_url_link( $result )
 				) . '</p>'
 				. '<p>' . esc_html__( 'Whether the tags inside your container then fire as intended is a wider question than this check answers.', 'gtm-kit' ) . '</p>',

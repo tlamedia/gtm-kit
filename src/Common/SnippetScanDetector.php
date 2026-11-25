@@ -23,6 +23,13 @@ use TLA_Media\GTM_Kit\Frontend\Stape;
  * that are hardest to debug by hand. Where a loader carries no container ID at
  * all, the inline bootstrap that pushes `gtm.start` and creates the script
  * element is the signal, and the loader URL is corroboration.
+ *
+ * A CDN that offers Google's tag gateway can add a loader of its own to the
+ * page on the way to the visitor: a bootstrap that loads the container from a
+ * path on the site's own origin, next to a `google_tags_first_party` push
+ * naming the container. That loader is marked as a gateway loader, so the
+ * engine can report it as what it is rather than as a second copy of the
+ * site's tracking.
  */
 final class SnippetScanDetector {
 
@@ -68,6 +75,20 @@ final class SnippetScanDetector {
 	 * @var string
 	 */
 	public const SOURCE_LITERAL = 'literal';
+
+	/**
+	 * A CDN whose gateway loader can be named from the evidence in the page.
+	 *
+	 * @var string
+	 */
+	public const CDN_CLOUDFLARE = 'cloudflare';
+
+	/**
+	 * The developer id Cloudflare's gateway loader sets, and nothing else does.
+	 *
+	 * @var string
+	 */
+	private const CLOUDFLARE_DEVELOPER_ID = 'developer_id.dY2E1Nz';
 
 	/**
 	 * The implementation carries GTM Kit's own container or loader.
@@ -137,6 +158,17 @@ final class SnippetScanDetector {
 		$source = isset( $implementation['source'] ) ? (string) $implementation['source'] : '';
 
 		return $source === self::SOURCE_SCRIPT || $source === self::SOURCE_INLINE;
+	}
+
+	/**
+	 * Whether an implementation is a gateway loader a CDN or host added to the page.
+	 *
+	 * @param array<string, mixed> $implementation An entry from {@see self::detect()}.
+	 *
+	 * @return bool
+	 */
+	public static function is_gateway_loader( array $implementation ): bool {
+		return ! empty( $implementation['gateway'] );
 	}
 
 	/**
@@ -255,21 +287,90 @@ final class SnippetScanDetector {
 			return $found;
 		}
 
+		$first_party = self::first_party_container( $matches[1] );
+
 		foreach ( $matches[1] as $code ) {
 			if ( ! self::is_bootstrap( $code ) ) {
 				continue;
 			}
 
-			$found[] = [
+			$implementation = [
 				'type'      => self::TYPE_GTM,
 				'source'    => self::SOURCE_INLINE,
 				'container' => self::container_from_text( $code ),
 				'host'      => self::host_from_text( $code ),
 				'weak'      => false,
 			];
+
+			$path = ( $first_party !== '' ) ? self::gateway_path( $code ) : '';
+
+			if ( $path !== '' ) {
+				$implementation['gateway'] = true;
+				$implementation['path']    = $path;
+				$implementation['cdn']     = ( stripos( $code, self::CLOUDFLARE_DEVELOPER_ID ) !== false ) ? self::CDN_CLOUDFLARE : '';
+
+				if ( $implementation['container'] === '' ) {
+					$implementation['container'] = $first_party;
+				}
+			}
+
+			$found[] = $implementation;
 		}
 
 		return $found;
+	}
+
+	/**
+	 * Find the container a `google_tags_first_party` push names.
+	 *
+	 * Google's tag gateway announces the container it serves this way, in an
+	 * inline script of its own beside the loader.
+	 *
+	 * @param array<int, string> $scripts The contents of every inline script.
+	 *
+	 * @return string The container ID, or an empty string.
+	 */
+	private static function first_party_container( array $scripts ): string {
+
+		foreach ( $scripts as $code ) {
+			if ( stripos( $code, 'google_tags_first_party' ) === false ) {
+				continue;
+			}
+
+			$container = self::container_from_text( $code );
+
+			if ( $container !== '' ) {
+				return $container;
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * The same-origin path a bootstrap loads its script from, when it is a gateway's.
+	 *
+	 * Only a root-relative path qualifies: a loader on Google's host or on the
+	 * configured server-side domain is written as an absolute URL, and GTM
+	 * Kit's own gateway address is ruled out by name.
+	 *
+	 * @param string $code The script contents.
+	 *
+	 * @return string The path, or an empty string.
+	 */
+	private static function gateway_path( string $code ): string {
+
+		if ( preg_match( '~\.src\s*=\s*([\'"])(/(?!/)[^\'"]*)\1~', $code, $matches ) !== 1 ) {
+			return '';
+		}
+
+		$path = $matches[2];
+
+		if ( stripos( $path, GoogleTagGateway::PROXY_RELATIVE_PATH ) !== false ) {
+			return '';
+		}
+
+		return $path;
 	}
 
 	/**
@@ -387,6 +488,12 @@ final class SnippetScanDetector {
 
 		$container = (string) $implementation['container'];
 		$host      = (string) $implementation['host'];
+
+		// Whatever container it serves, a loader the CDN or host added was not
+		// printed by GTM Kit.
+		if ( self::is_gateway_loader( $implementation ) ) {
+			return self::OWNER_FOREIGN;
+		}
 
 		if ( $own['container'] !== '' && $container !== '' ) {
 			return ( strcasecmp( $container, $own['container'] ) === 0 ) ? self::OWNER_GTMKIT : self::OWNER_FOREIGN;

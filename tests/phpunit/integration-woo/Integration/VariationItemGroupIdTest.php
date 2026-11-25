@@ -140,6 +140,38 @@ final class VariationItemGroupIdTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * SKU mode stored as text reads the same in PHP and in the browser settings,
+	 * so the browser's variation events and PHP's events use the same id.
+	 *
+	 * @dataProvider sku_mode_text_values
+	 *
+	 * @param string $stored  The stored value.
+	 * @param bool   $use_sku Whether it means SKU mode.
+	 */
+	public function test_sku_mode_stored_as_text_agrees_with_the_browser( string $stored, bool $use_sku ): void {
+		$this->option_overrides['integrations.woocommerce_use_sku'] = $stored;
+
+		$item    = $this->item( $this->variation );
+		$browser = WooCommerce::instance()->get_global_settings( [] );
+
+		$this->assertSame( $use_sku, $browser['wc']['use_sku'] );
+		$this->assertSame( $use_sku ? 'VARIATION-SKU' : (string) $this->variation->get_id(), $item['item_id'] );
+	}
+
+	/**
+	 * Stored SKU mode values and what each means.
+	 *
+	 * @return array<string, array{string, bool}>
+	 */
+	public function sku_mode_text_values(): array {
+		return [
+			'off text'   => [ 'off', false ],
+			'false text' => [ 'false', false ],
+			'on text'    => [ 'on', true ],
+		];
+	}
+
+	/**
 	 * The item id prefix applies to the parent id too.
 	 */
 	public function test_prefix_applies_to_the_parent_id(): void {

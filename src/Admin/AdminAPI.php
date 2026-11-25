@@ -8,6 +8,7 @@
 namespace TLA_Media\GTM_Kit\Admin;
 
 use TLA_Media\GTM_Kit\Common\GoogleTagGatewayHealth;
+use TLA_Media\GTM_Kit\Common\SnippetScan;
 use TLA_Media\GTM_Kit\Common\StapeLoader;
 use TLA_Media\GTM_Kit\Common\StapeLoaderClient;
 use TLA_Media\GTM_Kit\Common\SupportSync;
@@ -125,6 +126,45 @@ final class AdminAPI {
 				'callback' => [ $this, 'paste_sgtm_loader' ],
 			]
 		);
+
+		$this->util->rest_api_server->register_rest_route(
+			'/cdn-gateway-check',
+			[
+				'methods'  => 'POST',
+				'callback' => [ $this, 'check_cdn_gateway' ],
+			]
+		);
+	}
+
+	/**
+	 * Analyse a page the settings app fetched in the browser for a CDN gateway loader.
+	 *
+	 * The page arrives as the raw request body. It is checked by the same
+	 * detector as the daily scan and then discarded: only the derived finding
+	 * is stored. An oversized or non-HTML
+	 * page is refused and nothing is stored.
+	 *
+	 * @param \WP_REST_Request $request The request.
+	 *
+	 * @return \WP_REST_Response|WP_Error
+	 */
+	public function check_cdn_gateway( \WP_REST_Request $request ) {
+
+		// The page is the raw request body, not a JSON field, so the settings
+		// app and this route measure the same bytes against the same limit.
+		// Escaping a page as JSON can make it far longer than the page itself.
+		$html = $request->get_body();
+		$scan = new SnippetScan( $this->options );
+
+		if ( strlen( $html ) > SnippetScan::BROWSER_CHECK_MAX_BYTES ) {
+			return new WP_Error( 'gtmkit_page_too_large', 'The page is too large to check.', [ 'status' => 413 ] );
+		}
+
+		if ( $scan->record_browser_check( $html ) === null ) {
+			return new WP_Error( 'gtmkit_not_a_page', 'The response is not an HTML page.', [ 'status' => 422 ] );
+		}
+
+		return self::envelope( true, $scan->get_cdn_gateway_client_state() );
 	}
 
 	/**
@@ -385,6 +425,12 @@ final class AdminAPI {
 						// loader again.
 						if ( $notification_action && $notification_id === StapeLoaderNotice::NOTIFICATION_ID ) {
 							StapeLoaderNotice::dismiss();
+						}
+
+						// The CDN gateway notice keeps its own record too,
+						// cleared once the loader is no longer found.
+						if ( $notification_action && $notification_id === CdnGatewayNotice::NOTIFICATION_ID ) {
+							CdnGatewayNotice::dismiss();
 						}
 						break;
 					case 'restore':

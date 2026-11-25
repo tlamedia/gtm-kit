@@ -28,6 +28,7 @@ class ComposerStaticInit12fa396dcd6fc263a33fd78c6d8551b8
         'TLA_Media\\GTM_Kit\\Admin\\AdminAPI' => __DIR__ . '/../..' . '/src/Admin/AdminAPI.php',
         'TLA_Media\\GTM_Kit\\Admin\\Analytics' => __DIR__ . '/../..' . '/src/Admin/Analytics.php',
         'TLA_Media\\GTM_Kit\\Admin\\AssetsTrait' => __DIR__ . '/../..' . '/src/Admin/AssetsTrait.php',
+        'TLA_Media\\GTM_Kit\\Admin\\CdnGatewayNotice' => __DIR__ . '/../..' . '/src/Admin/CdnGatewayNotice.php',
         'TLA_Media\\GTM_Kit\\Admin\\CommandPalette' => __DIR__ . '/../..' . '/src/Admin/CommandPalette.php',
         'TLA_Media\\GTM_Kit\\Admin\\ConsentDefaultsCheck' => __DIR__ . '/../..' . '/src/Admin/ConsentDefaultsCheck.php',
         'TLA_Media\\GTM_Kit\\Admin\\GeneralOptionsPage' => __DIR__ . '/../..' . '/src/Admin/GeneralOptionsPage.php',

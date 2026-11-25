@@ -69,7 +69,8 @@ const handleApiFetch = async (
 		) {
 			throw new ValidationError(
 				error.message || 'Validation failed',
-				error.data?.params
+				error.data?.params,
+				error.code ?? null
 			);
 		}
 
@@ -123,6 +124,25 @@ export const refreshSgtmLoader = () =>
 
 export const pasteSgtmLoader = ( code ) =>
 	handleApiFetch( 'gtmkit/v1/sgtm-loader-paste', 'POST', { code }, true );
+
+/**
+ * Post the page the browser check fetched, for the server to analyse.
+ *
+ * Calls api-fetch directly rather than through the shared error handling:
+ * the check is silent, so a failure is neither logged nor reported.
+ *
+ * @param {string} html The page.
+ * @return {Promise<Object>} The response envelope.
+ */
+export const postCdnGatewayCheck = ( html ) =>
+	apiFetch( {
+		path: 'gtmkit/v1/cdn-gateway-check',
+		method: 'POST',
+		// The page itself, not JSON: escaping can make it far longer than
+		// the page, and the server limits the body to the page's size.
+		headers: { 'Content-Type': 'text/html; charset=UTF-8' },
+		body: html,
+	} );
 
 export const sendSystemData = ( data ) =>
 	handleApiFetch( 'gtmkit/v1/send-support-data', 'POST', data, true );

@@ -76,4 +76,5 @@ export const EVIDENCE = {
 		'https://gtmkit.com/documentation/subscription-renewals-missing-from-analytics/',
 	testWithoutOrders:
 		'https://gtmkit.com/documentation/test-your-tracking-without-real-orders/',
+	googleTagGateway: 'https://gtmkit.com/documentation/google-tag-gateway/',
 };

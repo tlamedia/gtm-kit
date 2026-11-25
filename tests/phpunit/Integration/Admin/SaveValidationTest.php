@@ -95,7 +95,7 @@ final class SaveValidationTest extends WP_UnitTestCase {
 		$error = $this->save(
 			[
 				'gtm_id'      => 'not-a-container',
-				'console_log' => 'on',
+				'console_log' => 'maybe',
 			]
 		)->as_error();
 
@@ -285,13 +285,16 @@ final class SaveValidationTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Cookie Keeper is a switch: a string boolean is saved as a boolean and
-	 * anything else is refused.
+	 * Cookie Keeper is a switch: a readable string boolean is saved as a
+	 * boolean and anything else is refused.
 	 */
 	public function test_cookie_keeper_is_a_boolean(): void {
 		$this->assertSame( 200, $this->save( [ 'sgtm_cookie_keeper' => 'true' ] )->get_status() );
 		$this->assertTrue( get_option( Options::OPTION_NAME )['general']['sgtm_cookie_keeper'] );
 
-		$this->assertSame( 400, $this->save( [ 'sgtm_cookie_keeper' => 'yes' ] )->get_status() );
+		$this->assertSame( 200, $this->save( [ 'sgtm_cookie_keeper' => 'no' ] )->get_status() );
+		$this->assertFalse( get_option( Options::OPTION_NAME )['general']['sgtm_cookie_keeper'] );
+
+		$this->assertSame( 400, $this->save( [ 'sgtm_cookie_keeper' => 'maybe' ] )->get_status() );
 	}
 }

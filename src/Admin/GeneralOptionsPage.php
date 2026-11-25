@@ -10,6 +10,7 @@ namespace TLA_Media\GTM_Kit\Admin;
 use TLA_Media\GTM_Kit\Common\Conditionals\PremiumConditional;
 use TLA_Media\GTM_Kit\Common\Conditionals\PremiumPluginConditional;
 use TLA_Media\GTM_Kit\Common\SiteEnvironment;
+use TLA_Media\GTM_Kit\Common\SnippetScan;
 use TLA_Media\GTM_Kit\Common\StapeLoader;
 use TLA_Media\GTM_Kit\Common\SupportSync;
 use TLA_Media\GTM_Kit\Common\Util;
@@ -164,6 +165,7 @@ final class GeneralOptionsPage extends AbstractOptionsPage {
 			'site_data'          => $this->util->get_site_data( $this->options->get_all_raw() ),
 			'siteEnvironment'    => $this->get_site_environment_state(),
 			'sgtmLoader'         => ( new StapeLoader( $this->options ) )->get_client_state(),
+			'cdnGateway'         => ( new SnippetScan( $this->options ) )->get_cdn_gateway_client_state(),
 			'supportSync'        => $support_sync->get_client_state(),
 			// Premium only: the export goes to the support team by email, and
 			// a free user's route to help is the public forum, where this

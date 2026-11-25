@@ -18,6 +18,7 @@ import { SettingsDataContext } from '../../context/SettingsDataContext';
 import { useFeatureFlags } from '../../hooks/useFeatureFlags';
 import SettingsService from '../../services/SettingsService';
 import { safeHref } from '../../utils/safeUrl';
+import { isOn } from '../../utils/readBoolean';
 
 /**
  * Whether an integration is active: its plugin is installed and active and the
@@ -34,7 +35,7 @@ export const isIntegrationActive = ( settings, plugin, option ) => {
 		return false;
 	}
 	const value = settings?.integrations?.[ option ];
-	return value === '1' || value === true || value === 1;
+	return isOn( value );
 };
 
 /**

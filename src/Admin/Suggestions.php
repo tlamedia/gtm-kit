@@ -203,7 +203,7 @@ final class Suggestions {
 
 		$notification_id = 'gtmkit-auto-update';
 
-		if ( $this->options->get( 'misc', 'auto_update' ) === true || ( defined( 'AUTOMATIC_UPDATER_DISABLED' ) && AUTOMATIC_UPDATER_DISABLED ) ) {
+		if ( Options::to_boolean( $this->options->get( 'misc', 'auto_update' ) ) || ( defined( 'AUTOMATIC_UPDATER_DISABLED' ) && AUTOMATIC_UPDATER_DISABLED ) ) {
 			$this->notifications_handler->remove_notification_by_id( $notification_id );
 			return;
 		}
@@ -271,7 +271,7 @@ final class Suggestions {
 
 		$notification_id = 'gtmkit-container-injection';
 
-		$container_active = ( $this->options->get( 'general', 'container_active' ) && apply_filters( 'gtmkit_container_active', true ) );
+		$container_active = ( Options::to_boolean( $this->options->get( 'general', 'container_active' ) ) && apply_filters( 'gtmkit_container_active', true ) );
 		$gtm_id           = $this->options->get( 'general', 'gtm_id' );
 
 		if ( ( $container_active && $gtm_id ) || SiteEnvironment::get_type() === 'local' ) {
@@ -296,7 +296,7 @@ final class Suggestions {
 
 		$notification_id = 'gtmkit-duplicate-tracking';
 
-		$container_active = ( $this->options->get( 'general', 'container_active' ) && apply_filters( 'gtmkit_container_active', true ) );
+		$container_active = ( Options::to_boolean( $this->options->get( 'general', 'container_active' ) ) && apply_filters( 'gtmkit_container_active', true ) );
 		$result           = $this->snippet_scan->get_result();
 
 		if (
@@ -322,8 +322,8 @@ final class Suggestions {
 
 		$notification_id = 'gtmkit-log-active';
 
-		$console_log = $this->options->get( 'general', 'console_log' );
-		$debug_og    = $this->options->get( 'general', 'debug_log' );
+		$console_log = Options::to_boolean( $this->options->get( 'general', 'console_log' ) );
+		$debug_og    = Options::to_boolean( $this->options->get( 'general', 'debug_log' ) );
 
 		if ( ( ! $console_log && ! $debug_og ) || SiteEnvironment::get_type() === 'local' ) {
 			$this->notifications_handler->remove_notification_by_id( $notification_id );
@@ -346,7 +346,7 @@ final class Suggestions {
 		if ( ! (
 			( new WooCommerceConditional() )->is_met() &&
 			! ( new PremiumConditional() )->is_met() &&
-			! $this->options->get( 'misc', 'gf_wishlist' ) === true )
+			! Options::to_boolean( $this->options->get( 'misc', 'gf_wishlist' ) ) )
 		) {
 			$this->notifications_handler->remove_notification_by_id( $notification_id );
 			return;
@@ -448,7 +448,7 @@ final class Suggestions {
 		if ( ! (
 			( new WooCommerceConditional() )->is_met() &&
 			! ( new PremiumConditional() )->is_met() &&
-			$this->options->get( 'misc', 'gf_wishlist' ) === true )
+			Options::to_boolean( $this->options->get( 'misc', 'gf_wishlist' ) ) )
 		) {
 			$this->notifications_handler->remove_notification_by_id( $notification_id );
 			return;
@@ -585,7 +585,7 @@ final class Suggestions {
 				// events, and the notice counts its products out loud, so it
 				// stays away until there is something to count.
 				return ( new WooCommerceConditional() )->is_met()
-					&& ! $this->options->get( 'integrations', 'woocommerce_integration' )
+					&& ! Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_integration' ) )
 					&& $this->get_published_product_count() > 0;
 
 			case self::UPGRADE_NOTICE_SERVER_SIDE:
@@ -595,7 +595,7 @@ final class Suggestions {
 					&& $this->get_tagging_server_domain() !== '';
 
 			case self::UPGRADE_NOTICE_CONTAINER_ONLY:
-				return (bool) $this->options->get( 'general', 'just_the_container' );
+				return Options::to_boolean( $this->options->get( 'general', 'just_the_container' ) );
 
 			default:
 				return false;
