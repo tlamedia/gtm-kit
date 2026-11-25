@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: GTM Kit 2.24.0\n"
+"Project-Id-Version: GTM Kit 2.25.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gtm-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-06T10:23:08+00:00\n"
+"POT-Creation-Date: 2026-11-25T17:16:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gtm-kit\n"
@@ -37,16 +37,16 @@ msgstr ""
 msgid "Google Tag Manager implementation focusing on flexibility and pagespeed."
 msgstr ""
 
-#: inc/main.php:113
+#: inc/main.php:114
 msgid "Go to GTM Kit Settings page"
 msgstr ""
 
-#: inc/main.php:114
+#: inc/main.php:115
 msgid "Settings"
 msgstr ""
 
 #. translators: %s is GTM Kit Add-On.
-#: inc/main.php:132
+#: inc/main.php:133
 #, php-format
 msgid "Required by %s"
 msgstr ""
@@ -361,24 +361,46 @@ msgstr ""
 msgid "The plugin is installed and activated"
 msgstr ""
 
-#: src/Admin/AdminAPI.php:245
+#: src/Admin/AdminAPI.php:288
 msgid "The support ticket was not found. Please check that you have entered the correct ticket."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:273
+#: src/Admin/AdminAPI.php:316
 msgid "Your site could not reach the GTM Kit support server, so your system data was not sent."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:287
+#: src/Admin/AdminAPI.php:330
 msgid "Thank you! We have received the data."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:295
+#: src/Admin/AdminAPI.php:338
 msgid "This support ticket is closed. If you still need to share your system data, ask the support team for a new ticket."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:421
+#: src/Admin/AdminAPI.php:470
 msgid "Invalid input data."
+msgstr ""
+
+#. translators: %s is a Google Tag Manager container ID, for example GTM-ABC1234.
+#: src/Admin/CdnGatewayNotice.php:180
+#, php-format
+msgid "Cloudflare adds its own loader for your Google Tag Manager container %s to your pages, next to the one GTM Kit prints. Your container starts from Cloudflare's loader."
+msgstr ""
+
+#. translators: %s is a Google Tag Manager container ID, for example GTM-ABC1234.
+#: src/Admin/CdnGatewayNotice.php:186
+#, php-format
+msgid "Your CDN or host adds its own loader for your Google Tag Manager container %s to your pages, next to the one GTM Kit prints. Your container starts from that loader."
+msgstr ""
+
+#: src/Admin/CdnGatewayNotice.php:193
+#: assets/admin/settings.js:52
+#: src/js/admin/registry/blocks/components.js:311
+msgid "Read what this means"
+msgstr ""
+
+#: src/Admin/CdnGatewayNotice.php:197
+msgid "Google tag gateway:"
 msgstr ""
 
 #. translators: %s: The name of a GTM Kit settings section or tool, e.g. "Dashboard".
@@ -388,89 +410,101 @@ msgid "GTM Kit: %s"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:105
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:59
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
+#: assets/admin/settings.js:60
+#: assets/admin/settings.js:66
 #: src/js/admin/app/shell/DashboardPage.js:343
-#: src/js/admin/app/shell/ShellApp.js:135
+#: src/js/admin/app/shell/DashboardSlot.js:27
+#: src/js/admin/app/shell/ShellApp.js:143
 #: src/js/admin/registry/capabilities.js:30
 msgid "Dashboard"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:106
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:149
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:157
 #: src/js/admin/registry/capabilities.js:37
 msgid "Setup"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:107
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:160
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:168
 #: src/js/admin/registry/capabilities.js:56
 msgid "GTM Templates"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:108
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:176
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:184
 #: src/js/admin/registry/capabilities.js:63
 msgid "Events & data layer"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:109
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:188
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:196
 #: src/js/admin/registry/capabilities.js:85
 msgid "Commerce"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:110
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:200
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:208
 #: src/js/admin/registry/capabilities.js:107
 msgid "Consent & privacy"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:111
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:212
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:220
 #: src/js/admin/registry/capabilities.js:130
 msgid "Tools"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:112
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:59
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:60
+#: assets/admin/settings.js:66
 #: src/js/admin/app/shell/IntegrationConfig.js:31
 #: src/js/admin/app/shell/IntegrationsHub.js:95
-#: src/js/admin/app/shell/ShellApp.js:223
+#: src/js/admin/app/shell/ShellApp.js:231
 #: src/js/admin/registry/capabilities.js:149
 msgid "Integrations"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:113
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:63
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:64
+#: assets/admin/settings.js:66
 #: src/js/admin/app/shell/LicensePage.js:343
-#: src/js/admin/app/shell/ShellApp.js:269
+#: src/js/admin/app/shell/ShellApp.js:277
 #: src/js/admin/registry/capabilities.js:162
 msgid "License"
 msgstr ""
 
 #: src/Admin/CommandPalette.php:114
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:64
 #: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:282
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:290
 #: src/js/admin/app/shell/SupportPage.js:294
 #: src/js/admin/registry/capabilities.js:168
 msgid "Support"
@@ -491,11 +525,11 @@ msgstr ""
 msgid "No consent platform was found on this site, so nothing will grant the categories these defaults deny. Visitors will be measured without cookies until something does."
 msgstr ""
 
-#: src/Admin/GeneralOptionsPage.php:105
+#: src/Admin/GeneralOptionsPage.php:106
 msgid "General"
 msgstr ""
 
-#: src/Admin/GeneralOptionsPage.php:114
+#: src/Admin/GeneralOptionsPage.php:115
 msgid "General Settings"
 msgstr ""
 
@@ -617,6 +651,7 @@ msgid "Set page type in datalayer:"
 msgstr ""
 
 #: src/Admin/MetaBox.php:90
+#: assets/admin/434.js:1
 #: assets/admin/473.js:1
 #: assets/admin/settings.js:1
 #: src/js/admin/app/pages-wizard/essential-settings.js:44
@@ -729,8 +764,8 @@ msgid "The GTM Kit configuration of this site. Copy this section into a support 
 msgstr ""
 
 #: src/Admin/SiteHealth.php:442
-#: assets/admin/settings.js:57
-#: src/js/admin/registry/dashboardData.js:36
+#: assets/admin/settings.js:59
+#: src/js/admin/registry/dashboardData.js:47
 msgid "Not set"
 msgstr ""
 
@@ -902,6 +937,7 @@ msgid "Weak block"
 msgstr ""
 
 #: src/Admin/SiteHealth.php:636
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
 #: src/js/admin/registry/fields/consent.js:45
 msgid "Strong block"
@@ -929,6 +965,7 @@ msgid "The data layer is still built, so you can see what a live site would send
 msgstr ""
 
 #: src/Admin/SiteHealth.php:707
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
 #: src/js/admin/registry/fields/setup.js:47
 msgid "Load the container on staging and test sites"
@@ -975,6 +1012,7 @@ msgid "Container %1$s is saved, but the %2$s setting is switched off, so GTM Kit
 msgstr ""
 
 #: src/Admin/SiteHealth.php:749
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
 #: src/js/admin/registry/fields/setup.js:32
 msgid "Inject Container Code"
@@ -1083,7 +1121,7 @@ msgid "Read why the defaults must run before the container"
 msgstr ""
 
 #: src/Admin/SiteHealth.php:969
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:66
 #: src/js/admin/app/shell/ReviewAsk.js:67
 msgid "(opens in a new tab)"
 msgstr ""
@@ -1107,7 +1145,7 @@ msgstr ""
 #. translators: %s is the scanned URL, as a link.
 #: src/Admin/SnippetScanSiteHealth.php:150
 #, php-format
-msgid "A request for %s returned a page with one tracking implementation in it."
+msgid "A request for %s returned a page that loads tracking, with no duplicate tracking in it."
 msgstr ""
 
 #: src/Admin/SnippetScanSiteHealth.php:153
@@ -1414,6 +1452,7 @@ msgid "Breaking change:"
 msgstr ""
 
 #: src/Admin/Suggestions.php:967
+#: assets/admin/434.js:1
 #: assets/admin/896.js:1
 #: assets/admin/settings.js:1
 #: src/js/admin/app/pages-wizard/automatic-updates.js:28
@@ -1661,42 +1700,42 @@ msgstr ""
 msgid "GTM Kit data."
 msgstr ""
 
-#: src/Options/SettingsWriter.php:239
+#: src/Options/SettingsWriter.php:241
 msgid "Your changes were not saved, because the Google tag gateway cannot be switched on while a custom server-side tagging domain is set. Clear the domain or leave the gateway off, then save again."
 msgstr ""
 
-#: src/Options/SettingsWriter.php:242
+#: src/Options/SettingsWriter.php:244
 msgid "Your changes were not saved, because the Google tag gateway cannot be switched on: your server could not connect to the gateway service. Some hosts block outgoing connections. Ask your host to allow outgoing HTTPS connections, or leave the gateway off, then save again."
 msgstr ""
 
-#: src/Options/SettingsWriter.php:245
+#: src/Options/SettingsWriter.php:247
 msgid "Your changes were not saved, because the Google tag gateway cannot be switched on: the address that serves the Google tag from your own domain did not serve your container. Check that the container is published in Google Tag Manager, and that your host, firewall or security plugin does not block this address, or leave the gateway off, then save again."
 msgstr ""
 
 #. translators: 1: the name of a setting, 2: why its value was rejected.
-#: src/Options/SettingsWriter.php:350
+#: src/Options/SettingsWriter.php:352
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
 #. translators: 1: a number of settings, 2: the settings, each with the reason its value was rejected.
-#: src/Options/SettingsWriter.php:360
+#: src/Options/SettingsWriter.php:362
 #, php-format
 msgid "Your changes were not saved, because %1$d setting has a value GTM Kit cannot accept: %2$s. Correct it and save again."
 msgid_plural "Your changes were not saved, because %1$d settings have values GTM Kit cannot accept: %2$s. Correct them and save again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Options/SettingsWriter.php:385
+#: src/Options/SettingsWriter.php:387
 msgid "wrong type of value"
 msgstr ""
 
-#: src/Options/SettingsWriter.php:386
+#: src/Options/SettingsWriter.php:388
 msgid "value not accepted"
 msgstr ""
 
 #. translators: %d is a number of settings.
-#: src/Options/SettingsWriter.php:400
+#: src/Options/SettingsWriter.php:402
 #, php-format
 msgid "Your changes were sent, but %d setting still reads back with its old value. Your site uses a persistent object cache, which is most likely serving an outdated copy of the settings. Flush the object cache, from your caching plugin or your host's control panel, then save again."
 msgid_plural "Your changes were sent, but %d settings still read back with their old values. Your site uses a persistent object cache, which is most likely serving an outdated copy of the settings. Flush the object cache, from your caching plugin or your host's control panel, then save again."
@@ -1704,7 +1743,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d is a number of settings.
-#: src/Options/SettingsWriter.php:412
+#: src/Options/SettingsWriter.php:414
 #, php-format
 msgid "Your changes were sent, but %d setting still reads back with its old value, so the database most likely did not keep the change. Ask your host to check the database error log, then save again."
 msgid_plural "Your changes were sent, but %d settings still read back with their old values, so the database most likely did not keep the change. Ask your host to check the database error log, then save again."
@@ -1712,8 +1751,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/admin/193.js:1
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:55
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/app/pages-wizard/share-anonymous-data.js:30
 #: src/js/admin/app/shell/DashboardPage.js:94
@@ -1737,8 +1777,9 @@ msgid "You can help by sharing anonymous data with us. Below is a detailed view 
 msgstr ""
 
 #: assets/admin/193.js:1
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
-#: assets/admin/settings.js:55
+#: assets/admin/settings.js:56
 #: src/js/admin/app/pages-wizard/share-anonymous-data.js:130
 #: src/js/admin/app/shell/DashboardPage.js:114
 #: src/js/admin/registry/fields/tools.js:67
@@ -1746,6 +1787,7 @@ msgid "Share anonymous data"
 msgstr ""
 
 #: assets/admin/193.js:1
+#: assets/admin/434.js:1
 #: assets/admin/settings.js:1
 #: src/js/admin/app/pages-wizard/share-anonymous-data.js:134
 #: src/js/admin/registry/fields/tools.js:68
@@ -1761,6 +1803,1776 @@ msgstr ""
 #: src/js/admin/app/pages-wizard/essential-settings.js:174
 #: src/js/admin/app/pages-wizard/share-anonymous-data.js:165
 msgid "Save and continue"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:18
+msgid "GTM Container ID:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:19
+msgid "Enter GTM Container ID"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:33
+msgid "Setting this to Off will remove the Google Tag Manager container code but the data layer will remain."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:48
+msgid "When WordPress reports this site as staging, development or local, GTM Kit leaves the container out so a copy of your site cannot send traffic to your analytics and advertising audiences. Switch this on if you deliberately measure this site."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:61
+msgid "Just the container"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:62
+msgid "Setting this to On will reduce the functionality to just the GTM container code. No additional data will be pushed to the datalayer regardless of any other settings."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:75
+msgid "dataLayer variable name:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:77
+msgid "The default name of the data layer object is dataLayer. If you prefer to use a different name for your data layer, you may do so."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:93
+msgid "Matching is on the URL path only: query string is ignored, casing is ignored, and a single trailing slash is normalised. Empty list = GTM Kit loads on every page. On subdirectory installs, patterns must include the full path (e.g. /shop/checkout-embed/*)."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:108
+msgid "Serve the Google tag from this site"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:109
+msgid "Loads the Google tag from your own domain instead of from Google, so ad blockers and browser restrictions that target Google’s domain interfere less with loading it. The measurement the tag sends still goes to Google; moving that to your domain as well needs Google’s tag gateway on a CDN or host that supports it, which this setting does not provide. Your server must be able to reach Google, and the address GTM Kit serves the tag from must be reachable; both are checked before this can be switched on, and once a day afterwards."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:113
+msgid "Not available while an sGTM container domain is set, because that already serves the tag from a domain you control."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:136
+msgid "sGTM Container Domain:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:137
+msgid "Enter domain"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:138
+msgid "Enter your custom domain name if you are using a custom server side GTM container for tracking."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:142
+msgid "Not available while the Google tag gateway is switched on, because that already serves the tag from your own domain. Use one or the other."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:162
+msgid "sGTM container identifier:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:163
+msgid "Enter loader name"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:164
+msgid "Only use if you are using a custom loader."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:177
+msgid "Cookie Keeper (for Stape users only)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:178
+msgid "Prolong cookie lifetime in Safari and other browsers with ITP. This only works if you use Stape sGTM hosting and have set up the Cookie Keeper power up."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:198
+msgid "Get the loader from Stape"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:199
+msgid "Uses the loader Stape issues for your container, which ad blockers find harder to recognise than the standard one. To get it, GTM Kit sends Stape your container identifier, container ID, sGTM container domain and data layer name, plus the Cookie Keeper cookie name when Cookie Keeper is on. This happens only when you save a change to those settings or refresh the loader, never in the background."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:221
+msgid "'load_delayed_js' event"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:222
+msgid "Setting this to On will push the event 'load_delayed_js' on page load."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:237
+msgid "gtm_auth:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:238
+msgid "Enter gtm_auth code"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:239
+msgid "Enter the gtm_auth code for your GTM environment."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:252
+msgid "gtm_preview:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:253
+msgid "Enter gtm_preview code"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:254
+msgid "Enter the gtm_preview code for your GTM environment."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:269
+msgid "Exclude user roles"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:270
+msgid "Select the roles that you want to exclude from tracking."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:286
+msgid "Container code implementation:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:290
+msgid "Standard implementation as recommended by Google (no delay)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:297
+msgid "Load container when the browser is idle (requestIdleCallback)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:304
+msgid "Depending on how you use Google Tag Manager you can delay the loading of the container script until the browser is idle."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:317
+msgid "Container code noscript implementation:"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:321
+msgid "Just after the opening <body> tag"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:325
+msgid "Footer of the page (not recommended by Google)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:332
+msgid "Custom (insert function in your template)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:339
+msgid "Disable <noscript> implementation"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/setup.js:343
+msgid "The preferred method to implement the <noscript> container code is just after the opening <body> tag. This requires that your theme uses the \"body_open\" hook. If your theme does not support this the script can be injected in the footer or you can use the function below."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:28
+msgid "Post type"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:29
+msgid "Include the type of the current post or archive page."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:36
+msgid "Include the defined page type. I.e. post, page, product, category, cart, checkout etc. You may override this on page-level and set you own page type i.e. \"campaign\"."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:45
+msgid "Categories"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:46
+msgid "Include the categories of the current post or archive page."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:55
+msgid "Tags"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:56
+msgid "Include the tags of the current post or archive page."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:62
+msgid "Post title"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:63
+msgid "Include the post title of the current post."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:69
+msgid "Post ID"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:70
+msgid "Include the Post ID of the current post."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:76
+msgid "Post date"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:77
+msgid "Include the post date."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:83
+msgid "Post author name"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:84
+msgid "Include the post author name."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:90
+msgid "Post author ID"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:91
+msgid "Include the post author ID."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:99
+msgid "Logged in"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:100
+msgid "Include whether the user is logged in."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:106
+msgid "User ID"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:107
+msgid "Include the user ID if the user is logged in."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:113
+msgid "User role"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:114
+msgid "Include the user role if the user is logged in."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:122
+msgid "Login"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:123
+msgid "Fires 'login' on successful WordPress and WooCommerce account logins."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:132
+msgid "Sign-up"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:133
+msgid "Fires 'sign_up' on new account registrations, including accounts created during WooCommerce checkout."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:142
+msgid "Search"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:143
+msgid "Fires 'search' on WordPress and WooCommerce product search results pages."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:152
+msgid "Generate lead (CF7)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:153
+msgid "Fires 'generate_lead' alongside the existing CF7 form event on successful Contact Form 7 submissions. Requires the Contact Form 7 integration to be enabled."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/473.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/app/pages-wizard/essential-settings.js:104
+#: src/js/admin/registry/fields/events.js:170
+msgid "Track Contact Form 7"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:171
+msgid "Enable the Contact Form 7 integration."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:182
+msgid "Load JavaScript"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:186
+msgid "Only on pages where the Contact Form 7 script is registered (recommended)."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:193
+msgid "On all pages"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/events.js:197
+msgid "Where do you want load the JavaScript?"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:33
+msgid "Gating mode"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:38
+msgid "Always load (default)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:42
+msgid "Weak block (Consent Mode)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:287
+#: src/js/admin/registry/fields/consent.js:58
+msgid "CMP script attributes"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:70
+msgid "Activate GCM settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:71
+msgid "Choose this option if you would like to activate the default settings below"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:83
+msgid "Ad Personalization"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:84
+msgid "Enables personalized advertising"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:89
+msgid "Ad Storage"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:90
+msgid "Enables storage, such as cookies, related to advertising"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:98
+msgid "Ad User Data"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:99
+msgid "Enables sending user data related to advertising to Google"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:107
+msgid "Analytics Storage"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:108
+msgid "Enables storage, such as cookies, related to analytics (for example, visit duration)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:116
+msgid "Functionality Storage"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:117
+msgid "Enables storage that supports the functionality of the website or app such as language settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:125
+msgid "Personalization Storage"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:126
+msgid "Enables storage related to personalization such as video recommendations"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:134
+msgid "Security Storage"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:135
+msgid "Enables storage related to security such as authentication functionality, fraud prevention, and other user protection"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:143
+msgid "Redact Ads Data"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:144
+msgid "Redact advertising data"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:149
+msgid "Pass through URL parameters"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:150
+msgid "Pass through ad click, client ID, and session ID information in URLs"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:161
+msgid "Wait For Update"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:166
+msgid "Milliseconds to wait for a CMP to call gtag('consent', 'update', …) before tags fire with default state. 500 ms is a safe baseline. Set to 0 to disable the wait."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:180
+msgid "Region"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:181
+msgid "e.g. DK, DE, US-CA"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/consent.js:182
+msgid "Limit defaults to specific countries or regions (ISO codes, e.g. DK, DE-BY, US-CA). Leave empty to apply globally. Separate multiple codes with commas."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/896.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/app/pages-wizard/automatic-updates.js:42
+#: src/js/admin/registry/fields/tools.js:18
+msgid "Enable Automatic Updates"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/896.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/app/pages-wizard/automatic-updates.js:43
+#: src/js/admin/registry/fields/tools.js:19
+msgid "Automatically update the GTM Kit plugin when new releases are available."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/tools.js:35
+msgid "Console log"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/tools.js:36
+msgid "Log helpful messages and warnings to the browser log."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/tools.js:50
+msgid "Debug log"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/tools.js:51
+msgid "Log the 'purchase' event and the server-side webhooks GTM Kit sends to your tagging server."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/473.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/app/pages-wizard/essential-settings.js:73
+#: src/js/admin/registry/fields/commerce.js:50
+msgid "Track WooCommerce"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:51
+msgid "Enable the WooCommerce integration."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:64
+msgid "Brand"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:67
+msgid "Select the taxonomy that is used for product brands"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:79
+#: src/js/admin/registry/fields/commerce.js:390
+msgid "Use SKU instead of ID"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:80
+#: src/js/admin/registry/fields/commerce.js:391
+msgid "Use SKU instead of the product ID with fallback to ID if no SKU is set."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:89
+#: src/js/admin/registry/fields/commerce.js:400
+msgid "Exclude tax"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:90
+#: src/js/admin/registry/fields/commerce.js:401
+msgid "Exclude tax from prices and revenue"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:96
+#: src/js/admin/registry/fields/commerce.js:97
+msgid "Exclude shipping from revenue"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:105
+#: src/js/admin/registry/fields/commerce.js:407
+msgid "Include customer data"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:106
+#: src/js/admin/registry/fields/commerce.js:408
+msgid "Enable this option to include customer data in the data layer on the 'purchase' event."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:119
+msgid "'view_item_list' (with product filter)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:123
+msgid "Push 'view_item_list' when the list is updated using a product filter."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:130
+msgid "Only push 'view_item_list' once per page for each list."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:137
+msgid "Do you want to push the 'view_item_list' event if the list is updated using a filter or just once per page view?"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:151
+msgid "'view_item' (variable product)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:155
+msgid "Only push 'view_item' on the master product"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:162
+msgid "Push 'view_item' on master and variation products (higher number of views)."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:169
+msgid "Only push 'view_item' on variation products."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:176
+msgid "When do you want to fire the 'view_item' event on variable products?"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:190
+msgid "'add_shipping_info'"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:194
+#: src/js/admin/registry/fields/commerce.js:233
+msgid "When the 'Place order' button is clicked"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:201
+msgid "When a shipment method is selected with fallback to the 'Place order' button."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:208
+msgid "Disable the 'add_shipping_info' event."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:215
+msgid "When do you want to fire the 'add_shipping_info' event?"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:229
+msgid "'add_payment_info'"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:240
+msgid "When a payment method is selected with fallback to the 'Place order' button."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:247
+msgid "Disable the 'add_payment_info' event."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:251
+msgid "When do you want to fire the 'add_payment_info' event?"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:267
+#: src/js/admin/registry/fields/commerce.js:421
+msgid "Google Business Vertical"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:270
+#: src/js/admin/registry/fields/commerce.js:424
+msgid "In order to use Google Ads Remarketing you must select your business type (vertical)."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:284
+#: src/js/admin/registry/fields/commerce.js:438
+msgid "Product ID prefix"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:285
+#: src/js/admin/registry/fields/commerce.js:439
+msgid "Enter prefix"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:286
+#: src/js/admin/registry/fields/commerce.js:440
+msgid "If your product feed generator is adding a prefix to the product IDs, you can add the prefix here to include it in the Data Layer."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:300
+msgid "Custom Order Received Page"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:301
+msgid "Enable custom order received (thank you) page"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:309
+msgid "Select Page"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:312
+msgid "Select a custom page to use as the order received (thank you) page"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:329
+#: src/js/admin/registry/fields/commerce.js:454
+msgid "Dequeue the default JavaScript"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:330
+#: src/js/admin/registry/fields/commerce.js:455
+msgid "Enable this option to dequeue the default JavaScript if you plan to create your own JavaScript."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:343
+msgid "Include WooCommerce permalink structure"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:344
+msgid "Enable this option to include the permalink structure of the product base, category base, tag base and attribute base."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:358
+msgid "Include path of WooCommerce pages"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:359
+msgid "Enable this option to include the path of cart, checkout, order received and my account page."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/473.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/app/pages-wizard/essential-settings.js:134
+#: src/js/admin/registry/fields/commerce.js:375
+msgid "Track Easy Digital Downloads"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/commerce.js:376
+msgid "Enable the Easy Digital Downloads integration."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:48
+msgid "Send webhooks to server GTM container"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:55
+msgid "Send webhooks from a background queue"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:62
+msgid "Send the 'purchase' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:69
+msgid "Purchase webhook trigger"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:74
+msgid "When an order is created."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:78
+msgid "When the order is paid and status is Processing."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:92
+msgid "Send the 'order_paid' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:99
+msgid "Send the 'refund' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:106
+msgid "Send the 'order_processing' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:113
+msgid "Send the 'order_completed' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:120
+msgid "Send the 'order_refunded' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:127
+msgid "Send the 'subscription_started' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:135
+msgid "Send the 'subscription_renewed' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:143
+msgid "Send the 'subscription_cancelled' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:151
+msgid "Send the 'subscription_expired' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:159
+msgid "Send the 'subscription_reactivated' event server-side"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:173
+msgid "Consent gating of webhooks"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:180
+msgid "Off: send webhooks regardless of the consent given at checkout."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:187
+msgid "Suppress: strip identifiers the customer did not consent to, and do not send the webhook at all when both marketing and analytics consent were denied."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:194
+msgid "Anonymize: strip identifiers the customer did not consent to, but always send the webhook so aggregate conversion data is preserved."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:208
+msgid "Unknown consent"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:215
+msgid "Treat unknown consent as granted and send the webhook unchanged."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:222
+msgid "Treat unknown consent as denied."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:235
+msgid "Disable the frontend 'purchase' event"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:242
+msgid "Disable the frontend 'subscription_started' event"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:252
+msgid "Single Product ('add_to_wishlist')"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:259
+msgid "Product List ('select_item')"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:266
+msgid "Product List ('add_to_wishlist')"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:276
+msgid "Send a test webhook to sGTM Preview"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:289
+msgid "Defer events until consent is granted"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/fields/stubs.js:302
+msgid "Event Inspector"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/707.js:3
+#: assets/admin/settings.js:1
+#: src/js/admin/app/pages-wizard/welcome.js:24
+#: src/js/admin/registry/content/setup.js:27
+msgid "To start collecting data with Google Tag manager you must register the Container ID of your Google Tag Manager container."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:48
+msgid "Add URL patterns to suppress GTM Kit on matching pages. The container, noscript iframe, and dataLayer scripts all stay off when the current request path matches one of the patterns below."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:61
+msgid "Examples"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:65
+msgid "third-party checkout"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:69
+msgid "partner-hosted subpages"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:73
+msgid "in-app webview routes"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:81
+msgid "Pattern syntax"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:84
+msgid "Glob mode (default): * matches any run of characters including /; ? matches a single character; all other characters are matched literally."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:90
+msgid "Regex mode: enter a raw PCRE pattern without delimiters. The matcher adds ~ delimiters and the i flag. Invalid patterns are rejected on save."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:125
+msgid "sGTM Hosting"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:128
+msgid "Server-side tagging improves data accuracy, performance, privacy, and flexibility."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:134
+msgid "Stape.io offers an affordable and user-friendly hosting solution for server-side Google Tag Manager containers."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:139
+msgid "Learn more about Stape.io"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:159
+msgid "Delay JavaScript execution"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:162
+msgid "Page optimization plugins can delay the 'load_delayed_js' event and this can be used to delay the triggering og tags in Google Tag Manager."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/commerce.js:35
+#: src/js/admin/registry/content/setup.js:167
+#: src/js/admin/registry/content/setup.js:198
+msgid "Learn more"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:184
+msgid "Environments"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:187
+msgid "Use GTM environments such as Live, Dev, or QA by entering the environment’s gtm_auth and gtm_preview values. If left empty, the default environment is used."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:193
+msgid "These values can also be defined in wp-config.php"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:77
+#: src/js/admin/registry/content/events.js:34
+#: src/js/admin/registry/content/setup.js:214
+msgid "Warning!"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:217
+msgid "Excluding user roles is not compatible with all full-page cache solutions. Some full-page cache solutions may cache the page identically for all users, regardless of their user role. This could result in users being excluded who should not be."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/setup.js:223
+msgid "Please ensure thorough and proper testing of this."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/events.js:16
+msgid "Specify which post data elements you wish to include in the dataLayer for use in Google Tag Manager."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/events.js:37
+msgid "Including user data is not compatible with full page caching."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/events.js:43
+msgid "Full page caching will cache user data making it the same for all users. There are ways around this, but it depends on the chosen cache solution and is only for advanced users."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/events.js:62
+msgid "Fire GA4 standard engagement events for logins, sign-ups, on-site search, and Contact Form 7 lead submissions. Each event can be disabled independently if your GTM container or GA4 setup already covers it."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:21
+msgid "Choose whether GTM Kit loads the Google Tag Manager container unconditionally, lets it load but hands consent to Consent Mode v2, or holds the container script back until consent is granted."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:40
+msgid "Strong-block mode requires a consent signal to load GTM. With the Consent Mode master toggle off, GTM Kit emits no consent code itself; your CMP or custom code must fire the gtmkit:consent:updated event when consent is granted, otherwise GTM will not load."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:59
+msgid "If your consent platform blocks scripts via HTML attributes, enable the matching option below. GTM Kit will add the attribute to its inline scripts so your CMP recognizes them."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:80
+msgid "Many consent management platforms (Cookiebot, Complianz, CookieYes, Cookie Information, etc.) handle Google Consent Mode themselves — either via their own client script or via tags inside your GTM container. If your CMP already does this, leave this setting off. Turning it on alongside a CMP that also emits gtag('consent', 'default', …) will cause double-firing and unpredictable consent state."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:86
+msgid "Only turn this on if you have no CMP or if your CMP explicitly does not implement Consent Mode itself."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:92
+msgid "GTM Kit will only set the default Consent Mode settings and you must update the settings yourself when the user has given consent. When this setting is on, GTM Kit also exposes window.gtmkit.consent.update() and the gtmkit:consent:updated window event for partner scripts."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:97
+msgid "See an example of how consent is updated"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/consent.js:114
+msgid "Advanced"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/tools.js:16
+msgid "If you have used another Google Tag Manager plugin on this site, you can copy its settings into GTM Kit. Only the settings that have an equivalent in GTM Kit are copied, and you will see exactly which ones before anything changes."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/896.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/app/pages-wizard/automatic-updates.js:34
+#: src/js/admin/registry/content/tools.js:48
+msgid "You can, of course, manually update GTM Kit whenever it suits you, but we highly recommend that you regularly update your plugins and themes to the latest versions to keep your site secure."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/tools.js:74
+msgid "GTM Kit will never transmit any domain names or container ID's."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/commerce.js:27
+msgid "User-Provided Data"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/content/commerce.js:30
+msgid "The user data is available in the datalayer in 'ecommerce.customer' and a subset of the user data formatted for the 'User-Provided Data' variable is available in 'user-data'."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:38
+msgid "Container, delivery and environment"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:43
+msgid "Setup controls how the GTM container loads, the data layer name, server-side tagging, and which pages and roles are excluded from tracking."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:48
+msgid "Read the setup guide"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:64
+msgid "Post data, user data and engagement events"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:72
+msgid "These settings control the page and user data GTM Kit adds to the data layer, plus the standard GA4 events it fires automatically, so your tags always have consistent variables to build on."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:77
+msgid "Read the events guide"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:86
+msgid "WooCommerce and Easy Digital Downloads tracking"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:94
+msgid "Commerce tracking pushes 'view_item', 'add_to_cart', 'begin_checkout' and 'purchase' events to the data layer for WooCommerce and EDD, ready for GA4 and Google Ads."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:99
+msgid "Read the commerce docs"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:108
+msgid "Consent Mode, script gating and CMP integration"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:116
+msgid "You need a consent platform"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:117
+msgid "These settings control the consent signals GTM Kit sends to Google Tag Manager. They do not ask visitors for consent. You need a Consent Management Platform (CMP) to collect and store consent choices."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:121
+msgid "GTM Kit wires up these signals but is not responsible for your privacy compliance. Configuring consent correctly for your region is your responsibility: consult your own legal guidance."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:131
+msgid "Updates, logging and diagnostics"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:136
+msgid "These tools help you keep GTM Kit healthy: control automatic updates, turn on logging when you need to debug, and choose whether to share anonymous usage data."
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:141
+msgid "Read the troubleshooting guide"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/854.js:1
+#: assets/admin/settings.js:1
+#: assets/admin/settings.js:56
+#: assets/admin/settings.js:60
+#: assets/admin/settings.js:66
+#: src/js/admin/app/pages/templates.js:620
+#: src/js/admin/app/shell/DashboardPage.js:39
+#: src/js/admin/app/shell/fields/FieldTags.js:68
+#: src/js/admin/app/shell/InfoList.js:126
+#: src/js/admin/app/shell/IntegrationsHub.js:55
+#: src/js/admin/app/shell/ShellApp.js:258
+#: src/js/admin/app/shell/Sidebar.js:89
+#: src/js/admin/registry/capabilities.js:155
+msgid "Premium"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:184
+msgid "General Container Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:191
+msgid "Exclude pages from GTM"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:198
+msgid "Google tag gateway"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:205
+msgid "Server-side Tagging (sGTM)"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:212
+msgid "Page Speed Optimization"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:219
+msgid "Google Tag Manager Environment"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:226
+msgid "Exclude User Roles"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:233
+msgid "Container Code Implementation"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:242
+msgid "Post Data Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:249
+msgid "User Data Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:256
+msgid "GA4 standard events"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:263
+#: src/js/admin/registry/integrations.js:18
+msgid "Contact Form 7"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:271
+msgid "WooCommerce: Page data"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:280
+msgid "Script gating"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:294
+msgid "Google Consent Mode Activation"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:301
+msgid "Google Consent Mode Default Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:309
+msgid "Event deferral"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:318
+msgid "Logging and debugging"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:325
+msgid "Import settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/896.js:1
+#: assets/admin/settings.js:1
+#: assets/admin/wizard.js:1
+#: src/js/admin/app/pages-wizard/automatic-updates.js:25
+#: src/js/admin/app/routes-wizard.js:116
+#: src/js/admin/app/utils/get-steps.js:33
+#: src/js/admin/registry/capabilities.js:332
+msgid "Automatic Updates"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:348
+#: src/js/admin/registry/integrations.js:16
+msgid "WooCommerce"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:356
+msgid "WooCommerce: Basic Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:363
+msgid "WooCommerce: User Data"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:370
+msgid "WooCommerce: Event Customization"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:377
+msgid "WooCommerce: Webhooks for server-side tracking"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:387
+msgid "WooCommerce: Google Ads Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:394
+msgid "WooCommerce: Advanced Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:403
+msgid "WooCommerce: Custom CSS Selectors"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:411
+#: src/js/admin/registry/integrations.js:17
+msgid "Easy Digital Downloads"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:419
+msgid "Easy Digital Downloads: Basic Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:426
+msgid "Easy Digital Downloads: Google Ads Settings"
+msgstr ""
+
+#: assets/admin/434.js:1
+#: assets/admin/settings.js:1
+#: src/js/admin/registry/capabilities.js:433
+msgid "Easy Digital Downloads: Advanced Settings"
+msgstr ""
+
+#. translators: 1: the label of a setting, 2: the page and section it is in.
+#: assets/admin/434.js:2
+#: src/js/admin/utils/rejectedSaveMessage.js:42
+#, js-format
+msgid "“%1$s” in %2$s"
+msgstr ""
+
+#. translators: %s: the label of a setting.
+#: assets/admin/434.js:3
+#: src/js/admin/utils/rejectedSaveMessage.js:48
+#, js-format
+msgid "“%s”"
+msgstr ""
+
+#. translators: 1: a number of settings, 2: the settings, each with the page and section it is in.
+#: assets/admin/434.js:4
+#: src/js/admin/utils/rejectedSaveMessage.js:103
+#, js-format
+msgid "Your changes were not saved, because %1$d setting has a value GTM Kit cannot accept: %2$s. Change it and save again. If that does not work, contact us from the Support page."
+msgid_plural "Your changes were not saved, because %1$d settings have values GTM Kit cannot accept: %2$s. Change them and save again. If that does not work, contact us from the Support page."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: a comma-separated list of settings, 2: the last setting.
+#: assets/admin/434.js:5
+#: src/js/admin/utils/rejectedSaveMessage.js:64
+#, js-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: 1: a list of settings, 2: the next setting.
+#: assets/admin/434.js:6
+#: src/js/admin/utils/rejectedSaveMessage.js:68
+#, js-format
+msgid "%1$s, %2$s"
 msgstr ""
 
 #: assets/admin/473.js:1
@@ -1782,34 +3594,13 @@ msgid "Include the page type i.e. page, product, category, cart, checkout etc in
 msgstr ""
 
 #: assets/admin/473.js:1
-#: assets/admin/settings.js:1
-#: src/js/admin/app/pages-wizard/essential-settings.js:73
-#: src/js/admin/registry/fields/commerce.js:50
-msgid "Track WooCommerce"
-msgstr ""
-
-#: assets/admin/473.js:1
 #: src/js/admin/app/pages-wizard/essential-settings.js:77
 msgid "Would you like to track e-commerce data from WooCommerce?"
 msgstr ""
 
 #: assets/admin/473.js:1
-#: assets/admin/settings.js:1
-#: src/js/admin/app/pages-wizard/essential-settings.js:104
-#: src/js/admin/registry/fields/events.js:170
-msgid "Track Contact Form 7"
-msgstr ""
-
-#: assets/admin/473.js:1
 #: src/js/admin/app/pages-wizard/essential-settings.js:108
 msgid "Would you like to track form submissions from Contact Form 7?"
-msgstr ""
-
-#: assets/admin/473.js:1
-#: assets/admin/settings.js:1
-#: src/js/admin/app/pages-wizard/essential-settings.js:134
-#: src/js/admin/registry/fields/commerce.js:375
-msgid "Track Easy Digital Downloads"
 msgstr ""
 
 #: assets/admin/473.js:1
@@ -1954,13 +3745,6 @@ msgstr ""
 #: assets/admin/707.js:3
 #: src/js/admin/app/pages-wizard/welcome.js:19
 msgid "You've successfully installed GTM Kit!"
-msgstr ""
-
-#: assets/admin/707.js:3
-#: assets/admin/settings.js:1
-#: src/js/admin/app/pages-wizard/welcome.js:24
-#: src/js/admin/registry/content/setup.js:27
-msgid "To start collecting data with Google Tag manager you must register the Container ID of your Google Tag Manager container."
 msgstr ""
 
 #: assets/admin/771.js:1
@@ -2155,22 +3939,6 @@ msgid "Select the services that you want to send tracking data to."
 msgstr ""
 
 #: assets/admin/854.js:1
-#: assets/admin/settings.js:1
-#: assets/admin/settings.js:55
-#: assets/admin/settings.js:59
-#: assets/admin/settings.js:65
-#: src/js/admin/app/pages/templates.js:620
-#: src/js/admin/app/shell/DashboardPage.js:37
-#: src/js/admin/app/shell/fields/FieldTags.js:68
-#: src/js/admin/app/shell/InfoList.js:126
-#: src/js/admin/app/shell/IntegrationsHub.js:55
-#: src/js/admin/app/shell/ShellApp.js:250
-#: src/js/admin/app/shell/Sidebar.js:89
-#: src/js/admin/registry/capabilities.js:155
-msgid "Premium"
-msgstr ""
-
-#: assets/admin/854.js:1
 #: src/js/admin/app/pages/templates.js:635
 msgid "Requires sGTM"
 msgstr ""
@@ -2302,37 +4070,6 @@ msgstr ""
 msgid "The template service is not available at the moment. Please try again later."
 msgstr ""
 
-#: assets/admin/896.js:1
-#: assets/admin/settings.js:1
-#: assets/admin/wizard.js:1
-#: src/js/admin/app/pages-wizard/automatic-updates.js:25
-#: src/js/admin/app/routes-wizard.js:116
-#: src/js/admin/app/utils/get-steps.js:33
-#: src/js/admin/registry/capabilities.js:332
-msgid "Automatic Updates"
-msgstr ""
-
-#: assets/admin/896.js:1
-#: assets/admin/settings.js:1
-#: src/js/admin/app/pages-wizard/automatic-updates.js:34
-#: src/js/admin/registry/content/tools.js:48
-msgid "You can, of course, manually update GTM Kit whenever it suits you, but we highly recommend that you regularly update your plugins and themes to the latest versions to keep your site secure."
-msgstr ""
-
-#: assets/admin/896.js:1
-#: assets/admin/settings.js:1
-#: src/js/admin/app/pages-wizard/automatic-updates.js:42
-#: src/js/admin/registry/fields/tools.js:18
-msgid "Enable Automatic Updates"
-msgstr ""
-
-#: assets/admin/896.js:1
-#: assets/admin/settings.js:1
-#: src/js/admin/app/pages-wizard/automatic-updates.js:43
-#: src/js/admin/registry/fields/tools.js:19
-msgid "Automatically update the GTM Kit plugin when new releases are available."
-msgstr ""
-
 #: assets/admin/introductions.js:1
 #: src/js/admin/introductions/blocks/Video.jsx:29
 msgid "Video"
@@ -2390,7 +4127,7 @@ msgstr ""
 
 #: assets/admin/settings.js:1
 #: assets/admin/wizard.js:1
-#: src/js/admin/context/SettingsDataContext.js:109
+#: src/js/admin/context/SettingsDataContext.js:110
 msgid "Settings saved successfully."
 msgstr ""
 
@@ -2558,1384 +4295,6 @@ msgid "An unexpected error occurred. Please try again."
 msgstr ""
 
 #: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:38
-msgid "Container, delivery and environment"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:43
-msgid "Setup controls how the GTM container loads, the data layer name, server-side tagging, and which pages and roles are excluded from tracking."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:48
-msgid "Read the setup guide"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:64
-msgid "Post data, user data and engagement events"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:72
-msgid "These settings control the page and user data GTM Kit adds to the data layer, plus the standard GA4 events it fires automatically, so your tags always have consistent variables to build on."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:77
-msgid "Read the events guide"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:86
-msgid "WooCommerce and Easy Digital Downloads tracking"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:94
-msgid "Commerce tracking pushes 'view_item', 'add_to_cart', 'begin_checkout' and 'purchase' events to the data layer for WooCommerce and EDD, ready for GA4 and Google Ads."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:99
-msgid "Read the commerce docs"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:108
-msgid "Consent Mode, script gating and CMP integration"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:116
-msgid "You need a consent platform"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:117
-msgid "These settings control the consent signals GTM Kit sends to Google Tag Manager. They do not ask visitors for consent. You need a Consent Management Platform (CMP) to collect and store consent choices."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:121
-msgid "GTM Kit wires up these signals but is not responsible for your privacy compliance. Configuring consent correctly for your region is your responsibility: consult your own legal guidance."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:131
-msgid "Updates, logging and diagnostics"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:136
-msgid "These tools help you keep GTM Kit healthy: control automatic updates, turn on logging when you need to debug, and choose whether to share anonymous usage data."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:141
-msgid "Read the troubleshooting guide"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:184
-msgid "General Container Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:191
-msgid "Exclude pages from GTM"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:198
-msgid "Google tag gateway"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:205
-msgid "Server-side Tagging (sGTM)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:212
-msgid "Page Speed Optimization"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:219
-msgid "Google Tag Manager Environment"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:226
-msgid "Exclude User Roles"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:233
-msgid "Container Code Implementation"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:242
-msgid "Post Data Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:249
-msgid "User Data Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:256
-msgid "GA4 standard events"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:263
-#: src/js/admin/registry/integrations.js:18
-msgid "Contact Form 7"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:271
-msgid "WooCommerce: Page data"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:280
-msgid "Script gating"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:287
-#: src/js/admin/registry/fields/consent.js:58
-msgid "CMP script attributes"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:294
-msgid "Google Consent Mode Activation"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:301
-msgid "Google Consent Mode Default Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:309
-msgid "Event deferral"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:318
-msgid "Logging and debugging"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:325
-msgid "Import settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:348
-#: src/js/admin/registry/integrations.js:16
-msgid "WooCommerce"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:356
-msgid "WooCommerce: Basic Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:363
-msgid "WooCommerce: User Data"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:370
-msgid "WooCommerce: Event Customization"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:377
-msgid "WooCommerce: Webhooks for server-side tracking"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:387
-msgid "WooCommerce: Google Ads Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:394
-msgid "WooCommerce: Advanced Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:403
-msgid "WooCommerce: Custom CSS Selectors"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:411
-#: src/js/admin/registry/integrations.js:17
-msgid "Easy Digital Downloads"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:419
-msgid "Easy Digital Downloads: Basic Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:426
-msgid "Easy Digital Downloads: Google Ads Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/capabilities.js:433
-msgid "Easy Digital Downloads: Advanced Settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:18
-msgid "GTM Container ID:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:19
-msgid "Enter GTM Container ID"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:33
-msgid "Setting this to Off will remove the Google Tag Manager container code but the data layer will remain."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:48
-msgid "When WordPress reports this site as staging, development or local, GTM Kit leaves the container out so a copy of your site cannot send traffic to your analytics and advertising audiences. Switch this on if you deliberately measure this site."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:61
-msgid "Just the container"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:62
-msgid "Setting this to On will reduce the functionality to just the GTM container code. No additional data will be pushed to the datalayer regardless of any other settings."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:75
-msgid "dataLayer variable name:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:77
-msgid "The default name of the data layer object is dataLayer. If you prefer to use a different name for your data layer, you may do so."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:93
-msgid "Matching is on the URL path only: query string is ignored, casing is ignored, and a single trailing slash is normalised. Empty list = GTM Kit loads on every page. On subdirectory installs, patterns must include the full path (e.g. /shop/checkout-embed/*)."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:108
-msgid "Serve the Google tag from this site"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:109
-msgid "Loads the Google tag from your own domain instead of from Google, so ad blockers and browser restrictions that target Google’s domain interfere less with loading it. The measurement the tag sends still goes to Google; moving that to your domain as well needs Google’s tag gateway on a CDN or host that supports it, which this setting does not provide. Your server must be able to reach Google, and the address GTM Kit serves the tag from must be reachable; both are checked before this can be switched on, and once a day afterwards."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:113
-msgid "Not available while an sGTM container domain is set, because that already serves the tag from a domain you control."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:136
-msgid "sGTM Container Domain:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:137
-msgid "Enter domain"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:138
-msgid "Enter your custom domain name if you are using a custom server side GTM container for tracking."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:142
-msgid "Not available while the Google tag gateway is switched on, because that already serves the tag from your own domain. Use one or the other."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:162
-msgid "sGTM container identifier:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:163
-msgid "Enter loader name"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:164
-msgid "Only use if you are using a custom loader."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:177
-msgid "Cookie Keeper (for Stape users only)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:178
-msgid "Prolong cookie lifetime in Safari and other browsers with ITP. This only works if you use Stape sGTM hosting and have set up the Cookie Keeper power up."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:198
-msgid "Get the loader from Stape"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:199
-msgid "Uses the loader Stape issues for your container, which ad blockers find harder to recognise than the standard one. To get it, GTM Kit sends Stape your container identifier, container ID, sGTM container domain and data layer name, plus the Cookie Keeper cookie name when Cookie Keeper is on. This happens only when you save a change to those settings or refresh the loader, never in the background."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:221
-msgid "'load_delayed_js' event"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:222
-msgid "Setting this to On will push the event 'load_delayed_js' on page load."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:237
-msgid "gtm_auth:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:238
-msgid "Enter gtm_auth code"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:239
-msgid "Enter the gtm_auth code for your GTM environment."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:252
-msgid "gtm_preview:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:253
-msgid "Enter gtm_preview code"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:254
-msgid "Enter the gtm_preview code for your GTM environment."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:269
-msgid "Exclude user roles"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:270
-msgid "Select the roles that you want to exclude from tracking."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:286
-msgid "Container code implementation:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:290
-msgid "Standard implementation as recommended by Google (no delay)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:297
-msgid "Load container when the browser is idle (requestIdleCallback)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:304
-msgid "Depending on how you use Google Tag Manager you can delay the loading of the container script until the browser is idle."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:317
-msgid "Container code noscript implementation:"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:321
-msgid "Just after the opening <body> tag"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:325
-msgid "Footer of the page (not recommended by Google)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:332
-msgid "Custom (insert function in your template)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:339
-msgid "Disable <noscript> implementation"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/setup.js:343
-msgid "The preferred method to implement the <noscript> container code is just after the opening <body> tag. This requires that your theme uses the \"body_open\" hook. If your theme does not support this the script can be injected in the footer or you can use the function below."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:28
-msgid "Post type"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:29
-msgid "Include the type of the current post or archive page."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:36
-msgid "Include the defined page type. I.e. post, page, product, category, cart, checkout etc. You may override this on page-level and set you own page type i.e. \"campaign\"."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:45
-msgid "Categories"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:46
-msgid "Include the categories of the current post or archive page."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:55
-msgid "Tags"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:56
-msgid "Include the tags of the current post or archive page."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:62
-msgid "Post title"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:63
-msgid "Include the post title of the current post."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:69
-msgid "Post ID"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:70
-msgid "Include the Post ID of the current post."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:76
-msgid "Post date"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:77
-msgid "Include the post date."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:83
-msgid "Post author name"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:84
-msgid "Include the post author name."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:90
-msgid "Post author ID"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:91
-msgid "Include the post author ID."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:99
-msgid "Logged in"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:100
-msgid "Include whether the user is logged in."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:106
-msgid "User ID"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:107
-msgid "Include the user ID if the user is logged in."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:113
-msgid "User role"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:114
-msgid "Include the user role if the user is logged in."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:122
-msgid "Login"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:123
-msgid "Fires 'login' on successful WordPress and WooCommerce account logins."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:132
-msgid "Sign-up"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:133
-msgid "Fires 'sign_up' on new account registrations, including accounts created during WooCommerce checkout."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:142
-msgid "Search"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:143
-msgid "Fires 'search' on WordPress and WooCommerce product search results pages."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:152
-msgid "Generate lead (CF7)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:153
-msgid "Fires 'generate_lead' alongside the existing CF7 form event on successful Contact Form 7 submissions. Requires the Contact Form 7 integration to be enabled."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:171
-msgid "Enable the Contact Form 7 integration."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:182
-msgid "Load JavaScript"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:186
-msgid "Only on pages where the Contact Form 7 script is registered (recommended)."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:193
-msgid "On all pages"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/events.js:197
-msgid "Where do you want load the JavaScript?"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:33
-msgid "Gating mode"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:38
-msgid "Always load (default)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:42
-msgid "Weak block (Consent Mode)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:70
-msgid "Activate GCM settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:71
-msgid "Choose this option if you would like to activate the default settings below"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:83
-msgid "Ad Personalization"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:84
-msgid "Enables personalized advertising"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:89
-msgid "Ad Storage"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:90
-msgid "Enables storage, such as cookies, related to advertising"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:98
-msgid "Ad User Data"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:99
-msgid "Enables sending user data related to advertising to Google"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:107
-msgid "Analytics Storage"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:108
-msgid "Enables storage, such as cookies, related to analytics (for example, visit duration)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:116
-msgid "Functionality Storage"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:117
-msgid "Enables storage that supports the functionality of the website or app such as language settings"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:125
-msgid "Personalization Storage"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:126
-msgid "Enables storage related to personalization such as video recommendations"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:134
-msgid "Security Storage"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:135
-msgid "Enables storage related to security such as authentication functionality, fraud prevention, and other user protection"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:143
-msgid "Redact Ads Data"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:144
-msgid "Redact advertising data"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:149
-msgid "Pass through URL parameters"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:150
-msgid "Pass through ad click, client ID, and session ID information in URLs"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:161
-msgid "Wait For Update"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:166
-msgid "Milliseconds to wait for a CMP to call gtag('consent', 'update', …) before tags fire with default state. 500 ms is a safe baseline. Set to 0 to disable the wait."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:180
-msgid "Region"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:181
-msgid "e.g. DK, DE, US-CA"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/consent.js:182
-msgid "Limit defaults to specific countries or regions (ISO codes, e.g. DK, DE-BY, US-CA). Leave empty to apply globally. Separate multiple codes with commas."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/tools.js:35
-msgid "Console log"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/tools.js:36
-msgid "Log helpful messages and warnings to the browser log."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/tools.js:50
-msgid "Debug log"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/tools.js:51
-msgid "Log the 'purchase' event and the server-side webhooks GTM Kit sends to your tagging server."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:51
-msgid "Enable the WooCommerce integration."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:64
-msgid "Brand"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:67
-msgid "Select the taxonomy that is used for product brands"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:79
-#: src/js/admin/registry/fields/commerce.js:390
-msgid "Use SKU instead of ID"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:80
-#: src/js/admin/registry/fields/commerce.js:391
-msgid "Use SKU instead of the product ID with fallback to ID if no SKU is set."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:89
-#: src/js/admin/registry/fields/commerce.js:400
-msgid "Exclude tax"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:90
-#: src/js/admin/registry/fields/commerce.js:401
-msgid "Exclude tax from prices and revenue"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:96
-#: src/js/admin/registry/fields/commerce.js:97
-msgid "Exclude shipping from revenue"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:105
-#: src/js/admin/registry/fields/commerce.js:407
-msgid "Include customer data"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:106
-#: src/js/admin/registry/fields/commerce.js:408
-msgid "Enable this option to include customer data in the data layer on the 'purchase' event."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:119
-msgid "'view_item_list' (with product filter)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:123
-msgid "Push 'view_item_list' when the list is updated using a product filter."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:130
-msgid "Only push 'view_item_list' once per page for each list."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:137
-msgid "Do you want to push the 'view_item_list' event if the list is updated using a filter or just once per page view?"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:151
-msgid "'view_item' (variable product)"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:155
-msgid "Only push 'view_item' on the master product"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:162
-msgid "Push 'view_item' on master and variation products (higher number of views)."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:169
-msgid "Only push 'view_item' on variation products."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:176
-msgid "When do you want to fire the 'view_item' event on variable products?"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:190
-msgid "'add_shipping_info'"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:194
-#: src/js/admin/registry/fields/commerce.js:233
-msgid "When the 'Place order' button is clicked"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:201
-msgid "When a shipment method is selected with fallback to the 'Place order' button."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:208
-msgid "Disable the 'add_shipping_info' event."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:215
-msgid "When do you want to fire the 'add_shipping_info' event?"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:229
-msgid "'add_payment_info'"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:240
-msgid "When a payment method is selected with fallback to the 'Place order' button."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:247
-msgid "Disable the 'add_payment_info' event."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:251
-msgid "When do you want to fire the 'add_payment_info' event?"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:267
-#: src/js/admin/registry/fields/commerce.js:421
-msgid "Google Business Vertical"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:270
-#: src/js/admin/registry/fields/commerce.js:424
-msgid "In order to use Google Ads Remarketing you must select your business type (vertical)."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:284
-#: src/js/admin/registry/fields/commerce.js:438
-msgid "Product ID prefix"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:285
-#: src/js/admin/registry/fields/commerce.js:439
-msgid "Enter prefix"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:286
-#: src/js/admin/registry/fields/commerce.js:440
-msgid "If your product feed generator is adding a prefix to the product IDs, you can add the prefix here to include it in the Data Layer."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:300
-msgid "Custom Order Received Page"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:301
-msgid "Enable custom order received (thank you) page"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:309
-msgid "Select Page"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:312
-msgid "Select a custom page to use as the order received (thank you) page"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:329
-#: src/js/admin/registry/fields/commerce.js:454
-msgid "Dequeue the default JavaScript"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:330
-#: src/js/admin/registry/fields/commerce.js:455
-msgid "Enable this option to dequeue the default JavaScript if you plan to create your own JavaScript."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:343
-msgid "Include WooCommerce permalink structure"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:344
-msgid "Enable this option to include the permalink structure of the product base, category base, tag base and attribute base."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:358
-msgid "Include path of WooCommerce pages"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:359
-msgid "Enable this option to include the path of cart, checkout, order received and my account page."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/commerce.js:376
-msgid "Enable the Easy Digital Downloads integration."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:48
-msgid "Send webhooks to server GTM container"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:55
-msgid "Send webhooks from a background queue"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:62
-msgid "Send the 'purchase' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:69
-msgid "Purchase webhook trigger"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:74
-msgid "When an order is created."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:78
-msgid "When the order is paid and status is Processing."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:92
-msgid "Send the 'order_paid' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:99
-msgid "Send the 'refund' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:106
-msgid "Send the 'order_processing' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:113
-msgid "Send the 'order_completed' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:120
-msgid "Send the 'order_refunded' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:127
-msgid "Send the 'subscription_started' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:135
-msgid "Send the 'subscription_renewed' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:143
-msgid "Send the 'subscription_cancelled' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:151
-msgid "Send the 'subscription_expired' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:159
-msgid "Send the 'subscription_reactivated' event server-side"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:173
-msgid "Consent gating of webhooks"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:180
-msgid "Off: send webhooks regardless of the consent given at checkout."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:187
-msgid "Suppress: strip identifiers the customer did not consent to, and do not send the webhook at all when both marketing and analytics consent were denied."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:194
-msgid "Anonymize: strip identifiers the customer did not consent to, but always send the webhook so aggregate conversion data is preserved."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:208
-msgid "Unknown consent"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:215
-msgid "Treat unknown consent as granted and send the webhook unchanged."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:222
-msgid "Treat unknown consent as denied."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:235
-msgid "Disable the frontend 'purchase' event"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:242
-msgid "Disable the frontend 'subscription_started' event"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:252
-msgid "Single Product ('add_to_wishlist')"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:259
-msgid "Product List ('select_item')"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:266
-msgid "Product List ('add_to_wishlist')"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:276
-msgid "Send a test webhook to sGTM Preview"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:289
-msgid "Defer events until consent is granted"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/fields/stubs.js:302
-msgid "Event Inspector"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:48
-msgid "Add URL patterns to suppress GTM Kit on matching pages. The container, noscript iframe, and dataLayer scripts all stay off when the current request path matches one of the patterns below."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:61
-msgid "Examples"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:65
-msgid "third-party checkout"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:69
-msgid "partner-hosted subpages"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:73
-msgid "in-app webview routes"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:81
-msgid "Pattern syntax"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:84
-msgid "Glob mode (default): * matches any run of characters including /; ? matches a single character; all other characters are matched literally."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:90
-msgid "Regex mode: enter a raw PCRE pattern without delimiters. The matcher adds ~ delimiters and the i flag. Invalid patterns are rejected on save."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:115
-msgid "sGTM Hosting"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:118
-msgid "Server-side tagging improves data accuracy, performance, privacy, and flexibility."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:124
-msgid "Stape.io offers an affordable and user-friendly hosting solution for server-side Google Tag Manager containers."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:129
-msgid "Learn more about Stape.io"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:149
-msgid "Delay JavaScript execution"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:152
-msgid "Page optimization plugins can delay the 'load_delayed_js' event and this can be used to delay the triggering og tags in Google Tag Manager."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/commerce.js:35
-#: src/js/admin/registry/content/setup.js:157
-#: src/js/admin/registry/content/setup.js:188
-msgid "Learn more"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:174
-msgid "Environments"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:177
-msgid "Use GTM environments such as Live, Dev, or QA by entering the environment’s gtm_auth and gtm_preview values. If left empty, the default environment is used."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:183
-msgid "These values can also be defined in wp-config.php"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:77
-#: src/js/admin/registry/content/events.js:34
-#: src/js/admin/registry/content/setup.js:204
-msgid "Warning!"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:207
-msgid "Excluding user roles is not compatible with all full-page cache solutions. Some full-page cache solutions may cache the page identically for all users, regardless of their user role. This could result in users being excluded who should not be."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/setup.js:213
-msgid "Please ensure thorough and proper testing of this."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/events.js:16
-msgid "Specify which post data elements you wish to include in the dataLayer for use in Google Tag Manager."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/events.js:37
-msgid "Including user data is not compatible with full page caching."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/events.js:43
-msgid "Full page caching will cache user data making it the same for all users. There are ways around this, but it depends on the chosen cache solution and is only for advanced users."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/events.js:62
-msgid "Fire GA4 standard engagement events for logins, sign-ups, on-site search, and Contact Form 7 lead submissions. Each event can be disabled independently if your GTM container or GA4 setup already covers it."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:21
-msgid "Choose whether GTM Kit loads the Google Tag Manager container unconditionally, lets it load but hands consent to Consent Mode v2, or holds the container script back until consent is granted."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:40
-msgid "Strong-block mode requires a consent signal to load GTM. With the Consent Mode master toggle off, GTM Kit emits no consent code itself; your CMP or custom code must fire the gtmkit:consent:updated event when consent is granted, otherwise GTM will not load."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:59
-msgid "If your consent platform blocks scripts via HTML attributes, enable the matching option below. GTM Kit will add the attribute to its inline scripts so your CMP recognizes them."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:80
-msgid "Many consent management platforms (Cookiebot, Complianz, CookieYes, Cookie Information, etc.) handle Google Consent Mode themselves — either via their own client script or via tags inside your GTM container. If your CMP already does this, leave this setting off. Turning it on alongside a CMP that also emits gtag('consent', 'default', …) will cause double-firing and unpredictable consent state."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:86
-msgid "Only turn this on if you have no CMP or if your CMP explicitly does not implement Consent Mode itself."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:92
-msgid "GTM Kit will only set the default Consent Mode settings and you must update the settings yourself when the user has given consent. When this setting is on, GTM Kit also exposes window.gtmkit.consent.update() and the gtmkit:consent:updated window event for partner scripts."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:97
-msgid "See an example of how consent is updated"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/consent.js:114
-msgid "Advanced"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/tools.js:16
-msgid "If you have used another Google Tag Manager plugin on this site, you can copy its settings into GTM Kit. Only the settings that have an equivalent in GTM Kit are copied, and you will see exactly which ones before anything changes."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/tools.js:74
-msgid "GTM Kit will never transmit any domain names or container ID's."
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/commerce.js:27
-msgid "User-Provided Data"
-msgstr ""
-
-#: assets/admin/settings.js:1
-#: src/js/admin/registry/content/commerce.js:30
-msgid "The user data is available in the datalayer in 'ecommerce.customer' and a subset of the user data formatted for the 'User-Provided Data' variable is available in 'user-data'."
-msgstr ""
-
-#: assets/admin/settings.js:1
 #: src/js/admin/app/shell/Sidebar.js:136
 msgid "Plugin"
 msgstr ""
@@ -4001,7 +4360,7 @@ msgstr ""
 #: assets/admin/settings.js:8
 #: src/js/admin/app/atoms/page-select-setting.js:49
 #: src/js/admin/app/atoms/select-setting.js:44
-#: src/js/admin/app/shell/fields/controls.js:143
+#: src/js/admin/app/shell/fields/controls.js:144
 msgid "(not set)"
 msgstr ""
 
@@ -4581,41 +4940,41 @@ msgstr ""
 
 #. translators: %s is the kind of site WordPress reports, for example "staging", "development" or "local".
 #: assets/admin/settings.js:45
-#: src/js/admin/registry/blocks/components.js:88
+#: src/js/admin/registry/blocks/components.js:90
 #, js-format
 msgid "WordPress reports this site as %s."
 msgstr ""
 
 #: assets/admin/settings.js:45
-#: src/js/admin/registry/blocks/components.js:96
+#: src/js/admin/registry/blocks/components.js:98
 msgid "GTM Kit loads your Google Tag Manager container here."
 msgstr ""
 
 #: assets/admin/settings.js:45
-#: src/js/admin/registry/blocks/components.js:108
+#: src/js/admin/registry/blocks/components.js:110
 msgid "GTM Kit loads your Google Tag Manager container here anyway, because the setting below is switched on, so traffic from this site is measured alongside your real traffic."
 msgstr ""
 
 #: assets/admin/settings.js:45
-#: src/js/admin/registry/blocks/components.js:119
+#: src/js/admin/registry/blocks/components.js:121
 msgid "GTM Kit does not load your Google Tag Manager container here, so traffic from this site stays out of your analytics and advertising audiences. The data layer is still built, so you can see what would be sent from a live site."
 msgstr ""
 
 #: assets/admin/settings.js:45
-#: src/js/admin/registry/blocks/components.js:176
+#: src/js/admin/registry/blocks/components.js:178
 msgid "Your pages use the standard loader. Refresh the loader to get the one Stape issues."
 msgstr ""
 
 #. translators: %s is the date and time the loader was fetched.
 #: assets/admin/settings.js:48
-#: src/js/admin/registry/blocks/components.js:184
+#: src/js/admin/registry/blocks/components.js:186
 #, js-format
 msgid "Your pages use the loader Stape issued, fetched %s."
 msgstr ""
 
 #. translators: %s is the date and time the pasted loader was stored.
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:193
+#: src/js/admin/registry/blocks/components.js:195
 #, js-format
 msgid "Your pages use the loader you pasted on %s."
 msgstr ""
@@ -4636,656 +4995,668 @@ msgid "Your pages keep the standard loader, which still works. Try again, or pas
 msgstr ""
 
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:210
+#: src/js/admin/registry/blocks/components.js:212
 msgid "The loader was refreshed less than a minute ago. Try again shortly."
 msgstr ""
 
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:218
+#: src/js/admin/registry/blocks/components.js:220
 msgid "Fill in and save the container ID, the sGTM container domain and the container identifier first."
 msgstr ""
 
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:241
+#: src/js/admin/registry/blocks/components.js:243
 msgid "Refresh loader"
 msgstr ""
 
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:247
+#: src/js/admin/registry/blocks/components.js:249
 msgid "Paste the code instead"
 msgstr ""
 
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:254
+#: src/js/admin/registry/blocks/components.js:256
 msgid "Code from Stape"
 msgstr ""
 
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:255
+#: src/js/admin/registry/blocks/components.js:257
 msgid "Paste the Google Tag Manager code Stape shows for your container. GTM Kit reads the loader address from it and never adds the code itself to your pages."
 msgstr ""
 
 #: assets/admin/settings.js:51
-#: src/js/admin/registry/blocks/components.js:270
+#: src/js/admin/registry/blocks/components.js:272
 msgid "Use this code"
 msgstr ""
 
-#: assets/admin/settings.js:51
+#. translators: %s is the path on the site the container is served from, for example /k7qz/.
+#: assets/admin/settings.js:52
+#: src/js/admin/registry/blocks/components.js:299
+#, js-format
+msgid "A Google tag gateway at your CDN or host already serves this container from %s."
+msgstr ""
+
+#: assets/admin/settings.js:52
 #: src/js/admin/app/shell/Section.js:48
 msgid "Promotion"
 msgstr ""
 
-#: assets/admin/settings.js:51
+#: assets/admin/settings.js:52
 #: src/js/admin/app/shell/Section.js:60
 msgid "Warning"
 msgstr ""
 
 #. translators: 1: integration name, 2: setting count, 3: capability name.
-#: assets/admin/settings.js:52
+#: assets/admin/settings.js:53
 #: src/js/admin/app/shell/FilterNotices.js:25
 #, js-format
 msgid "Filtered to %1$s — %2$d settings in %3$s. Universal capabilities (Setup, Consent) still apply and stay available."
 msgstr ""
 
 #. translators: 1: integration name, 2: capability name.
-#: assets/admin/settings.js:53
+#: assets/admin/settings.js:54
 #: src/js/admin/app/shell/FilterNotices.js:35
 #, js-format
 msgid "Filtered to %1$s. No %1$s settings in %2$s — universal settings still apply and stay available."
 msgstr ""
 
 #. translators: 1: hidden integration name, 2: active filter name.
-#: assets/admin/settings.js:54
+#: assets/admin/settings.js:55
 #: src/js/admin/app/shell/FilterNotices.js:63
 #, js-format
 msgid "%1$s settings hidden by the %2$s filter."
 msgstr ""
 
 #. translators: %s: GTM Kit plugin version.
-#: assets/admin/settings.js:55
+#: assets/admin/settings.js:56
 #: src/js/admin/app/shell/CapabilityPage.js:53
 #, js-format
 msgid "GTM Kit version %s"
 msgstr ""
 
-#: assets/admin/settings.js:55
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:29
-#: src/js/admin/app/shell/DashboardPage.js:104
-#: src/js/admin/app/shell/IntegrationsHub.js:20
-msgid "Active"
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: assets/admin/settings.js:58
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:33
-#: src/js/admin/app/shell/IntegrationsHub.js:24
-#: src/js/admin/registry/dashboardData.js:51
-#: src/js/admin/registry/dashboardData.js:65
-msgid "Off"
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: src/js/admin/app/shell/DashboardPage.js:105
-msgid "Inactive"
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: src/js/admin/app/shell/DashboardPage.js:109
-msgid "Share anonymous data to help improve GTM Kit."
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: src/js/admin/app/shell/DashboardPage.js:113
-msgid "Manage"
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: src/js/admin/app/shell/DashboardPage.js:162
-msgid "Dismiss"
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: src/js/admin/app/shell/DashboardPage.js:188
-msgid "Restore"
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: src/js/admin/app/shell/DashboardPage.js:245
-msgid "Needs attention"
-msgstr ""
-
-#: assets/admin/settings.js:55
-#: src/js/admin/app/shell/DashboardPage.js:272
-msgid "You're all caught up. Nothing needs attention right now."
-msgstr ""
-
-#. translators: %d: number of dismissed notifications.
 #: assets/admin/settings.js:56
-#: src/js/admin/app/shell/DashboardPage.js:293
-#, js-format
-msgid "Hide dismissed notifications (%d)"
-msgstr ""
-
-#. translators: %d: number of dismissed notifications.
-#: assets/admin/settings.js:57
-#: src/js/admin/app/shell/DashboardPage.js:301
-#, js-format
-msgid "Show dismissed notifications (%d)"
-msgstr ""
-
-#: assets/admin/settings.js:57
-#: src/js/admin/registry/dashboardData.js:35
-msgid "Container"
-msgstr ""
-
-#. translators: %s: the kind of site WordPress reports, for example "staging".
-#: assets/admin/settings.js:58
-#: src/js/admin/registry/dashboardData.js:44
-#, js-format
-msgid "Not loaded while this site is %s"
-msgstr ""
-
-#: assets/admin/settings.js:58
-#: src/js/admin/registry/dashboardData.js:47
-msgid "Injected on all pages"
-msgstr ""
-
-#: assets/admin/settings.js:58
-#: src/js/admin/registry/dashboardData.js:50
-msgid "Consent Mode v2"
-msgstr ""
-
-#: assets/admin/settings.js:58
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/dashboardData.js:51
-#: src/js/admin/registry/dashboardData.js:64
-msgid "On"
-msgstr ""
-
-#. translators: %s: comma-separated region codes.
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/dashboardData.js:56
-#, js-format
-msgid "Region: %s"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/dashboardData.js:59
-msgid "All regions"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/dashboardData.js:62
-msgid "Server-side"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/dashboardData.js:67
-msgid "Webhook queue available"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:346
-msgid "Overview of your GTM Kit setup"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:363
-msgid "Set up your GTM container"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:368
-msgid "Recommended next step"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:372
-msgid "GTM Kit is sending data to your container. Generate the Tags, Triggers and Variables you still need in Google Tag Manager."
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:382
-msgid "Open Template Assistant"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:393
-msgid "Resources"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/DashboardPage.js:406
-#: src/js/admin/app/shell/DashboardPage.js:420
-#: src/js/admin/app/shell/SupportPage.js:382
-msgid "Read"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:412
-msgid "All tutorials"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/DashboardPage.js:413
-msgid "Browse the full guide library"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/integrationsData.js:26
-msgid "What you configure here"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/integrationsData.js:28
-msgid "This page is for enabling integrations and their basic plugin settings."
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/registry/integrationsData.js:32
-msgid "Tracking itself, which events fire and what goes into the data layer, is configured on the capability pages (Commerce, Events & data layer, Consent & privacy)."
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/IntegrationsHub.js:28
-msgid "Not installed"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/IntegrationsHub.js:73
-msgid "Configure"
-msgstr ""
-
-#: assets/admin/settings.js:59
-#: src/js/admin/app/shell/IntegrationsHub.js:98
-msgid "Enable integrations here. Their settings live on the capability pages."
-msgstr ""
-
-#. translators: %s: integration name.
-#: assets/admin/settings.js:60
-#: src/js/admin/app/shell/IntegrationConfig.js:51
-#, js-format
-msgid "%s Integration"
-msgstr ""
-
-#. translators: %s: capability name.
-#: assets/admin/settings.js:61
-#: src/js/admin/app/shell/IntegrationConfig.js:89
-#, js-format
-msgid "Reached from Integrations · settings live under %s"
-msgstr ""
-
-#. translators: %s: integration name.
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/IntegrationConfig.js:105
-#, js-format
-msgid "Install and activate the %s plugin to configure this integration."
-msgstr ""
-
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/LicensePage.js:34
-msgid "Trouble activating?"
-msgstr ""
-
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/LicensePage.js:35
-msgid "Make sure the key is pasted in full (it starts with GTMK-) with no leading or trailing spaces, and that your server can reach the GTM Kit licensing server. If activation still fails, premium licence holders get priority email support and we can check it from our side."
-msgstr ""
-
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/LicensePage.js:40
-msgid "Contact premium support"
-msgstr ""
-
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/LicensePage.js:47
-msgid "Server-side webhooks & background queue"
-msgstr ""
-
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/LicensePage.js:48
-msgid "WooCommerce Subscriptions tracking"
-msgstr ""
-
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/LicensePage.js:49
-msgid "Event deferral until consent"
-msgstr ""
-
-#: assets/admin/settings.js:62
-#: src/js/admin/app/shell/LicensePage.js:50
-msgid "Order attribution & enhanced conversions"
-msgstr ""
-
-#. translators: %s: license renewal date.
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:70
-#, js-format
-msgid "Renews %s"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:147
-msgid "License active"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:151
-msgid "Your GTM Kit Premium license is active and all premium features are enabled."
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:159
-msgid "License key:"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:175
-msgid "Deactivate license"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:213
-msgid "Unlock GTM Kit Premium"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:218
-msgid "Upgrade"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:223
-msgid "Server-side tracking, the webhook queue, subscriptions and more."
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:247
-msgid "Enter license key"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:248
-msgid "License key"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:258
-msgid "Activate license"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:270
-#: src/js/admin/app/shell/LicensePage.js:352
-msgid "Buy a license"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/LicensePage.js:279
-msgid "Go to my account"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/SupportPage.js:123
-msgid "Send system data manually"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/SupportPage.js:125
-msgid "Sending your system data is not working from this site. Copy it here or download it as a file, and email it to the GTM Kit support team instead. It contains your GTM Kit settings, so send it only to the support team and never post it anywhere public."
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/SupportPage.js:136
-msgid "System data"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReachabilityBanner.js:166
-#: src/js/admin/app/shell/SupportPage.js:148
-msgid "Copied"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/SupportPage.js:149
-msgid "Copy system data"
-msgstr ""
-
-#: assets/admin/settings.js:63
-#: src/js/admin/app/shell/SupportPage.js:156
-msgid "Download as a file"
-msgstr ""
-
-#. translators: %1$s: the support ticket reference. %2$s: the localized end date of the sync session.
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:217
-#, js-format
-msgid "System data syncs to support while ticket %1$s is open, until %2$s."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:233
-msgid "Stop sharing"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:245
-msgid "If you have contacted support you may have been asked to share your system data. Enter the support ticket you have been given below."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:252
-#: src/js/admin/app/shell/SupportPage.js:259
-msgid "Support ticket"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:258
-msgid "FS-12345"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:273
-msgid "Send system data"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:280
-msgid "You can send your system data manually instead, below."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:295
-msgid "Get help and contact us"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:300
-msgid "Premium support"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:301
-msgid "Premium subscribers get direct email support, usually a same-day reply on weekdays. Bugs, configuration questions, edge cases."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:308
-msgid "Contact support"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:312
-msgid "Get GTM Kit Premium"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:322
-msgid "Community support"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:323
-msgid "Free support in the WordPress.org support forum. Covers the plugin itself, not Google Tag Manager configuration."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:328
-msgid "WordPress support forum"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:333
-msgid "Bug reports"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:334
-msgid "Found a reproducible bug? Open an issue on GitHub with steps to reproduce and the plugin version. Public, searchable, faster to triage."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:339
-msgid "Report on GitHub"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:346
-msgid "Share system data with the GTM Kit support team"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:362
-msgid "Documentation"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/SupportPage.js:366
-msgid "View all documentation"
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/ReachabilityBanner.js:49
-msgid "Your site has not answered yet. GTM Kit checks that your browser can reach your site's settings API. If this message stays, saving settings may not work."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/ReachabilityBanner.js:56
-msgid "Your browser could not reach your site's settings API, so saving settings and activating your licence will not work from this browser. This is usually caused by a browser extension or ad blocker, a VPN, or a firewall or security service in front of your site. Try a private window with extensions turned off, or another network."
-msgstr ""
-
-#: assets/admin/settings.js:64
-#: src/js/admin/app/shell/ReachabilityBanner.js:66
-msgid "WordPress did not accept your login for the settings API check, so changes made here will not be saved. Reload the page, and log in again if WordPress asks you to. If this message comes back after you have logged in, a cache or proxy in front of your site may be removing cookies from requests to the WordPress REST API."
-msgstr ""
-
-#. translators: %d: HTTP status code.
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReachabilityBanner.js:89
-#, js-format
-msgid "Your site answered the settings API check with an error (HTTP %d), so saving settings may not work from this browser."
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReachabilityBanner.js:95
-msgid "Security plugins and firewalls often answer blocked requests with HTTP 403."
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReachabilityBanner.js:80
-msgid "WordPress refused the settings API check for your user account, so changes made here will not be saved. Your account does not have permission to change GTM Kit settings on this site. On a multisite network, ask a network administrator. If you are an administrator of this site, a proxy in front of it may be removing the request headers WordPress uses to recognise your login."
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReachabilityBanner.js:157
-msgid "Check again"
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReachabilityBanner.js:167
-msgid "Copy details for support"
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReviewAsk.js:48
-msgid "Review GTM Kit"
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReviewAsk.js:52
-msgid "GTM Kit has been loading your Google Tag Manager container for two weeks. If it has saved you time, a short review on WordPress.org helps other site owners find it."
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReviewAsk.js:65
-msgid "Write a review"
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReviewAsk.js:75
-msgid "Not now"
-msgstr ""
-
-#: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ReviewAsk.js:82
-msgid "Don't ask again"
-msgstr ""
-
-#: assets/admin/settings.js:65
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/ErrorBoundary.js:70
 msgid "Something went wrong"
 msgstr ""
 
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/ErrorBoundary.js:75
 msgid "An unexpected error occurred. Please try refreshing the page."
 msgstr ""
 
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/ErrorBoundary.js:103
 msgid "Try Again"
 msgstr ""
 
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/ErrorBoundary.js:110
 msgid "Reload Page"
 msgstr ""
 
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/SectionErrorBoundary.js:20
 #: src/js/admin/components/SectionErrorBoundary.js:21
 msgid "Section Error"
 msgstr ""
 
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/SectionErrorBoundary.js:24
 msgid "The"
 msgstr ""
 
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/SectionErrorBoundary.js:24
 msgid "section encountered an error. Other sections may still work normally."
 msgstr ""
 
-#: assets/admin/settings.js:65
+#: assets/admin/settings.js:56
 #: assets/admin/wizard.js:1
 #: src/js/admin/components/SectionErrorBoundary.js:28
 msgid "This section encountered an error. Other sections may still work normally."
 msgstr ""
 
+#: assets/admin/settings.js:56
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:31
+#: src/js/admin/app/shell/DashboardPage.js:104
+#: src/js/admin/app/shell/IntegrationsHub.js:20
+msgid "Active"
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: assets/admin/settings.js:59
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:35
+#: src/js/admin/app/shell/IntegrationsHub.js:24
+#: src/js/admin/registry/dashboardData.js:53
+#: src/js/admin/registry/dashboardData.js:67
+msgid "Off"
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: src/js/admin/app/shell/DashboardPage.js:105
+msgid "Inactive"
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: src/js/admin/app/shell/DashboardPage.js:109
+msgid "Share anonymous data to help improve GTM Kit."
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: src/js/admin/app/shell/DashboardPage.js:113
+msgid "Manage"
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: src/js/admin/app/shell/DashboardPage.js:162
+msgid "Dismiss"
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: src/js/admin/app/shell/DashboardPage.js:188
+msgid "Restore"
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: src/js/admin/app/shell/DashboardPage.js:245
+msgid "Needs attention"
+msgstr ""
+
+#: assets/admin/settings.js:56
+#: src/js/admin/app/shell/DashboardPage.js:272
+msgid "You're all caught up. Nothing needs attention right now."
+msgstr ""
+
+#. translators: %d: number of dismissed notifications.
+#: assets/admin/settings.js:57
+#: src/js/admin/app/shell/DashboardPage.js:293
+#, js-format
+msgid "Hide dismissed notifications (%d)"
+msgstr ""
+
+#. translators: %d: number of dismissed notifications.
+#: assets/admin/settings.js:58
+#: src/js/admin/app/shell/DashboardPage.js:301
+#, js-format
+msgid "Show dismissed notifications (%d)"
+msgstr ""
+
+#: assets/admin/settings.js:58
+#: src/js/admin/registry/dashboardData.js:33
+msgid "Not injected"
+msgstr ""
+
+#. translators: %s: the kind of site WordPress reports, for example "staging".
+#: assets/admin/settings.js:59
+#: src/js/admin/registry/dashboardData.js:37
+#, js-format
+msgid "Not loaded while this site is %s"
+msgstr ""
+
+#: assets/admin/settings.js:59
+#: src/js/admin/registry/dashboardData.js:41
+msgid "Injected on all pages"
+msgstr ""
+
+#: assets/admin/settings.js:59
+#: src/js/admin/registry/dashboardData.js:46
+msgid "Container"
+msgstr ""
+
+#: assets/admin/settings.js:59
+#: src/js/admin/registry/dashboardData.js:52
+msgid "Consent Mode v2"
+msgstr ""
+
+#: assets/admin/settings.js:59
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/dashboardData.js:53
+#: src/js/admin/registry/dashboardData.js:66
+msgid "On"
+msgstr ""
+
+#. translators: %s: comma-separated region codes.
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/dashboardData.js:58
+#, js-format
+msgid "Region: %s"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/dashboardData.js:61
+msgid "All regions"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/dashboardData.js:64
+msgid "Server-side"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/dashboardData.js:69
+msgid "Webhook queue available"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:346
+msgid "Overview of your GTM Kit setup"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:363
+msgid "Set up your GTM container"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:368
+msgid "Recommended next step"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:372
+msgid "Generate the Tags, Triggers and Variables you need in Google Tag Manager."
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:382
+msgid "Open Template Assistant"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:395
+msgid "Resources"
+msgstr ""
+
+#: assets/admin/settings.js:60
 #: assets/admin/settings.js:65
-#: src/js/admin/app/shell/ShellApp.js:236
+#: src/js/admin/app/shell/DashboardPage.js:408
+#: src/js/admin/app/shell/DashboardPage.js:422
+#: src/js/admin/app/shell/SupportPage.js:382
+msgid "Read"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:414
+msgid "All tutorials"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/DashboardPage.js:415
+msgid "Browse the full guide library"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/integrationsData.js:27
+msgid "What you configure here"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/integrationsData.js:29
+msgid "This page is for enabling integrations and their basic plugin settings."
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/registry/integrationsData.js:33
+msgid "Tracking itself, which events fire and what goes into the data layer, is configured on the capability pages (Commerce, Events & data layer, Consent & privacy)."
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/IntegrationsHub.js:28
+msgid "Not installed"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/IntegrationsHub.js:73
+msgid "Configure"
+msgstr ""
+
+#: assets/admin/settings.js:60
+#: src/js/admin/app/shell/IntegrationsHub.js:98
+msgid "Enable integrations here. Their settings live on the capability pages."
+msgstr ""
+
+#. translators: %s: integration name.
+#: assets/admin/settings.js:61
+#: src/js/admin/app/shell/IntegrationConfig.js:51
+#, js-format
+msgid "%s Integration"
+msgstr ""
+
+#. translators: %s: capability name.
+#: assets/admin/settings.js:62
+#: src/js/admin/app/shell/IntegrationConfig.js:89
+#, js-format
+msgid "Reached from Integrations · settings live under %s"
+msgstr ""
+
+#. translators: %s: integration name.
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/IntegrationConfig.js:105
+#, js-format
+msgid "Install and activate the %s plugin to configure this integration."
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/LicensePage.js:34
+msgid "Trouble activating?"
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/LicensePage.js:35
+msgid "Make sure the key is pasted in full (it starts with GTMK-) with no leading or trailing spaces, and that your server can reach the GTM Kit licensing server. If activation still fails, premium licence holders get priority email support and we can check it from our side."
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/LicensePage.js:40
+msgid "Contact premium support"
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/LicensePage.js:47
+msgid "Server-side webhooks & background queue"
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/LicensePage.js:48
+msgid "WooCommerce Subscriptions tracking"
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/LicensePage.js:49
+msgid "Event deferral until consent"
+msgstr ""
+
+#: assets/admin/settings.js:63
+#: src/js/admin/app/shell/LicensePage.js:50
+msgid "Order attribution & enhanced conversions"
+msgstr ""
+
+#. translators: %s: license renewal date.
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:70
+#, js-format
+msgid "Renews %s"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:147
+msgid "License active"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:151
+msgid "Your GTM Kit Premium license is active and all premium features are enabled."
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:159
+msgid "License key:"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:175
+msgid "Deactivate license"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:213
+msgid "Unlock GTM Kit Premium"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:218
+msgid "Upgrade"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:223
+msgid "Server-side tracking, the webhook queue, subscriptions and more."
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:247
+msgid "Enter license key"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:248
+msgid "License key"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:258
+msgid "Activate license"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:270
+#: src/js/admin/app/shell/LicensePage.js:352
+msgid "Buy a license"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/LicensePage.js:279
+msgid "Go to my account"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/SupportPage.js:123
+msgid "Send system data manually"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/SupportPage.js:125
+msgid "Sending your system data is not working from this site. Copy it here or download it as a file, and email it to the GTM Kit support team instead. It contains your GTM Kit settings, so send it only to the support team and never post it anywhere public."
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/SupportPage.js:136
+msgid "System data"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReachabilityBanner.js:166
+#: src/js/admin/app/shell/SupportPage.js:148
+msgid "Copied"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/SupportPage.js:149
+msgid "Copy system data"
+msgstr ""
+
+#: assets/admin/settings.js:64
+#: src/js/admin/app/shell/SupportPage.js:156
+msgid "Download as a file"
+msgstr ""
+
+#. translators: %1$s: the support ticket reference. %2$s: the localized end date of the sync session.
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:217
+#, js-format
+msgid "System data syncs to support while ticket %1$s is open, until %2$s."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:233
+msgid "Stop sharing"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:245
+msgid "If you have contacted support you may have been asked to share your system data. Enter the support ticket you have been given below."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:252
+#: src/js/admin/app/shell/SupportPage.js:259
+msgid "Support ticket"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:258
+msgid "FS-12345"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:273
+msgid "Send system data"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:280
+msgid "You can send your system data manually instead, below."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:295
+msgid "Get help and contact us"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:300
+msgid "Premium support"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:301
+msgid "Premium subscribers get direct email support, usually a same-day reply on weekdays. Bugs, configuration questions, edge cases."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:308
+msgid "Contact support"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:312
+msgid "Get GTM Kit Premium"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:322
+msgid "Community support"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:323
+msgid "Free support in the WordPress.org support forum. Covers the plugin itself, not Google Tag Manager configuration."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:328
+msgid "WordPress support forum"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:333
+msgid "Bug reports"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:334
+msgid "Found a reproducible bug? Open an issue on GitHub with steps to reproduce and the plugin version. Public, searchable, faster to triage."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:339
+msgid "Report on GitHub"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:346
+msgid "Share system data with the GTM Kit support team"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:362
+msgid "Documentation"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/SupportPage.js:366
+msgid "View all documentation"
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/ReachabilityBanner.js:49
+msgid "Your site has not answered yet. GTM Kit checks that your browser can reach your site's settings API. If this message stays, saving settings may not work."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/ReachabilityBanner.js:56
+msgid "Your browser could not reach your site's settings API, so saving settings and activating your licence will not work from this browser. This is usually caused by a browser extension or ad blocker, a VPN, or a firewall or security service in front of your site. Try a private window with extensions turned off, or another network."
+msgstr ""
+
+#: assets/admin/settings.js:65
+#: src/js/admin/app/shell/ReachabilityBanner.js:66
+msgid "WordPress did not accept your login for the settings API check, so changes made here will not be saved. Reload the page, and log in again if WordPress asks you to. If this message comes back after you have logged in, a cache or proxy in front of your site may be removing cookies from requests to the WordPress REST API."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReachabilityBanner.js:89
+#, js-format
+msgid "Your site answered the settings API check with an error (HTTP %d), so saving settings may not work from this browser."
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReachabilityBanner.js:95
+msgid "Security plugins and firewalls often answer blocked requests with HTTP 403."
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReachabilityBanner.js:80
+msgid "WordPress refused the settings API check for your user account, so changes made here will not be saved. Your account does not have permission to change GTM Kit settings on this site. On a multisite network, ask a network administrator. If you are an administrator of this site, a proxy in front of it may be removing the request headers WordPress uses to recognise your login."
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReachabilityBanner.js:157
+msgid "Check again"
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReachabilityBanner.js:167
+msgid "Copy details for support"
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReviewAsk.js:48
+msgid "Review GTM Kit"
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReviewAsk.js:52
+msgid "GTM Kit has been loading your Google Tag Manager container for two weeks. If it has saved you time, a short review on WordPress.org helps other site owners find it."
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReviewAsk.js:65
+msgid "Write a review"
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReviewAsk.js:75
+msgid "Not now"
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ReviewAsk.js:82
+msgid "Don't ask again"
+msgstr ""
+
+#: assets/admin/settings.js:66
+#: src/js/admin/app/shell/ShellApp.js:244
 msgid "Integration"
 msgstr ""
 

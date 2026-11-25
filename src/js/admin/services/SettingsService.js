@@ -17,6 +17,26 @@
  */
 import { TIERS } from '../constants/tiers';
 
+/**
+ * Read a gateway finding defensively.
+ *
+ * @param {Object|null|undefined} finding The finding as the server sent it.
+ * @return {{found: boolean, path: string, container: string, cdn: string}|null} The finding, or null.
+ */
+export const normaliseCdnGatewayFinding = ( finding ) => {
+	if ( ! finding || typeof finding !== 'object' ) {
+		return null;
+	}
+
+	return {
+		found: !! finding.found,
+		path: typeof finding.path === 'string' ? finding.path : '',
+		container:
+			typeof finding.container === 'string' ? finding.container : '',
+		cdn: typeof finding.cdn === 'string' ? finding.cdn : '',
+	};
+};
+
 class SettingsService {
 	constructor() {
 		/** @type {import('./SettingsService').SettingsServiceData} */
@@ -399,6 +419,29 @@ class SettingsService {
 			type: state.type || 'production',
 			isProduction: !! state.isProduction,
 			suppressesContainer: !! state.suppressesContainer,
+		};
+	}
+
+	/**
+	 * Get the Google tag gateway finding and what the browser check needs.
+	 *
+	 * `finding` is null while nothing has settled whether a CDN or host adds
+	 * its own loader for the container. `checkDue` says whether the browser
+	 * check should run on this load, and `scanUrl` is the page it requests.
+	 *
+	 * @return {{finding: ({found: boolean, path: string, container: string, cdn: string}|null), checkDue: boolean, scanUrl: string}} The state.
+	 */
+	getCdnGateway() {
+		const state = this.data.cdnGateway;
+
+		if ( ! state || typeof state !== 'object' ) {
+			return { finding: null, checkDue: false, scanUrl: '' };
+		}
+
+		return {
+			finding: normaliseCdnGatewayFinding( state.finding ),
+			checkDue: !! state.checkDue,
+			scanUrl: typeof state.scanUrl === 'string' ? state.scanUrl : '',
 		};
 	}
 

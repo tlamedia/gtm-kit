@@ -39,9 +39,9 @@ describe( 'isIntegrationActive', () => {
 		).toBe( true );
 	} );
 
-	it( 'accepts the option as the string "1", boolean true, or number 1', () => {
+	it( 'accepts every stored form of on, such as "1", true, 1, "on" and "yes"', () => {
 		setPlugins( { woocommerce: true } );
-		for ( const value of [ '1', true, 1 ] ) {
+		for ( const value of [ '1', true, 1, 'on', 'yes', ' TRUE ' ] ) {
 			expect(
 				isIntegrationActive(
 					{ integrations: { opt: value } },
@@ -54,7 +54,7 @@ describe( 'isIntegrationActive', () => {
 
 	it( 'is false when the plugin is active but the option is unset or falsy', () => {
 		setPlugins( { woocommerce: true } );
-		for ( const value of [ '', '0', 0, false, undefined ] ) {
+		for ( const value of [ '', '0', 0, false, undefined, 'off', 'no' ] ) {
 			expect(
 				isIntegrationActive(
 					{ integrations: { opt: value } },

@@ -25,7 +25,12 @@ export class APIError extends GTMKitError {
  */
 export class ValidationError extends GTMKitError {
 	field: string | null;
-	constructor( message: string, field?: string | null );
+	serverCode: string | null;
+	constructor(
+		message: string,
+		field?: string | null,
+		serverCode?: string | null
+	);
 }
 
 /**

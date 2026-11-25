@@ -13,10 +13,10 @@
 .distignore
 .editorconfig
 .gitignore
+.nvmrc
 .wp-env.json
 composer.json
 composer.lock
-jest.config.js
 package.json
 package-lock.json
 phpcs.xml.dist

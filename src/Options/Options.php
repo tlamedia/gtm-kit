@@ -212,6 +212,8 @@ final class Options {
 
 		// Validate and process options (skip on first install).
 		if ( ! $first_install ) {
+			$options = $this->validator->repair_stored_values( $options );
+
 			// Validate options.
 			$validation_results = $this->validator->validate_all( $options );
 
@@ -265,6 +267,26 @@ final class Options {
 		$options = $this->get_all_raw();
 
 		$options[ $group ][ $key ] = $value;
+
+		if ( is_multisite() ) {
+			\update_blog_option( get_current_blog_id(), self::OPTION_NAME, $options );
+		} else {
+			\update_option( self::OPTION_NAME, $options, true );
+		}
+
+		$this->clear_cache();
+	}
+
+	/**
+	 * Store the settings exactly as given.
+	 *
+	 * No validation, processor or hook runs, so the write can neither be
+	 * refused nor reach another service. Meant for repairs of the stored
+	 * settings themselves, such as an upgrade, not for a user's change.
+	 *
+	 * @param array<string, mixed> $options The complete stored settings.
+	 */
+	public function replace_stored( array $options ): void {
 
 		if ( is_multisite() ) {
 			\update_blog_option( get_current_blog_id(), self::OPTION_NAME, $options );
@@ -377,22 +399,58 @@ final class Options {
 	/**
 	 * Read a boolean setting the way a save stores it.
 	 *
-	 * A setting can be stored as the string "true" or "false", for example
-	 * when it was written outside the settings screen, and a plain (bool)
-	 * cast would take "false" for on.
+	 * A setting can be stored as a string such as "false" or "off", for
+	 * example when an older release or another tool wrote it, and a plain
+	 * (bool) cast would take those for on. A value with no readable meaning
+	 * falls back to that cast.
 	 *
 	 * @param mixed $value The stored or submitted value.
 	 *
 	 * @return bool
 	 */
 	public static function to_boolean( $value ): bool {
-		if ( $value === 'true' || $value === '1' || $value === 1 ) {
-			return true;
+		return self::read_boolean( $value ) ?? (bool) $value;
+	}
+
+	/**
+	 * What a stored or submitted value means as a boolean, if anything.
+	 *
+	 * Validation accepts exactly the values this reads, and a save coerces
+	 * them to what this returns, so the two cannot disagree. Strings are read
+	 * case-insensitively and with surrounding whitespace ignored.
+	 *
+	 * @param mixed $value The stored or submitted value.
+	 *
+	 * @return bool|null True or false, or null when the value has no readable meaning.
+	 */
+	public static function read_boolean( $value ): ?bool {
+		if ( is_bool( $value ) ) {
+			return $value;
 		}
-		if ( $value === 'false' || $value === '0' || $value === 0 ) {
-			return false;
+
+		if ( null === $value || 1 === $value || 0 === $value ) {
+			return 1 === $value;
 		}
-		return (bool) $value;
+
+		if ( ! is_string( $value ) ) {
+			return null;
+		}
+
+		switch ( strtolower( trim( $value ) ) ) {
+			case '1':
+			case 'true':
+			case 'on':
+			case 'yes':
+				return true;
+			case '':
+			case '0':
+			case 'false':
+			case 'off':
+			case 'no':
+				return false;
+			default:
+				return null;
+		}
 	}
 
 	/**

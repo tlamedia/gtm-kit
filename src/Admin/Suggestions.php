@@ -595,7 +595,7 @@ final class Suggestions {
 					&& $this->get_tagging_server_domain() !== '';
 
 			case self::UPGRADE_NOTICE_CONTAINER_ONLY:
-				return (bool) $this->options->get( 'general', 'just_the_container' );
+				return Options::to_boolean( $this->options->get( 'general', 'just_the_container' ) );
 
 			default:
 				return false;

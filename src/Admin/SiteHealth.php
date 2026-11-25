@@ -679,7 +679,7 @@ final class SiteHealth {
 	public function test_container(): array {
 
 		$gtm_id        = (string) $this->options->get( 'general', 'gtm_id' );
-		$option_active = (bool) $this->options->get( 'general', 'container_active' );
+		$option_active = Options::to_boolean( $this->options->get( 'general', 'container_active' ) );
 		$filter_active = (bool) apply_filters( 'gtmkit_container_active', true );
 
 		$settings_link = $this->action_link(
@@ -794,7 +794,7 @@ final class SiteHealth {
 	 */
 	public function test_consent(): array {
 
-		$defaults = (bool) $this->options->get( 'general', 'gcm_default_settings' );
+		$defaults = Options::to_boolean( $this->options->get( 'general', 'gcm_default_settings' ) );
 		$cmp      = CMPDetection::detect_active_cmp();
 		$cmp_name = CMPDetection::get_display_name( $cmp );
 

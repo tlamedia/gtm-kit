@@ -245,7 +245,7 @@ final class WooCommerce extends AbstractEcommerce {
 	 */
 	public function get_global_settings( array $global_settings ): array {
 
-		$global_settings['wc']['use_sku']                     = (bool) $this->options->get( 'integrations', 'woocommerce_use_sku' );
+		$global_settings['wc']['use_sku']                     = Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_use_sku' ) );
 		$global_settings['wc']['pid_prefix']                  = $this->prefix_item_id();
 		$global_settings['wc']['add_shipping_info']['config'] = (int) $this->options->get( 'integrations', 'woocommerce_shipping_info' );
 		$global_settings['wc']['add_payment_info']['config']  = (int) $this->options->get( 'integrations', 'woocommerce_payment_info' );

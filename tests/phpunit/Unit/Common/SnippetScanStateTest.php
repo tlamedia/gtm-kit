@@ -55,6 +55,13 @@ final class SnippetScanStateTest extends TestCase {
 	private array $written = [];
 
 	/**
+	 * The arguments the last stubbed `wp_remote_get` call carried.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private array $request_args = [];
+
+	/**
 	 * The value the stubbed `wp_get_environment_type` returns.
 	 *
 	 * @var string
@@ -123,7 +130,13 @@ final class SnippetScanStateTest extends TestCase {
 			static fn( $args, $defaults = [] ) => array_merge( (array) $defaults, (array) $args )
 		);
 
-		Functions\when( 'wp_remote_get' )->alias( fn() => $this->response );
+		Functions\when( 'wp_remote_get' )->alias(
+			function ( $url, $args = [] ) {
+				$this->request_args = (array) $args;
+
+				return $this->response;
+			}
+		);
 
 		Functions\when( 'is_wp_error' )->alias( static fn( $thing ) => $thing instanceof WP_Error );
 
@@ -537,5 +550,282 @@ final class SnippetScanStateTest extends TestCase {
 		$this->assertSame( '', $engine->get_result()['duplicate']['type'] );
 		$this->assertNull( $engine->has_container() );
 		$this->assertNull( $engine->has_duplicate_tracking() );
+	}
+
+	/**
+	 * A loader a CDN adds for the site's own container is not a duplicate.
+	 *
+	 * The page is the one Cloudflare's Google tag gateway serves when the
+	 * request accepts HTML: two scripts at the top of the head, then GTM
+	 * Kit's own snippet, untouched. Two loaders for one container start one
+	 * measurement, so the page must not be reported as loading it twice.
+	 */
+	public function test_a_cdn_gateway_loader_beside_our_own_is_not_a_duplicate(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare' ) );
+
+		$engine = new SnippetScan( new Options() );
+		$result = $engine->run_scan();
+
+		$this->assertSame( SnippetScan::STATE_FOUND, $result['state'] );
+		$this->assertSame( '', $result['duplicate']['type'] );
+		$this->assertFalse( $engine->has_duplicate_tracking() );
+		$this->assertTrue( $result['gateway']['found'] );
+		$this->assertSame( '/k7qz/', $result['gateway']['path'] );
+		$this->assertSame( 'GTM-58ZM9SF', $result['gateway']['container'] );
+		$this->assertSame( 'cloudflare', $result['gateway']['cdn'] );
+	}
+
+	/**
+	 * The scan asks for the page the way a browser does.
+	 *
+	 * An edge that varies the response on `Accept` adds its loader only to
+	 * requests that accept HTML.
+	 */
+	public function test_the_scan_request_accepts_html(): void {
+		$this->scan();
+
+		$this->assertStringContainsString( 'text/html', (string) $this->request_args['headers']['Accept'] );
+		$this->assertSame( [], $this->request_args['cookies'] );
+	}
+
+	/**
+	 * Without the loader in the page there is no gateway finding.
+	 */
+	public function test_the_page_without_the_cdn_loader_has_no_gateway_finding(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare-without-html-accept' ) );
+
+		$engine = new SnippetScan( new Options() );
+		$result = $engine->run_scan();
+
+		$this->assertFalse( $result['gateway']['found'] );
+		$this->assertFalse( $engine->has_cdn_gateway() );
+	}
+
+	/**
+	 * Beside GTM Kit's own gateway loader, the CDN's loader is still a finding and not a duplicate.
+	 */
+	public function test_a_cdn_gateway_loader_beside_our_own_gateway_is_not_a_duplicate(): void {
+		$this->stored['gtmkit']['general']['gtm_id']             = 'GTM-58ZM9SF';
+		$this->stored['gtmkit']['general']['google_tag_gateway'] = true;
+		$this->response = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare-plus-own-gateway' ) );
+
+		$result = $this->scan();
+
+		$this->assertSame( '', $result['duplicate']['type'] );
+		$this->assertTrue( $result['gateway']['found'] );
+	}
+
+	/**
+	 * A CDN loader for some other container is a second container.
+	 */
+	public function test_a_cdn_gateway_loader_for_another_container_is_a_second_container(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare-other-container' ) );
+
+		$result = $this->scan();
+
+		$this->assertSame( SnippetScan::DUPLICATE_CONTAINERS, $result['duplicate']['type'] );
+		$this->assertSame( [ 'GTM-OTHER77', 'GTM-58ZM9SF' ], $result['duplicate']['containers'] );
+		$this->assertFalse( $result['gateway']['found'] );
+	}
+
+	/**
+	 * With GTM Kit's container output off, the CDN loader alone is found tracking and the finding.
+	 */
+	public function test_a_cdn_gateway_loader_without_our_snippet_is_found(): void {
+		$this->stored['gtmkit']['general']['gtm_id']           = 'GTM-58ZM9SF';
+		$this->stored['gtmkit']['general']['container_active'] = false;
+		$this->response                                        = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare-only' ) );
+
+		$result = $this->scan();
+
+		$this->assertSame( SnippetScan::STATE_FOUND, $result['state'] );
+		$this->assertSame( '', $result['duplicate']['type'] );
+		$this->assertTrue( $result['gateway']['found'] );
+	}
+
+	/**
+	 * Without Cloudflare's developer id the CDN is not named.
+	 */
+	public function test_an_unnamed_cdn_gateway_loader_carries_no_cdn_name(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response( $this->fixture( 'cdn-gateway-unnamed' ) );
+
+		$result = $this->scan();
+
+		$this->assertTrue( $result['gateway']['found'] );
+		$this->assertSame( '/metrics/', $result['gateway']['path'] );
+		$this->assertSame( '', $result['gateway']['cdn'] );
+	}
+
+	/**
+	 * A real duplicate is still reported, with the gateway finding beside it.
+	 */
+	public function test_a_real_duplicate_is_reported_beside_the_gateway_finding(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response(
+			str_replace(
+				'</head>',
+				// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Fixture markup for the parser, not a script this test outputs.
+				'<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-58ZM9SF"></script></head>',
+				$this->fixture( 'cdn-gateway-cloudflare' )
+			)
+		);
+
+		$result = $this->scan();
+
+		$this->assertSame( SnippetScan::DUPLICATE_REPEATED, $result['duplicate']['type'] );
+		$this->assertTrue( $result['gateway']['found'] );
+	}
+
+	/**
+	 * A result stored before the gateway finding existed still reads, as not found.
+	 */
+	public function test_a_stored_result_without_the_gateway_key_reads_as_not_found(): void {
+		$this->stored[ SnippetScan::OPTION ] = [
+			'schema'          => SnippetScan::SCHEMA_VERSION,
+			'state'           => SnippetScan::STATE_FOUND,
+			'scanned_at'      => 1,
+			'implementations' => [],
+			'duplicate'       => [
+				'type'       => '',
+				'containers' => [],
+				'culprit'    => '',
+			],
+		];
+
+		$engine = new SnippetScan( new Options() );
+
+		$this->assertNotNull( $engine->get_result() );
+		$this->assertFalse( $engine->has_duplicate_tracking() );
+		$this->assertFalse( $engine->has_cdn_gateway() );
+	}
+
+	/**
+	 * With nothing settled, whether a CDN adds a loader is an open question.
+	 */
+	public function test_the_gateway_finding_is_open_until_something_settles_it(): void {
+		$engine = new SnippetScan( new Options() );
+
+		$this->assertNull( $engine->has_cdn_gateway() );
+
+		$this->response = new WP_Error( 'http_request_failed' );
+		$engine->run_scan();
+
+		$this->assertNull( $engine->has_cdn_gateway() );
+	}
+
+	/**
+	 * A browser check finds the loader the daily scan could not see.
+	 */
+	public function test_a_browser_check_finding_stands_beside_a_daily_scan_that_saw_nothing(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare-without-html-accept' ) );
+
+		$engine = new SnippetScan( new Options() );
+		$engine->run_scan();
+
+		$this->assertFalse( $engine->has_cdn_gateway() );
+
+		$finding = $engine->record_browser_check( $this->fixture( 'cdn-gateway-cloudflare' ) );
+
+		$this->assertTrue( $finding['found'] );
+		$this->assertTrue( $engine->has_cdn_gateway() );
+		$this->assertSame( '/k7qz/', $engine->get_cdn_gateway()['path'] );
+
+		// The browser check replaces only its own finding.
+		$engine->record_browser_check( $this->fixture( 'cdn-gateway-cloudflare-without-html-accept' ) );
+
+		$this->assertFalse( $engine->has_cdn_gateway() );
+	}
+
+	/**
+	 * The browser check stores the finding and a timestamp, never the page.
+	 */
+	public function test_a_browser_check_stores_only_the_finding(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+
+		( new SnippetScan( new Options() ) )->record_browser_check( $this->fixture( 'cdn-gateway-cloudflare' ) );
+
+		$stored = $this->stored[ SnippetScan::BROWSER_CHECK_OPTION ];
+
+		$this->assertSame( [ 'checked_at', 'gateway' ], array_keys( $stored ) );
+		$this->assertIsInt( $stored['checked_at'] );
+		$this->assertSame( [ 'found', 'path', 'container', 'cdn' ], array_keys( $stored['gateway'] ) );
+		$this->assertSame( '/k7qz/', $stored['gateway']['path'] );
+	}
+
+	/**
+	 * A page that is not HTML, or is too large, stores nothing.
+	 */
+	public function test_a_browser_check_refuses_what_is_not_a_page(): void {
+		$engine = new SnippetScan( new Options() );
+
+		$this->assertNull( $engine->record_browser_check( '{"not":"a page"}' ) );
+		$this->assertNull( $engine->record_browser_check( '<html><body>' . str_repeat( 'x', SnippetScan::BROWSER_CHECK_MAX_BYTES ) . '</body></html>' ) );
+		$this->assertArrayNotHasKey( SnippetScan::BROWSER_CHECK_OPTION, $this->stored );
+	}
+
+	/**
+	 * The browser check is due once a day at most.
+	 */
+	public function test_the_browser_check_is_due_at_most_once_a_day(): void {
+		$engine = new SnippetScan( new Options() );
+
+		$this->assertTrue( $engine->is_browser_check_due() );
+
+		$engine->record_browser_check( $this->fixture( 'no-tracking' ) );
+
+		$this->assertFalse( $engine->is_browser_check_due() );
+
+		$this->stored[ SnippetScan::BROWSER_CHECK_OPTION ]['checked_at'] = time() - DAY_IN_SECONDS - 1;
+
+		$this->assertTrue( $engine->is_browser_check_due() );
+	}
+
+	/**
+	 * A later daily scan without the loader asks the browser to look again, without clearing the finding.
+	 */
+	public function test_a_later_daily_scan_without_the_loader_makes_a_browser_finding_due_again(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare-without-html-accept' ) );
+
+		$engine = new SnippetScan( new Options() );
+		$engine->record_browser_check( $this->fixture( 'cdn-gateway-cloudflare' ) );
+		$this->stored[ SnippetScan::BROWSER_CHECK_OPTION ]['checked_at'] = time() - HOUR_IN_SECONDS;
+
+		$this->assertFalse( $engine->is_browser_check_due() );
+
+		$engine->run_scan();
+
+		$this->assertTrue( $engine->has_cdn_gateway(), 'The daily scan alone must not clear what the browser saw.' );
+		$this->assertTrue( $engine->is_browser_check_due() );
+
+		// The browser looks again and confirms it: not due until the next disagreement.
+		$engine->record_browser_check( $this->fixture( 'cdn-gateway-cloudflare' ) );
+
+		$this->assertFalse( $engine->is_browser_check_due() );
+	}
+
+	/**
+	 * A daily scan that ran before the browser check, or could not settle, leaves the check not due.
+	 */
+	public function test_an_older_or_inconclusive_daily_scan_leaves_a_browser_finding_not_due(): void {
+		$this->stored['gtmkit']['general']['gtm_id'] = 'GTM-58ZM9SF';
+		$this->response                              = $this->html_response( $this->fixture( 'cdn-gateway-cloudflare-without-html-accept' ) );
+
+		$engine = new SnippetScan( new Options() );
+		$engine->run_scan();
+		$this->stored[ SnippetScan::OPTION ]['scanned_at'] = time() - HOUR_IN_SECONDS;
+		$engine->record_browser_check( $this->fixture( 'cdn-gateway-cloudflare' ) );
+
+		$this->assertFalse( $engine->is_browser_check_due() );
+
+		$this->response = new WP_Error( 'http_request_failed' );
+		$engine->run_scan();
+
+		$this->assertFalse( $engine->is_browser_check_due() );
 	}
 }

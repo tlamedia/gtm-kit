@@ -42,8 +42,8 @@ final class BasicDatalayerData {
 	 */
 	public function __construct( Options $options ) {
 		$this->options                 = $options;
-		$this->set_datalayer_post_type = (bool) $this->options->get( 'general', 'datalayer_post_type' );
-		$this->set_datalayer_page_type = (bool) $this->options->get( 'general', 'datalayer_page_type' );
+		$this->set_datalayer_post_type = Options::to_boolean( $this->options->get( 'general', 'datalayer_post_type' ) );
+		$this->set_datalayer_page_type = Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) );
 	}
 
 	/**

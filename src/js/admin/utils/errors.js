@@ -60,13 +60,15 @@ export class APIError extends GTMKitError {
  */
 export class ValidationError extends GTMKitError {
 	/**
-	 * @param {string} message - Error message
-	 * @param {string} field   - Field name that failed validation
+	 * @param {string}      message    - Error message
+	 * @param {string}      field      - Field name that failed validation
+	 * @param {string|null} serverCode - The error code the server answered with, if any
 	 */
-	constructor( message, field = null ) {
+	constructor( message, field = null, serverCode = null ) {
 		super( message, 'VALIDATION_ERROR' );
 		this.name = 'ValidationError';
 		this.field = field;
+		this.serverCode = serverCode;
 
 		if ( Error.captureStackTrace ) {
 			Error.captureStackTrace( this, ValidationError );

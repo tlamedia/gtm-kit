@@ -362,6 +362,7 @@ final class NotificationsHandler {
 	 */
 	public function deactivate_hook(): void {
 		$this->clear_notifications();
+		$this->remove_storage();
 	}
 
 	/**
@@ -404,6 +405,13 @@ final class NotificationsHandler {
 	 * @return void
 	 */
 	public function update_storage(): void {
+		// A handler first used after `init` priority 1 has never read the
+		// stored set, so its empty set says nothing about what is stored.
+		// Writing it back would wipe every notification the user has.
+		if ( ! $this->notifications_retrieved ) {
+			return;
+		}
+
 		$notifications = $this->notifications;
 
 		/**

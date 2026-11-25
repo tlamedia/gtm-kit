@@ -8,6 +8,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import SettingsService from '../services/SettingsService';
+import { isOn } from '../utils/readBoolean';
 import { getAllFields, getSectionItems } from './assemble';
 import { getCapability, getSections } from './capabilities';
 
@@ -36,8 +37,6 @@ export const INTEGRATIONS_CONTEXT = {
 		],
 	},
 };
-
-const isOn = ( value ) => value === true || value === 1 || value === '1';
 
 /**
  * The status of an integration: its plugin is not active (Not installed), or it

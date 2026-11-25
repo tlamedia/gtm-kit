@@ -7,7 +7,9 @@
 
 namespace TLA_Media\GTM_Kit\Tests\Unit\Installation;
 
+use TLA_Media\GTM_Kit\Admin\CdnGatewayNotice;
 use TLA_Media\GTM_Kit\Admin\PremiumTriggerCooldown;
+use TLA_Media\GTM_Kit\Admin\ReviewAsk;
 use TLA_Media\GTM_Kit\Admin\StapeLoaderNotice;
 use TLA_Media\GTM_Kit\Common\GoogleTagGatewayHealth;
 use TLA_Media\GTM_Kit\Common\SnippetScan;
@@ -33,8 +35,11 @@ final class UninstallTest extends TestCase {
 			'gateway notice'            => [ GoogleTagGatewayHealth::NOTICE_DISMISSED_OPTION ],
 			'gateway blocked notice'    => [ GoogleTagGatewayHealth::BLOCKED_NOTICE_DISMISSED_OPTION ],
 			'snippet scan'              => [ SnippetScan::OPTION ],
+			'cdn gateway check'         => [ SnippetScan::BROWSER_CHECK_OPTION ],
+			'cdn gateway notice'        => [ CdnGatewayNotice::DISMISSED_OPTION ],
 			'support sync'              => [ SupportSync::OPTION ],
 			'upgrade notice dismissals' => [ PremiumTriggerCooldown::OPTION ],
+			'review ask'                => [ ReviewAsk::OPTION ],
 		];
 	}
 
@@ -49,5 +54,15 @@ final class UninstallTest extends TestCase {
 		$source = (string) file_get_contents( dirname( __DIR__, 4 ) . '/uninstall.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a local plugin file.
 
 		$this->assertStringContainsString( "delete_option( '" . $option . "' );", $source );
+	}
+
+	/**
+	 * Uninstalling deletes leftover settings-change lock rows by their prefix.
+	 */
+	public function test_uninstall_deletes_settings_change_lock_rows(): void {
+		$source = (string) file_get_contents( dirname( __DIR__, 4 ) . '/uninstall.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a local plugin file.
+
+		$this->assertStringContainsString( 'WHERE option_name LIKE %s', $source );
+		$this->assertStringContainsString( "\$wpdb->esc_like( 'gtmkit_settings_change_lock_' ) . '%'", $source );
 	}
 }

@@ -98,7 +98,7 @@ final class EasyDigitalDownloads extends AbstractEcommerce {
 	 */
 	public function get_global_settings( array $global_settings ): array {
 
-		$global_settings['edd']['use_sku']                    = (bool) $this->options->get( 'integrations', 'edd_use_sku' );
+		$global_settings['edd']['use_sku']                    = Options::to_boolean( $this->options->get( 'integrations', 'edd_use_sku' ) );
 		$global_settings['edd']['add_payment_info']['config'] = (int) $this->options->get( 'integrations', 'edd_payment_info' );
 		$global_settings['edd']['text']                       = [
 			'payment-method-not-found' => __( 'Payment method not found', 'gtm-kit' ),

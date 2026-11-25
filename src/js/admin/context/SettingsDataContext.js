@@ -35,6 +35,7 @@ import * as ActionTypes from '../constants/actionTypes';
 
 /*Utils*/
 import { getUserFriendlyMessage } from '../utils/errorHandler';
+import { ValidationError } from '../utils/errors';
 
 /*Context*/
 import { ToastContext } from './ToastContext';
@@ -194,8 +195,22 @@ export const SettingsDataProvider = ( { children } ) => {
 				},
 			} );
 		} catch ( error ) {
-			// Get user-friendly error message
-			const errorMessage = getUserFriendlyMessage( error );
+			// A rejected save names its settings as the screen shows them.
+			// Naming them needs the field registry, which the wizard does not
+			// otherwise load, so it is fetched only when a save is rejected.
+			let errorMessage = null;
+
+			if ( error instanceof ValidationError ) {
+				try {
+					const { getRejectedSaveMessage } =
+						await import( '../utils/rejectedSaveMessage' );
+					errorMessage = getRejectedSaveMessage( error );
+				} catch {
+					errorMessage = null;
+				}
+			}
+
+			errorMessage = errorMessage ?? getUserFriendlyMessage( error );
 
 			dispatch( {
 				type: ActionTypes.UPDATE_STATE,

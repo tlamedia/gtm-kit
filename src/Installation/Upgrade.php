@@ -11,6 +11,8 @@ use TLA_Media\GTM_Kit\Common\Conditionals\WooCommerceConditional;
 use TLA_Media\GTM_Kit\Common\SnippetScan;
 use TLA_Media\GTM_Kit\Common\StapeLoader;
 use TLA_Media\GTM_Kit\Options\Options;
+use TLA_Media\GTM_Kit\Options\OptionSchema;
+use TLA_Media\GTM_Kit\Options\OptionValidator;
 
 /**
  * Upgrade
@@ -69,6 +71,7 @@ final class Upgrade {
 			'2.10'   => 'v210_upgrade',
 			'2.18.1' => 'v2181_upgrade',
 			'2.20.2' => 'v2202_upgrade',
+			'2.24.1' => 'v2241_upgrade',
 		];
 
 		$current_version = \get_option( 'gtmkit_version' );
@@ -323,6 +326,46 @@ final class Upgrade {
 
 		if ( false !== $stored && ! StapeLoader::is_checked( $stored ) ) {
 			\delete_option( StapeLoader::OPTION );
+		}
+	}
+
+	/**
+	 * Upgrade routine for v2.24.1
+	 *
+	 * Put every stored setting with a declared type into that type, the
+	 * same way a save repairs a value it carries unchanged: readable booleans
+	 * such as "on" become real booleans, and values that cannot be read take
+	 * the setting's default. Settings with no schema entry are left alone.
+	 *
+	 * The settings are written directly rather than saved, because a save
+	 * refuses everything when any one value fails validation, and runs
+	 * processors that can send requests. Nothing is written when nothing
+	 * changed.
+	 */
+	protected function v2241_upgrade(): void {
+		$stored = \get_option( Options::OPTION_NAME, [] );
+
+		if ( ! is_array( $stored ) ) {
+			return;
+		}
+
+		$validator = new OptionValidator();
+		$repaired  = $stored;
+
+		foreach ( OptionSchema::get_schema() as $group => $keys ) {
+			if ( ! isset( $repaired[ $group ] ) || ! is_array( $repaired[ $group ] ) ) {
+				continue;
+			}
+
+			foreach ( array_keys( $keys ) as $key ) {
+				if ( array_key_exists( $key, $repaired[ $group ] ) ) {
+					$repaired[ $group ][ $key ] = $validator->normalise( $group, $key, $repaired[ $group ][ $key ] );
+				}
+			}
+		}
+
+		if ( $repaired !== $stored ) {
+			$this->options->replace_stored( $repaired );
 		}
 	}
 }

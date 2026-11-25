@@ -155,7 +155,7 @@ final class ConsentSignalSourceRegistry {
 			'is_active'    => static function () use ( $options ): bool {
 				return (bool) apply_filters(
 					'gtmkit_consent_default_settings_enabled',
-					(bool) $options->get( 'general', 'gcm_default_settings' )
+					Options::to_boolean( $options->get( 'general', 'gcm_default_settings' ) )
 				);
 			},
 			'read'         => $read,

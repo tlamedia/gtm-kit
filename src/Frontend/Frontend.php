@@ -242,7 +242,7 @@ final class Frontend {
 		 */
 		$consent_enabled = (bool) apply_filters(
 			'gtmkit_consent_default_settings_enabled',
-			(bool) $this->options->get( 'general', 'gcm_default_settings' )
+			Options::to_boolean( $this->options->get( 'general', 'gcm_default_settings' ) )
 		);
 
 		/**
@@ -280,8 +280,8 @@ final class Frontend {
 		}
 
 		$wait_for_update    = (int) $this->options->get( 'general', 'gcm_wait_for_update' );
-		$ads_data_redaction = (bool) $this->options->get( 'general', 'gcm_ads_data_redaction' );
-		$url_passthrough    = (bool) $this->options->get( 'general', 'gcm_url_passthrough' );
+		$ads_data_redaction = Options::to_boolean( $this->options->get( 'general', 'gcm_ads_data_redaction' ) );
+		$url_passthrough    = Options::to_boolean( $this->options->get( 'general', 'gcm_url_passthrough' ) );
 
 		// Build the inner body of gtag('consent', 'default', { ... }) so the
 		// conditional wait_for_update and region fields don't leak template
@@ -335,7 +335,7 @@ final class Frontend {
 			});
 			<?php echo $ads_data_redaction ? 'gtag("set", "ads_data_redaction", true);' : ''; ?>
 			<?php echo $url_passthrough ? 'gtag("set", "url_passthrough", true);' : ''; ?>
-		} else if ( window.gtmkit_settings.console_log === 'on' ) {
+		} else if ( window.gtmkit_settings.console_log === true || window.gtmkit_settings.console_log === 'on' ) {
 			console.warn('GTM Kit: gtag is already defined')
 		}
 		window.gtmkit.consent = {

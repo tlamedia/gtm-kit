@@ -106,7 +106,7 @@ final class GoogleTagGateway {
 	 * @return bool
 	 */
 	public function is_enabled(): bool {
-		return (bool) $this->options->get( 'general', 'google_tag_gateway' );
+		return Options::to_boolean( $this->options->get( 'general', 'google_tag_gateway' ) );
 	}
 
 	/**

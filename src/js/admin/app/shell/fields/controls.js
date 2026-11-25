@@ -9,6 +9,7 @@ import { useNotification } from '../../../hooks/useNotification';
 import { parseKey, resolveOptions } from '../../../registry/controls';
 import { getTransform } from '../../../registry/transforms';
 import { NO_AUTOFILL } from '../../../constants/autofill';
+import { toBoolean } from '../../../utils/readBoolean';
 
 export const BOX =
 	'gtmkit-h-[36px] gtmkit-border gtmkit-border-border-default gtmkit-rounded-md gtmkit-bg-white gtmkit-px-3 gtmkit-text-[13px] gtmkit-text-text-primary focus:gtmkit-border-brand-primary focus:gtmkit-outline-none disabled:gtmkit-opacity-50';
@@ -25,7 +26,7 @@ const ShellToggle = ( { field, disabled } ) => {
 	const { group, name } = parseKey( field.key );
 	const [ value, setValue ] = useSettingField( group, name );
 	const { removeNotification } = useNotification();
-	const on = ! disabled && Boolean( value );
+	const on = ! disabled && toBoolean( value );
 
 	return (
 		<Pill
@@ -33,7 +34,7 @@ const ShellToggle = ( { field, disabled } ) => {
 			disabled={ disabled }
 			label={ field.label }
 			onClick={ () => {
-				setValue( ! Boolean( value ) );
+				setValue( ! toBoolean( value ) );
 				if ( field.notificationId ) {
 					removeNotification( field.notificationId );
 				}

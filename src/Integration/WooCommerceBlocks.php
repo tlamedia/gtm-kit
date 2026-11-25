@@ -298,7 +298,7 @@ final class WooCommerceBlocks {
 				// The engagement search event on the results page owns the
 				// `search` event while it is on, so the Product Search block
 				// listener stands down and a search is counted once.
-				'searchOnResultsPage' => (bool) $this->options->get( 'general', 'engagement_event_search_enabled' ),
+				'searchOnResultsPage' => Options::to_boolean( $this->options->get( 'general', 'engagement_event_search_enabled' ) ),
 			]
 		);
 	}

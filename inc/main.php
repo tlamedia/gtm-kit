@@ -14,6 +14,7 @@ use TLA_Media\GTM_Kit\Admin\Analytics;
 use TLA_Media\GTM_Kit\Admin\CommandPalette;
 use TLA_Media\GTM_Kit\Admin\ConsentDefaultsCheck;
 use TLA_Media\GTM_Kit\Admin\GeneralOptionsPage;
+use TLA_Media\GTM_Kit\Admin\CdnGatewayNotice;
 use TLA_Media\GTM_Kit\Admin\GoogleTagGatewayNotice;
 use TLA_Media\GTM_Kit\Admin\GoogleTagGatewaySiteHealth;
 use TLA_Media\GTM_Kit\Admin\Introductions\UI\Introductions_Integration;
@@ -315,6 +316,7 @@ function gtmkit_admin_init(): void {
 	GoogleTagGatewaySiteHealth::register( $options );
 	GoogleTagGatewayNotice::register( $options );
 	StapeLoaderNotice::register( $options );
+	CdnGatewayNotice::register( $snippet_scan, $options );
 	SupportSync::register( $options, $util );
 	if ( ( new PremiumConditional() )->is_met() ) {
 		add_filter( 'plugin_action_links_' . plugin_basename( GTMKIT_FILE ), 'TLA_Media\GTM_Kit\gtmkit_remove_deactivation_link', 11, 1 );

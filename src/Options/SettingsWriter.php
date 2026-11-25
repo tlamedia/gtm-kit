@@ -132,11 +132,13 @@ final class SettingsWriter {
 	 * @return array{settings: array<string, array{current: mixed, proposed: mixed, kept: bool}>, invalid: array<string, string>, gateway_refusal: string|null, gateway_checked_on_save: bool}
 	 */
 	public function preview( array $changes ): array {
-		$current = $this->options->get_all_raw();
-		$merged  = $this->merge( $changes );
-		$invalid = [];
+		$validator = new OptionValidator();
+		$current   = $this->options->get_all_raw();
+		$changes   = $validator->repair_stored_values( $changes );
+		$merged    = $validator->repair_stored_values( $this->merge( $changes ) );
+		$invalid   = [];
 
-		foreach ( ( new OptionValidator() )->validate_all( $merged ) as $option_key => $result ) {
+		foreach ( $validator->validate_all( $merged ) as $option_key => $result ) {
 			if ( ! $result->is_valid() ) {
 				$invalid[ $option_key ] = self::describe_invalid( $result );
 			}
@@ -300,11 +302,11 @@ final class SettingsWriter {
 			return null;
 		}
 
-		// Only the values the validator accepts as "on" count as a switch-on.
+		// Only the values the validator reads as "on" count as a switch-on.
 		// Anything else is either off or rejected by validation, which then
 		// names the setting, so a string such as "false" never triggers the
 		// network checks or a refusal that blames the gateway.
-		if ( ! in_array( $submitted['general']['google_tag_gateway'] ?? false, [ true, 1, '1', 'true' ], true ) ) {
+		if ( true !== Options::read_boolean( $submitted['general']['google_tag_gateway'] ?? false ) ) {
 			return null;
 		}
 

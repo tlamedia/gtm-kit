@@ -223,7 +223,7 @@ final class StapeLoader {
 	 * @return bool
 	 */
 	public function is_switched_on(): bool {
-		return (bool) $this->options->get( 'general', 'sgtm_stape_issued_loader' );
+		return Options::to_boolean( $this->options->get( 'general', 'sgtm_stape_issued_loader' ) );
 	}
 
 	/**
@@ -232,7 +232,7 @@ final class StapeLoader {
 	 * @return bool
 	 */
 	public function is_enabled(): bool {
-		if ( ! $this->is_switched_on() || (bool) $this->options->get( 'general', 'google_tag_gateway' ) ) {
+		if ( ! $this->is_switched_on() || Options::to_boolean( $this->options->get( 'general', 'google_tag_gateway' ) ) ) {
 			return false;
 		}
 
@@ -253,7 +253,7 @@ final class StapeLoader {
 			'identifier'     => (string) $this->options->get( 'general', 'sgtm_container_identifier' ),
 			'gtm_id'         => (string) $this->options->get( 'general', 'gtm_id' ),
 			'domain'         => (string) $this->options->get( 'general', 'sgtm_domain' ),
-			'cookie_keeper'  => (bool) $this->options->get( 'general', 'sgtm_cookie_keeper' ),
+			'cookie_keeper'  => Options::to_boolean( $this->options->get( 'general', 'sgtm_cookie_keeper' ) ),
 			'datalayer_name' => ( $datalayer_name !== '' ) ? $datalayer_name : 'dataLayer',
 		];
 	}
