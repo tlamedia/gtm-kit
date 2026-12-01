@@ -57,7 +57,7 @@ final class TaxResolver {
 	 * @return bool True when totals/prices must be reported excluding tax.
 	 */
 	public function resolve_tax_mode(): bool {
-		$exclude_tax = (bool) $this->options->get( 'integrations', 'woocommerce_exclude_tax' );
+		$exclude_tax = Options::to_boolean( $this->options->get( 'integrations', 'woocommerce_exclude_tax' ) );
 
 		/**
 		 * Filter the resolved tax mode for the data layer.

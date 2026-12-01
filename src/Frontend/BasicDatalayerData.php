@@ -42,8 +42,8 @@ final class BasicDatalayerData {
 	 */
 	public function __construct( Options $options ) {
 		$this->options                 = $options;
-		$this->set_datalayer_post_type = (bool) $this->options->get( 'general', 'datalayer_post_type' );
-		$this->set_datalayer_page_type = (bool) $this->options->get( 'general', 'datalayer_page_type' );
+		$this->set_datalayer_post_type = Options::to_boolean( $this->options->get( 'general', 'datalayer_post_type' ) );
+		$this->set_datalayer_page_type = Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) );
 	}
 
 	/**
@@ -80,7 +80,7 @@ final class BasicDatalayerData {
 			}
 			$datalayer = $this->get_singular_datalayer_content( $datalayer );
 		} elseif ( is_archive() || is_post_type_archive() ) {
-			if ( ( is_tax() || is_category() ) && $this->options->get( 'general', 'datalayer_categories' ) ) {
+			if ( ( is_tax() || is_category() ) && Options::to_boolean( $this->options->get( 'general', 'datalayer_categories' ) ) ) {
 				$categories = get_the_category();
 				foreach ( $categories as $category ) {
 					$datalayer['pageCategory'][] = $category->slug;
@@ -123,7 +123,7 @@ final class BasicDatalayerData {
 	 */
 	public function get_priority_datalayer_content( array $datalayer ): array {
 
-		if ( $this->options->get( 'general', 'datalayer_page_type' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_page_type' ) ) ) {
 			$page_type = get_post_meta( get_the_ID(), 'gtmkit_page_type', true );
 			if ( $page_type ) {
 				$datalayer['pageType'] = $page_type;
@@ -143,7 +143,7 @@ final class BasicDatalayerData {
 
 		global $post;
 
-		if ( $this->options->get( 'general', 'datalayer_categories' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_categories' ) ) ) {
 			$post_categories = get_the_category();
 			if ( $post_categories ) {
 				foreach ( $post_categories as $category ) {
@@ -152,7 +152,7 @@ final class BasicDatalayerData {
 			}
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_tags' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_tags' ) ) ) {
 			$post_tags = get_the_tags();
 			if ( $post_tags ) {
 				foreach ( $post_tags as $tag ) {
@@ -161,24 +161,24 @@ final class BasicDatalayerData {
 			}
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_post_title' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_post_title' ) ) ) {
 			$datalayer['postTitle'] = $post->post_title;
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_post_id' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_post_id' ) ) ) {
 			$datalayer['postId'] = $post->ID;
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_post_date' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_post_date' ) ) ) {
 			$datalayer['postDate'] = get_the_date( 'Y-m-d' );
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_post_author_id' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_post_author_id' ) ) ) {
 			$author                  = get_userdata( $post->post_author );
 			$datalayer['authorName'] = $author->display_name;
 		}
 
-		if ( $this->options->get( 'general', 'datalayer_post_author_name' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'datalayer_post_author_name' ) ) ) {
 			$datalayer['authorId'] = (int) $post->post_author;
 		}
 

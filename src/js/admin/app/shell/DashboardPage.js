@@ -13,7 +13,9 @@ import { SettingsDataContext } from '../../context/SettingsDataContext';
 import { useNotification } from '../../hooks';
 import SettingsService from '../../services/SettingsService';
 import { safeHref } from '../../utils/safeUrl';
+import { isOn } from '../../utils/readBoolean';
 import { InfoCard, InfoRow, ExternalAction } from './InfoList';
+import DashboardSlot from './DashboardSlot';
 
 const DOCS_URL = 'https://gtmkit.com/documentation/';
 
@@ -43,8 +45,6 @@ const SEVERITY_DOT = {
 	error: 'gtmkit-bg-[#d63638]',
 	warning: 'gtmkit-bg-[#dba617]',
 };
-
-const isOn = ( value ) => value === true || value === 1 || value === '1';
 
 /**
  * A headline metric card: a label with optional status badge, a value and a
@@ -370,7 +370,7 @@ const DashboardPage = () => {
 					</div>
 					<p className="gtmkit-m-0 gtmkit-text-[13px] gtmkit-leading-normal gtmkit-text-text-secondary">
 						{ __(
-							'GTM Kit is sending data to your container. Generate the Tags, Triggers and Variables you still need in Google Tag Manager.',
+							'Generate the Tags, Triggers and Variables you need in Google Tag Manager.',
 							'gtm-kit'
 						) }
 					</p>
@@ -382,6 +382,8 @@ const DashboardPage = () => {
 					{ __( 'Open Template Assistant', 'gtm-kit' ) }
 				</Link>
 			</div>
+
+			<DashboardSlot />
 
 			<NeedsAttention
 				active={ checks }

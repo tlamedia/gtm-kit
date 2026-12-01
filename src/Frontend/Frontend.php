@@ -120,7 +120,7 @@ final class Frontend {
 			$options->get( 'general', 'excluded_url_patterns' )
 		);
 		$environment_suppressed = SiteEnvironment::suppresses_container( $options );
-		$base_active            = ( $options->get( 'general', 'container_active' ) && ! $url_excluded && ! $environment_suppressed );
+		$base_active            = ( Options::to_boolean( $options->get( 'general', 'container_active' ) ) && ! $url_excluded && ! $environment_suppressed );
 		$container_active       = (bool) apply_filters( 'gtmkit_container_active', $base_active );
 
 		return [
@@ -169,7 +169,7 @@ final class Frontend {
 			return;
 		}
 
-		if ( empty( $options->get( 'general', 'just_the_container' ) ) ) {
+		if ( ! Options::to_boolean( $options->get( 'general', 'just_the_container' ) ) ) {
 			add_action( 'wp_enqueue_scripts', [ $page, 'enqueue_settings_and_data_script' ], 5, 0 );
 			add_action( 'wp_enqueue_scripts', [ $page, 'enqueue_datalayer_content' ] );
 		}
@@ -177,11 +177,11 @@ final class Frontend {
 		if ( $container_active && $page->is_user_allowed() ) {
 			// Priority 6 so 'gtmkit-container' is registered before any dependent script (WP 6.9.1 validates deps at enqueue time).
 			add_action( 'wp_enqueue_scripts', [ $page, 'enqueue_header_script' ], 6 );
-		} elseif ( $options->get( 'general', 'console_log' ) ) {
+		} elseif ( Options::to_boolean( $options->get( 'general', 'console_log' ) ) ) {
 			add_action( 'wp_head', [ $page, 'container_disabled' ] );
 		}
 
-		if ( $options->get( 'general', 'load_js_event' ) ) {
+		if ( Options::to_boolean( $options->get( 'general', 'load_js_event' ) ) ) {
 			add_action( 'wp_enqueue_scripts', [ $page, 'enqueue_delay_js_script' ] );
 		}
 
@@ -212,7 +212,7 @@ final class Frontend {
 				'gtmkit_header_script_settings',
 				[
 					'datalayer_name' => $this->datalayer_name,
-					'console_log'    => $this->options->get( 'general', 'console_log' ),
+					'console_log'    => Options::to_boolean( $this->options->get( 'general', 'console_log' ) ),
 				]
 			);
 
@@ -242,7 +242,7 @@ final class Frontend {
 		 */
 		$consent_enabled = (bool) apply_filters(
 			'gtmkit_consent_default_settings_enabled',
-			(bool) $this->options->get( 'general', 'gcm_default_settings' )
+			Options::to_boolean( $this->options->get( 'general', 'gcm_default_settings' ) )
 		);
 
 		/**
@@ -280,8 +280,8 @@ final class Frontend {
 		}
 
 		$wait_for_update    = (int) $this->options->get( 'general', 'gcm_wait_for_update' );
-		$ads_data_redaction = (bool) $this->options->get( 'general', 'gcm_ads_data_redaction' );
-		$url_passthrough    = (bool) $this->options->get( 'general', 'gcm_url_passthrough' );
+		$ads_data_redaction = Options::to_boolean( $this->options->get( 'general', 'gcm_ads_data_redaction' ) );
+		$url_passthrough    = Options::to_boolean( $this->options->get( 'general', 'gcm_url_passthrough' ) );
 
 		// Build the inner body of gtag('consent', 'default', { ... }) so the
 		// conditional wait_for_update and region fields don't leak template
@@ -335,7 +335,7 @@ final class Frontend {
 			});
 			<?php echo $ads_data_redaction ? 'gtag("set", "ads_data_redaction", true);' : ''; ?>
 			<?php echo $url_passthrough ? 'gtag("set", "url_passthrough", true);' : ''; ?>
-		} else if ( window.gtmkit_settings.console_log === 'on' ) {
+		} else if ( window.gtmkit_settings.console_log === true || window.gtmkit_settings.console_log === 'on' ) {
 			console.warn('GTM Kit: gtag is already defined')
 		}
 		window.gtmkit.consent = {
@@ -656,7 +656,7 @@ final class Frontend {
 		$domain = $this->options->get( 'general', 'sgtm_domain' ) ? $this->options->get( 'general', 'sgtm_domain' ) : 'www.googletagmanager.com';
 		$loader = ! empty( $this->options->get( 'general', 'sgtm_container_identifier' ) ) ? $this->options->get( 'general', 'sgtm_container_identifier' ) : 'gtm';
 
-		if ( $domain !== 'www.googletagmanager.com' && $loader !== 'gtm' && $this->options->get( 'general', 'sgtm_cookie_keeper' ) ) {
+		if ( $domain !== 'www.googletagmanager.com' && $loader !== 'gtm' && Options::to_boolean( $this->options->get( 'general', 'sgtm_cookie_keeper' ) ) ) {
 			$gtm_id = preg_replace( '/^GTM\-/i', '', $gtm_id );
 			echo "/* Google Tag Manager with Stape.io Cookie Keeper */\n";
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Every dynamic part is escaped where the script is assembled.
@@ -692,7 +692,7 @@ final class Frontend {
 		$domain = (string) $this->options->get( 'general', 'sgtm_domain' );
 		$query  = $loader['param'] . '=' . $loader['value'];
 
-		if ( $this->options->get( 'general', 'sgtm_cookie_keeper' ) ) {
+		if ( Options::to_boolean( $this->options->get( 'general', 'sgtm_cookie_keeper' ) ) ) {
 			echo "/* Google Tag Manager with Stape.io Cookie Keeper */\n";
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Every dynamic part is escaped where the script is assembled.
 			echo $this->get_cookie_keeper_script( $domain, $loader['path'], $query, '".js?"+o+v' );
@@ -810,13 +810,13 @@ final class Frontend {
 			if ( ! is_array( $cmp ) ) {
 				$cmp = [];
 			}
-			if ( ! empty( $cmp['cookiebot'] ) ) {
+			if ( Options::to_boolean( $cmp['cookiebot'] ?? false ) ) {
 				$built['data-cookieconsent'] = 'ignore';
 			}
-			if ( ! empty( $cmp['iubenda'] ) ) {
+			if ( Options::to_boolean( $cmp['iubenda'] ?? false ) ) {
 				$built['data-cmp-ab'] = '1';
 			}
-			if ( ! empty( $cmp['cookieyes'] ) ) {
+			if ( Options::to_boolean( $cmp['cookieyes'] ?? false ) ) {
 				$built['data-cookie-consent'] = 'ignore';
 			}
 			if ( ! empty( $cmp['custom']['name'] ) ) {

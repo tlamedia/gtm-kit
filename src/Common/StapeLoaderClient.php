@@ -243,7 +243,7 @@ final class StapeLoaderClient {
 	 * @return void
 	 */
 	private function log( int $status, string $reason, string $region ): void {
-		if ( ! $this->options->get( 'general', 'debug_log' ) ) {
+		if ( ! Options::to_boolean( $this->options->get( 'general', 'debug_log' ) ) ) {
 			return;
 		}
 

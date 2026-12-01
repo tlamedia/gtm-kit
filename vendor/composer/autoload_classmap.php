@@ -13,6 +13,7 @@ return array(
     'TLA_Media\\GTM_Kit\\Admin\\AdminAPI' => $baseDir . '/src/Admin/AdminAPI.php',
     'TLA_Media\\GTM_Kit\\Admin\\Analytics' => $baseDir . '/src/Admin/Analytics.php',
     'TLA_Media\\GTM_Kit\\Admin\\AssetsTrait' => $baseDir . '/src/Admin/AssetsTrait.php',
+    'TLA_Media\\GTM_Kit\\Admin\\CdnGatewayNotice' => $baseDir . '/src/Admin/CdnGatewayNotice.php',
     'TLA_Media\\GTM_Kit\\Admin\\CommandPalette' => $baseDir . '/src/Admin/CommandPalette.php',
     'TLA_Media\\GTM_Kit\\Admin\\ConsentDefaultsCheck' => $baseDir . '/src/Admin/ConsentDefaultsCheck.php',
     'TLA_Media\\GTM_Kit\\Admin\\GeneralOptionsPage' => $baseDir . '/src/Admin/GeneralOptionsPage.php',

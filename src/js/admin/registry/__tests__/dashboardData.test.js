@@ -51,6 +51,57 @@ describe( 'getDashboardMetrics', () => {
 		expect( consent.subtitle ).toBe( 'Region: DK, DE' );
 		expect( sgtm.value ).toBe( 'Off' );
 	} );
+
+	describe( 'Container subtitle', () => {
+		const containerFor = ( general ) =>
+			getDashboardMetrics( { general } )[ 0 ];
+
+		it( 'says injected only when a container is set and switched on', () => {
+			const container = containerFor( {
+				gtm_id: 'GTM-XYZ',
+				container_active: true,
+			} );
+
+			expect( container.subtitle ).toBe( 'Injected on all pages' );
+			expect( container.badge ).toBe( 'active' );
+		} );
+
+		it( 'says not injected when the container is switched off', () => {
+			const container = containerFor( {
+				gtm_id: 'GTM-XYZ',
+				container_active: 'false',
+			} );
+
+			expect( container.subtitle ).toBe( 'Not injected' );
+			expect( container.badge ).toBe( 'off' );
+		} );
+
+		it( 'says not injected when no container is set', () => {
+			const container = containerFor( {
+				gtm_id: '',
+				container_active: true,
+			} );
+
+			expect( container.subtitle ).toBe( 'Not injected' );
+			expect( container.badge ).toBe( 'off' );
+		} );
+
+		it( 'names the site kind when a non-production site withholds the container', () => {
+			SettingsService.data = {
+				siteEnvironment: { type: 'staging', isProduction: false },
+			};
+			const container = containerFor( {
+				gtm_id: 'GTM-XYZ',
+				container_active: true,
+				load_on_non_production: false,
+			} );
+
+			expect( container.subtitle ).toBe(
+				'Not loaded while this site is staging'
+			);
+			expect( container.badge ).toBe( 'off' );
+		} );
+	} );
 } );
 
 describe( 'getDashboardNotifications', () => {

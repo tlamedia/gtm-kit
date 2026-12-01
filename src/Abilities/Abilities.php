@@ -512,7 +512,7 @@ final class Abilities {
 				continue;
 			}
 
-			if ( $this->options->get( 'integrations', $integration['option'] ) ) {
+			if ( Options::to_boolean( $this->options->get( 'integrations', $integration['option'] ) ) ) {
 				$active[] = (string) $integration['title'];
 			}
 		}

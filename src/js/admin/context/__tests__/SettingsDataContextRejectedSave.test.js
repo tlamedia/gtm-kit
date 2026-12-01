@@ -51,7 +51,7 @@ const Probe = () => {
 };
 
 describe( 'SettingsDataProvider rejected save', () => {
-	it( 'shows the server message for a save rejected as invalid', async () => {
+	it( 'names the rejected settings by label for a save rejected as invalid', async () => {
 		// apiFetch rejects with the parsed REST error body on a non-2xx answer.
 		apiFetch.mockRejectedValueOnce( {
 			code: 'gtmkit_settings_rejected',
@@ -72,9 +72,12 @@ describe( 'SettingsDataProvider rejected save', () => {
 		);
 		fireEvent.click( screen.getByText( 'save' ) );
 
-		await waitFor( () =>
-			expect( toast.error ).toHaveBeenCalledWith( REJECTED, 0 )
-		);
+		// The settings are named as the screen shows them, not by key.
+		await waitFor( () => expect( toast.error ).toHaveBeenCalledTimes( 1 ) );
+		const [ shown, duration ] = toast.error.mock.calls[ 0 ];
+		expect( shown ).toContain( '“GTM Container ID” in Setup' );
+		expect( shown ).not.toContain( 'gtm_id' );
+		expect( duration ).toBe( 0 );
 		expect( apiFetch ).toHaveBeenCalledWith(
 			expect.objectContaining( {
 				path: 'gtmkit/v1/set-options',

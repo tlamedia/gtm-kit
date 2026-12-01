@@ -33,6 +33,7 @@ import { SettingsDataContext } from '../../context/SettingsDataContext';
 import { FilterProvider } from '../../context/FilterContext';
 import { ToastContext } from '../../context/ToastContext';
 import SettingsService from '../../services/SettingsService';
+import { runCdnGatewayCheck } from '../../utils/cdnGatewayCheck';
 
 /*Reused non-field shell pages and flows*/
 const GtmTemplates = lazy( () => import( '../pages/templates' ) );
@@ -79,6 +80,13 @@ const ShellApp = () => {
 	const { pathname } = useLocation();
 
 	const clearSearch = useCallback( () => setQuery( '' ), [] );
+
+	// Once per load, and only when the server says a day has passed since
+	// the last one: ask for the scanned page the way a browser does, so a
+	// loader a CDN adds for browsers is seen. Silent whatever the outcome.
+	useEffect( () => {
+		runCdnGatewayCheck();
+	}, [] );
 
 	// Clear the search when the route changes, so navigating shows the
 	// destination page instead of stale results. A route change does not fire

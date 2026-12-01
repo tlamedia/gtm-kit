@@ -17,6 +17,8 @@ import { useSettingField } from '../../hooks';
 import { SettingsDataContext } from '../../context/SettingsDataContext';
 import { pasteSgtmLoader, refreshSgtmLoader } from '../../api/settings';
 import { NO_AUTOFILL } from '../../constants/autofill';
+import { useCdnGatewayFinding } from '../../utils/cdnGatewayCheck';
+import { EVIDENCE } from '../../constants/premiumLinks';
 import {
 	describeSgtmLoaderFailure,
 	describeSgtmLoaderFallback,
@@ -275,6 +277,43 @@ const SgtmLoaderStatus = () => {
 	);
 };
 
+/**
+ * State that a Google tag gateway at the CDN or host serves the container.
+ *
+ * A statement of fact with a link to what it means. It recommends nothing,
+ * whether or not GTM Kit's own gateway is switched on.
+ *
+ * @return {Element|null} The status line, or null while nothing is found.
+ */
+const CdnGatewayStatus = () => {
+	const finding = useCdnGatewayFinding();
+
+	if ( ! finding?.found ) {
+		return null;
+	}
+
+	return (
+		<p className="gtmkit-text-xs gtmkit-text-text-secondary gtmkit-leading-[1.5] gtmkit-m-0">
+			{ sprintf(
+				/* translators: %s is the path on the site the container is served from, for example /k7qz/. */
+				__(
+					'A Google tag gateway at your CDN or host already serves this container from %s.',
+					'gtm-kit'
+				),
+				finding.path
+			) }{ ' ' }
+			<a
+				href={ EVIDENCE.googleTagGateway }
+				className="gtmkit-text-brand-primary gtmkit-font-medium hover:gtmkit-underline"
+				target="_blank"
+				rel="noreferrer"
+			>
+				{ __( 'Read what this means', 'gtm-kit' ) }
+			</a>
+		</p>
+	);
+};
+
 const COMPONENTS = {
 	'share-anonymous-data': ShareAnonymousData,
 	'import-plugin-settings': ImportPluginSettings,
@@ -282,6 +321,7 @@ const COMPONENTS = {
 	'plugin-inactive': PluginInactiveNotice,
 	'site-kind-status': SiteKindStatus,
 	'sgtm-loader-status': SgtmLoaderStatus,
+	'cdn-gateway-status': CdnGatewayStatus,
 };
 
 /**

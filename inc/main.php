@@ -14,6 +14,7 @@ use TLA_Media\GTM_Kit\Admin\Analytics;
 use TLA_Media\GTM_Kit\Admin\CommandPalette;
 use TLA_Media\GTM_Kit\Admin\ConsentDefaultsCheck;
 use TLA_Media\GTM_Kit\Admin\GeneralOptionsPage;
+use TLA_Media\GTM_Kit\Admin\CdnGatewayNotice;
 use TLA_Media\GTM_Kit\Admin\GoogleTagGatewayNotice;
 use TLA_Media\GTM_Kit\Admin\GoogleTagGatewaySiteHealth;
 use TLA_Media\GTM_Kit\Admin\Introductions\UI\Introductions_Integration;
@@ -160,7 +161,7 @@ function gtmkit_engagement_events_init(): void {
 	// `just_the_container` opts every dataLayer surface out, including
 	// engagement events: the cookie that ends up pushed as a dataLayer
 	// event is the same surface as a direct push.
-	if ( $options->get( 'general', 'just_the_container' ) ) {
+	if ( Options::to_boolean( $options->get( 'general', 'just_the_container' ) ) ) {
 		return;
 	}
 
@@ -205,7 +206,7 @@ function gtmkit_frontend_init(): void {
 
 	$output_gate = Frontend::resolve_output_gate( $options );
 
-	if ( ! $options->get( 'general', 'just_the_container' ) ) {
+	if ( ! Options::to_boolean( $options->get( 'general', 'just_the_container' ) ) ) {
 		BasicDatalayerData::register( $options );
 		UserData::register( $options );
 
@@ -216,21 +217,21 @@ function gtmkit_frontend_init(): void {
 		// integration here would enqueue a script that depends on a handle that
 		// was never registered and calls a runtime that never loaded.
 		if ( ! Frontend::is_output_suppressed( $output_gate ) ) {
-			if ( $options->get( 'integrations', 'woocommerce_integration' ) && ( new WooCommerceConditional() )->is_met() ) {
+			if ( Options::to_boolean( $options->get( 'integrations', 'woocommerce_integration' ) ) && ( new WooCommerceConditional() )->is_met() ) {
 				WooCommerce::register( $options, $util );
 				WooCommerceBlocks::register( $options, WooCommerce::instance() );
 			}
-			if ( $options->get( 'integrations', 'cf7_integration' ) && ( new ContactForm7Conditional() )->is_met() ) {
+			if ( Options::to_boolean( $options->get( 'integrations', 'cf7_integration' ) ) && ( new ContactForm7Conditional() )->is_met() ) {
 				ContactForm7::register( $options, $util );
 			}
-			if ( $options->get( 'integrations', 'edd_integration' ) && ( new EasyDigitalDownloadsConditional() )->is_met() ) {
+			if ( Options::to_boolean( $options->get( 'integrations', 'edd_integration' ) ) && ( new EasyDigitalDownloadsConditional() )->is_met() ) {
 				EasyDigitalDownloads::register( $options, $util );
 			}
 
 			$engagement_enabled =
-				$options->get( 'general', 'engagement_event_login_enabled' )
-				|| $options->get( 'general', 'engagement_event_signup_enabled' )
-				|| $options->get( 'general', 'engagement_event_search_enabled' );
+				Options::to_boolean( $options->get( 'general', 'engagement_event_login_enabled' ) )
+				|| Options::to_boolean( $options->get( 'general', 'engagement_event_signup_enabled' ) )
+				|| Options::to_boolean( $options->get( 'general', 'engagement_event_search_enabled' ) );
 			if ( $engagement_enabled ) {
 				add_action(
 					'wp_enqueue_scripts',
@@ -252,7 +253,7 @@ function gtmkit_frontend_init(): void {
 
 	Stape::register( $options );
 
-	if ( $options->get( 'general', 'analytics_active' ) ) {
+	if ( Options::to_boolean( $options->get( 'general', 'analytics_active' ) ) ) {
 		Analytics::register( $options, $util );
 	}
 
@@ -270,11 +271,11 @@ function gtmkit_frontend_init(): void {
 function gtmkit_ajax_init(): void {
 	$options = OptionsFactory::get_instance();
 
-	if ( $options->get( 'general', 'just_the_container' ) ) {
+	if ( Options::to_boolean( $options->get( 'general', 'just_the_container' ) ) ) {
 		return;
 	}
 
-	if ( $options->get( 'integrations', 'woocommerce_integration' ) && ( new WooCommerceConditional() )->is_met() ) {
+	if ( Options::to_boolean( $options->get( 'integrations', 'woocommerce_integration' ) ) && ( new WooCommerceConditional() )->is_met() ) {
 		WooCommerce::register_ajax( $options, new Util( $options, new RestAPIServer() ) );
 	}
 }
@@ -315,6 +316,7 @@ function gtmkit_admin_init(): void {
 	GoogleTagGatewaySiteHealth::register( $options );
 	GoogleTagGatewayNotice::register( $options );
 	StapeLoaderNotice::register( $options );
+	CdnGatewayNotice::register( $snippet_scan, $options );
 	SupportSync::register( $options, $util );
 	if ( ( new PremiumConditional() )->is_met() ) {
 		add_filter( 'plugin_action_links_' . plugin_basename( GTMKIT_FILE ), 'TLA_Media\GTM_Kit\gtmkit_remove_deactivation_link', 11, 1 );

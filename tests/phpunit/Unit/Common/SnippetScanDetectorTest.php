@@ -284,4 +284,128 @@ final class SnippetScanDetectorTest extends TestCase {
 		$this->assertTrue( $found[0]['weak'] );
 		$this->assertFalse( SnippetScanDetector::counts_as_load( $found[0] ) );
 	}
+
+	/**
+	 * GTM Kit configured with the container the CDN fixtures carry.
+	 *
+	 * @var array<string, string>
+	 */
+	private const OWN_CDN_FIXTURES = [
+		'container' => 'GTM-58ZM9SF',
+		'domain'    => 'www.googletagmanager.com',
+		'loader'    => 'gtm',
+	];
+
+	/**
+	 * Return the gateway loaders in a result set.
+	 *
+	 * @param array<int, array<string, mixed>> $implementations The parser output.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function gateways( array $implementations ): array {
+		return array_values( array_filter( $implementations, [ SnippetScanDetector::class, 'is_gateway_loader' ] ) );
+	}
+
+	/**
+	 * Cloudflare's injected loader is a gateway loader for the container its marker names.
+	 */
+	public function test_the_cloudflare_loader_is_a_gateway_loader(): void {
+		$found    = SnippetScanDetector::detect( $this->fixture( 'cdn-gateway-cloudflare' ), self::OWN_CDN_FIXTURES );
+		$gateways = $this->gateways( $found );
+
+		$this->assertCount( 1, $gateways );
+		$this->assertSame( '/k7qz/', $gateways[0]['path'] );
+		$this->assertSame( 'GTM-58ZM9SF', $gateways[0]['container'] );
+		$this->assertSame( SnippetScanDetector::CDN_CLOUDFLARE, $gateways[0]['cdn'] );
+		$this->assertSame( SnippetScanDetector::OWNER_FOREIGN, $gateways[0]['owner'] );
+
+		// GTM Kit's own snippet beside it is untouched.
+		$own = array_values(
+			array_filter(
+				$this->loads( $found ),
+				static fn( $i ) => ! SnippetScanDetector::is_gateway_loader( $i )
+			)
+		);
+		$this->assertCount( 1, $own );
+		$this->assertSame( SnippetScanDetector::OWNER_GTMKIT, $own[0]['owner'] );
+	}
+
+	/**
+	 * The same page served to a request that does not accept HTML carries no gateway loader.
+	 */
+	public function test_the_page_without_the_injection_has_no_gateway_loader(): void {
+		$found = SnippetScanDetector::detect( $this->fixture( 'cdn-gateway-cloudflare-without-html-accept' ), self::OWN_CDN_FIXTURES );
+
+		$this->assertSame( [], $this->gateways( $found ) );
+		$this->assertCount( 1, $this->loads( $found ) );
+	}
+
+	/**
+	 * GTM Kit's own gateway loader is never a CDN gateway loader.
+	 */
+	public function test_our_own_gateway_loader_is_not_a_cdn_gateway_loader(): void {
+		$found = SnippetScanDetector::detect( $this->fixture( 'cdn-gateway-cloudflare-plus-own-gateway' ), self::OWN_CDN_FIXTURES );
+
+		$this->assertCount( 1, $this->gateways( $found ) );
+		$this->assertSame( '/k7qz/', $this->gateways( $found )[0]['path'] );
+
+		$own = array_values(
+			array_filter(
+				$this->loads( $found ),
+				static fn( $i ) => ! SnippetScanDetector::is_gateway_loader( $i )
+			)
+		);
+		$this->assertCount( 1, $own );
+		$this->assertSame( 'shop.example.com', $own[0]['host'] );
+		$this->assertSame( SnippetScanDetector::OWNER_GTMKIT, $own[0]['owner'] );
+	}
+
+	/**
+	 * A gateway loader for another container carries that container.
+	 */
+	public function test_a_gateway_loader_for_another_container_carries_it(): void {
+		$gateways = $this->gateways( SnippetScanDetector::detect( $this->fixture( 'cdn-gateway-cloudflare-other-container' ), self::OWN_CDN_FIXTURES ) );
+
+		$this->assertCount( 1, $gateways );
+		$this->assertSame( 'GTM-OTHER77', $gateways[0]['container'] );
+	}
+
+	/**
+	 * Without GTM Kit's snippet the gateway loader is the only load.
+	 */
+	public function test_a_gateway_loader_alone_is_the_only_load(): void {
+		$loads = $this->loads( SnippetScanDetector::detect( $this->fixture( 'cdn-gateway-cloudflare-only' ), self::OWN_CDN_FIXTURES ) );
+
+		$this->assertCount( 1, $loads );
+		$this->assertTrue( SnippetScanDetector::is_gateway_loader( $loads[0] ) );
+	}
+
+	/**
+	 * A gateway loader without Cloudflare's developer id is not attributed to Cloudflare.
+	 */
+	public function test_an_unnamed_gateway_loader_names_no_cdn(): void {
+		$gateways = $this->gateways( SnippetScanDetector::detect( $this->fixture( 'cdn-gateway-unnamed' ), self::OWN_CDN_FIXTURES ) );
+
+		$this->assertCount( 1, $gateways );
+		$this->assertSame( '', $gateways[0]['cdn'] );
+	}
+
+	/**
+	 * A same-origin bootstrap with no first-party marker beside it is an ordinary load.
+	 */
+	public function test_a_same_origin_bootstrap_without_the_marker_is_not_a_gateway_loader(): void {
+		$html = (string) preg_replace(
+			'~<script>\(function\(w,i,g\).*?</script>~s',
+			'',
+			$this->fixture( 'cdn-gateway-cloudflare' ),
+			1
+		);
+
+		$found = SnippetScanDetector::detect( $html, self::OWN_CDN_FIXTURES );
+
+		$this->assertStringNotContainsString( 'google_tags_first_party', $html );
+		$this->assertSame( [], $this->gateways( $found ) );
+		$this->assertCount( 2, $this->loads( $found ) );
+	}
 }

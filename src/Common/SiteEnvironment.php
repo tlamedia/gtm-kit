@@ -162,6 +162,6 @@ final class SiteEnvironment {
 			return false;
 		}
 
-		return empty( $options->get( 'general', 'load_on_non_production' ) );
+		return ! Options::to_boolean( $options->get( 'general', 'load_on_non_production' ) );
 	}
 }
