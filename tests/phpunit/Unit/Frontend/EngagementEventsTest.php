@@ -15,6 +15,11 @@
  *    case that asserts both the default path and the filtered path.
  *  - The `gtmkit_engagement_event_should_emit` veto suppresses the
  *    cookie write.
+ *  - The cookie is written without the WP Consent API, and with it only
+ *    when the visitor allows the consent category; the veto filter
+ *    receives that answer as its default and keeps the last word.
+ *  - The cookie is declared to the WP Consent API when an event that
+ *    writes it is enabled.
  *  - The body class filter adds `gtmkit-search-results` only on a
  *    search-results page with a non-empty term, and never otherwise.
  *
@@ -208,6 +213,9 @@ final class EngagementEventsTest extends TestCase {
 	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
 	 */
 	public function test_should_emit_filter_can_veto_cookie_write(): void {
+		$this->events->consent_api_active = true;
+		Functions\when( 'wp_has_consent' )->justReturn( true );
+		Filters\expectApplied( 'gtmkit_engagement_event_consent_category' )->andReturnFirstArg();
 		Filters\expectApplied( 'gtmkit_engagement_event_login_method' )->andReturnFirstArg();
 		Filters\expectApplied( 'gtmkit_engagement_event_should_emit' )->andReturn( false );
 
@@ -406,5 +414,206 @@ final class EngagementEventsTest extends TestCase {
 		Functions\when( 'get_search_query' )->justReturn( 'hoodie' );
 		$this->events->watch_single_result_redirect();
 		$this->assertSame( [ [ 'wp_redirect', PHP_INT_MIN ] ], $watched, 'Watched ahead of every other redirect filter.' );
+	}
+
+	/**
+	 * Fire each of the three events that write the cookie.
+	 */
+	private function fire_all_events(): void {
+		$this->events->on_login( 'alice', $this->user_stub() );
+		$this->events->on_user_register( 42 );
+
+		$this->search_found( 1 );
+		$this->events->on_search_redirect( 'https://example.test/product/hoodie/' );
+	}
+
+	/**
+	 * Event names of every captured cookie, in order.
+	 *
+	 * @return array<int, string>
+	 */
+	private function written_events(): array {
+		return array_map(
+			static function ( array $cookie ): string {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_decode -- Test helper decoding the JSON the SUT wrote via `wp_json_encode`.
+				$payload = \json_decode( $cookie['value'], true );
+				return is_array( $payload ) ? (string) ( $payload['event'] ?? '' ) : '';
+			},
+			$this->cookies
+		);
+	}
+
+	/**
+	 * Without the WP Consent API every event still writes the cookie, and
+	 * no consent is asked for.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_user_register
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_search_redirect
+	 */
+	public function test_without_the_consent_api_every_event_writes(): void {
+		Functions\expect( 'wp_has_consent' )->never();
+		Filters\expectApplied( 'gtmkit_engagement_event_consent_category' )->never();
+
+		$this->fire_all_events();
+
+		$this->assertSame( [ 'login', 'sign_up', 'search' ], $this->written_events() );
+	}
+
+	/**
+	 * With the WP Consent API and statistics allowed, every event writes.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_user_register
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_search_redirect
+	 */
+	public function test_statistics_allowed_every_event_writes(): void {
+		$this->events->consent_api_active = true;
+		Functions\expect( 'wp_has_consent' )->times( 3 )->with( 'statistics' )->andReturn( true );
+
+		$this->fire_all_events();
+
+		$this->assertSame( [ 'login', 'sign_up', 'search' ], $this->written_events() );
+	}
+
+	/**
+	 * With statistics declined no event writes, and the veto filter
+	 * receives `false` as its default.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_user_register
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_search_redirect
+	 */
+	public function test_statistics_declined_no_event_writes(): void {
+		$this->events->consent_api_active = true;
+		Functions\expect( 'wp_has_consent' )->times( 3 )->with( 'statistics' )->andReturn( false );
+
+		$defaults = [];
+		Filters\expectApplied( 'gtmkit_engagement_event_should_emit' )->times( 3 )->andReturnUsing(
+			static function ( $should_emit ) use ( &$defaults ) {
+				$defaults[] = $should_emit;
+				return $should_emit;
+			}
+		);
+
+		$this->fire_all_events();
+
+		$this->assertSame( [], $this->cookies );
+		$this->assertSame( [ false, false, false ], $defaults );
+	}
+
+	/**
+	 * A site can return `true` from the veto filter to write the cookie
+	 * even for a visitor who declined.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
+	 */
+	public function test_should_emit_filter_can_override_a_declined_visitor(): void {
+		$this->events->consent_api_active = true;
+		Functions\when( 'wp_has_consent' )->justReturn( false );
+		Filters\expectApplied( 'gtmkit_engagement_event_should_emit' )->once()->with( false, 'login', \Mockery::type( 'array' ) )->andReturn( true );
+
+		$this->events->on_login( 'alice', $this->user_stub() );
+
+		$this->assertSame( [ 'login' ], $this->written_events() );
+	}
+
+	/**
+	 * The category filter changes the category asked for, receiving the
+	 * event name.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
+	 */
+	public function test_consent_category_filter_changes_the_category(): void {
+		$this->events->consent_api_active = true;
+		Filters\expectApplied( 'gtmkit_engagement_event_consent_category' )->once()->with( 'statistics', 'login' )->andReturn( 'statistics-anonymous' );
+		Functions\expect( 'wp_has_consent' )->once()->with( 'statistics-anonymous' )->andReturn( true );
+
+		$this->events->on_login( 'alice', $this->user_stub() );
+
+		$this->assertSame( [ 'login' ], $this->written_events() );
+	}
+
+	/**
+	 * A non-string or empty category falls back to `statistics`.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
+	 */
+	public function test_invalid_consent_category_falls_back_to_statistics(): void {
+		$this->events->consent_api_active = true;
+		Filters\expectApplied( 'gtmkit_engagement_event_consent_category' )->twice()->andReturnValues( [ [ 'marketing' ], '' ] );
+		Functions\expect( 'wp_has_consent' )->twice()->with( 'statistics' )->andReturn( true );
+
+		$this->events->on_login( 'alice', $this->user_stub() );
+		$this->events->on_login( 'alice', $this->user_stub() );
+
+		$this->assertSame( [ 'login', 'login' ], $this->written_events() );
+	}
+
+	/**
+	 * A category the WP Consent API does not know falls back to
+	 * `statistics`, since the API would read it as `functional`.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::on_login
+	 */
+	public function test_unknown_consent_category_falls_back_to_statistics(): void {
+		$this->events->consent_api_active = true;
+		Filters\expectApplied( 'gtmkit_engagement_event_consent_category' )->once()->andReturn( 'analytics' );
+		Functions\expect( 'wp_has_consent' )->once()->with( 'statistics' )->andReturn( false );
+
+		$this->events->on_login( 'alice', $this->user_stub() );
+
+		$this->assertSame( [], $this->written_events() );
+	}
+
+	/**
+	 * Options with the given engagement event toggles.
+	 *
+	 * @param bool $login  Login event enabled.
+	 * @param bool $signup Sign-up event enabled.
+	 * @param bool $search Search event enabled.
+	 * @return Options
+	 */
+	private function options_with_toggles( bool $login, bool $signup, bool $search ): Options {
+		Functions\when( 'is_plugin_active' )->justReturn( false );
+		Functions\when( 'get_option' )->justReturn(
+			[
+				'general' => [
+					'engagement_event_login_enabled'  => $login,
+					'engagement_event_signup_enabled' => $signup,
+					'engagement_event_search_enabled' => $search,
+				],
+			]
+		);
+
+		return new Options();
+	}
+
+	/**
+	 * The cookie is declared to the WP Consent API under its filtered
+	 * name when an event that writes it is enabled.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::declare_cookie
+	 */
+	public function test_cookie_is_declared_under_its_filtered_name(): void {
+		Functions\when( '__' )->returnArg();
+		Filters\expectApplied( 'gtmkit_engagement_event_cookie_name' )->andReturn( 'gtmkit_alt' );
+		Functions\expect( 'wp_add_cookie_info' )
+			->once()
+			->with( 'gtmkit_alt', 'GTM Kit', 'statistics', '5 minutes', \Mockery::type( 'string' ), \Mockery::type( 'string' ), false, false, 'HTTP' );
+
+		EngagementEvents::declare_cookie( $this->options_with_toggles( false, false, true ) );
+	}
+
+	/**
+	 * With all three events off the cookie is never set, so it is not
+	 * declared.
+	 *
+	 * @covers \TLA_Media\GTM_Kit\Frontend\EngagementEvents::declare_cookie
+	 */
+	public function test_cookie_is_not_declared_when_every_event_is_off(): void {
+		Functions\expect( 'wp_add_cookie_info' )->never();
+
+		EngagementEvents::declare_cookie( $this->options_with_toggles( false, false, false ) );
 	}
 }

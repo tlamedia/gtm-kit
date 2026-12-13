@@ -354,8 +354,10 @@ const ShellExcludedUrlPatterns = ( { field, disabled } ) => {
 };
 
 /**
- * Checkbox group: the label and help on top, then the items as an inline grid
- * of checkboxes (used for the user-roles exclusion list).
+ * Checkbox group: the label and help on top, then the items as a grid of
+ * checkboxes (used for the user-roles exclusion list). The grid holds two
+ * columns while each can be at least 10rem wide and collapses to one below
+ * that, so a narrow column stacks the items instead of overlapping labels.
  *
  * @param {Object}  props          Component props.
  * @param {Object}  props.field    Field definition.
@@ -377,15 +379,8 @@ const ShellCheckboxGroup = ( { field, disabled } ) => {
 
 	return (
 		<div className="gtmkit-flex gtmkit-flex-col gtmkit-gap-4">
-			<RowLabel
-				label={ field.label }
-				description={
-					<span className="gtmkit-whitespace-nowrap">
-						{ field.help }
-					</span>
-				}
-			/>
-			<div className="gtmkit-grid gtmkit-grid-cols-2 gtmkit-gap-x-6 gtmkit-gap-y-3">
+			<RowLabel label={ field.label } description={ field.help } />
+			<div className="gtmkit-grid gtmkit-grid-cols-[repeat(auto-fit,minmax(max(10rem,calc((100%_-_1.5rem)/2)),1fr))] gtmkit-gap-x-6 gtmkit-gap-y-3">
 				{ items.map( ( item ) => {
 					const inputId = `gtmkit-role-${ item.role }`;
 					return (

@@ -34,6 +34,12 @@ run_wp option update woocommerce_currency 'USD'
 run_wp option update woocommerce_calc_taxes 'no'
 run_wp option update woocommerce_enable_guest_checkout 'yes'
 run_wp option update woocommerce_enable_checkout_login_reminder 'no'
+# A fresh WooCommerce install switches the store to "coming soon" on its
+# first admin request, which hides the shop, cart, checkout, archives and
+# the Mini Cart from logged-out visitors. Launch the store explicitly so
+# the suite does not depend on whether that request has happened yet.
+run_wp option update woocommerce_coming_soon 'no'
+run_wp option update woocommerce_store_pages_only 'no'
 run_wp option update woocommerce_cod_settings \
     '{"enabled":"yes","title":"Cash on delivery","description":"Pay with cash upon delivery.","instructions":"Pay with cash upon delivery.","enable_for_methods":[],"enable_for_virtual":"yes"}' \
     --format=json

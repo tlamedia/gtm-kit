@@ -2,9 +2,9 @@
 Contributors: tlamedia, torbenlundsgaard, gtmkit
 Donate link: https://github.com/tlamedia/gtm-kit
 Tags: google tag manager, gtm, woocommerce, analytics, ga4
-Requires at least: 6.9
+Requires at least: 7.0
 Tested up to: 7.2
-Stable tag: 2.25.0
+Stable tag: 2.26.0-rc1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -142,6 +142,29 @@ Stape privacy policy: https://stape.io/privacy-notice
 
 == Changelog ==
 
+= 2.26.0 =
+
+Release date: 2026-12-15
+
+Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm-kit-2-26/).
+
+#### New:
+* GTM Kit now declares the short-lived cookie it uses to count logins, sign-ups and single-result searches to the WP Consent API, so consent plugins can list it.
+* A button on the Consent Mode region setting fills in the countries of the EEA plus the United Kingdom and Switzerland, so they no longer have to be typed one by one.
+
+#### Bugfixes:
+* On the order confirmation page, GTM Kit now recognises a consent default set by a consent platform that runs as a Google Tag Manager template. A granted default sends the purchase as soon as Google Tag Manager has loaded, instead of after 3 seconds. A denied default means the purchase is sent without the customer's contact details when the visitor has not answered. Shops with such a consent platform will see fewer purchases carrying contact details after this update, because before it they were also sent for visitors who had not consented.
+* On the order confirmation page, the purchase is now sent without the customer's contact details when Google Tag Manager has not loaded by the end of the 3 second consent wait. Before, they were sent, although a consent platform running inside Google Tag Manager had not yet had the chance to say no. A shop without a consent platform whose container loads later than that, for example because a performance plugin delays it until the visitor interacts, will see purchases without contact details.
+* The page type and other page data on the order confirmation page are available immediately again when the purchase waits for consent, so triggers and exceptions that depend on them work.
+* With WP-CLI 3, the first plugin or theme command after installing GTM Kit no longer stops without doing anything while reporting success.
+* Settings sections with a help panel no longer squeeze their controls on mid-size screens. When there is not enough room beside the controls, the help panel moves below them, and the list of user roles to exclude no longer shows overlapping names.
+* A page excluded by a URL pattern that contains a space or a character such as æ, ø or å is now excluded as intended. Before, the container and data layer still loaded on it.
+
+#### Other:
+* GTM Kit now requires WordPress 7.0 or newer. A site on WordPress 6.9 keeps running the version it has, and is offered updates again once WordPress is updated. The minimum supported WooCommerce is now 10.7.
+* The short-lived cookie GTM Kit uses to count a login, a sign-up or a search with a single result on the next page is no longer set for a visitor who has declined statistics cookies in a consent plugin that supports the WP Consent API. Those three events are not counted for such visitors, even if they consent later in the visit. Sites without such a consent plugin are not affected.
+* New filter `gtmkit_consent_default_payload` over the Consent Mode default GTM Kit sends, so a parameter can be added or changed before the default is printed.
+
 = 2.25.0 =
 
 Release date: 2026-12-01
@@ -161,53 +184,6 @@ Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm
 #### Other:
 * Add-ons can now show their own cards on the GTM Kit dashboard.
 * GTM Kit is now tested with WordPress 7.2.
-
-= 2.24.0 =
-
-Release date: 2026-11-10
-
-Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm-kit-2-24/).
-
-#### New:
-* AI assistants connected through the WordPress Abilities API can now change a short list of GTM Kit settings, such as the container ID, consent defaults and integrations. Every change is previewed first and only applied with the one-time code from that preview. This is off until you turn it on with the gtmkit_write_abilities_enabled filter.
-* Product variations in the data layer now also carry their parent product's ID, in a field named item_group_id and in the same format as the item ID, so a variation can be tied back to its product in reports and in Merchant Center feeds.
-* Open any GTM Kit settings section, the setup wizard or Google Tag Manager from the WordPress command palette (Ctrl+K or Cmd+K).
-
-#### Bugfixes:
-* GTM Kit's abilities now reach AI assistants on sites where another plugin loads an older copy of the MCP Adapter.
-* The consent status that AI assistants and Site Health report is now the default a new visitor gets, not the consent of the administrator viewing it.
-* Saving the settings no longer fails when a switch was stored as the text "true" or "false", which can happen when a setting is changed outside the settings screen. The save now stores it as a proper on or off value, and a Google tag gateway stored as "false" is saved as off.
-* A search from the Product Search block is now counted once. Block themes counted it twice, and classic themes lost it when engagement search tracking was off.
-* A product search with a single match, which WooCommerce sends straight to the product page, is now counted as a search when engagement search tracking is on.
-* Searches from the Product Search block that WooCommerce now adds as a version of the WordPress Search block are counted when engagement search tracking is off.
-* The data layer name is now checked when you save it. A name that is not a valid JavaScript name, such as one with a space, is refused instead of breaking the container on every page.
-* Importing from GTM4WP now brings over a server-side domain that uses GTM4WP's default script path, and a re-import clears a domain an earlier import saved but could not use.
-* The Stape loader notice now also appears when a saved loader no longer matches your settings, and the Google tag gateway's custom-domain message says the Stape loader is off too.
-
-#### Other:
-* When an AI assistant previews a change to the data layer name, the preview now warns that other scripts using the old name will need updating.
-* Clearer consent advice in Site Health.
-
-= 2.23.1 =
-
-Release date: 2026-11-02
-
-Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm-kit-2-23/).
-
-#### Bugfixes:
-* With "Just the container" turned on, GTM Kit outputs the Google Tag Manager container again. It was left out of the page, so no tags fired.
-
-= 2.23.0 =
-
-Release date: 2026-10-27
-
-Find out about what's new in [our release post](https://gtmkit.com/changelog/gtm-kit-2-23/).
-
-#### New:
-* The GTM Kit settings screen now checks that your browser can reach your site's settings API when it opens, and shows a notice if it cannot, if your site answers with an error, or if it is slow to answer. The notice explains the usual causes, such as a browser extension, ad blocker, VPN or firewall, and lets you copy the details for support. The check talks only to your own site and sends nothing anywhere else.
-
-#### Other:
-* The event deferral warning in the settings, shown when GTM Kit cannot see a consent state, now names the two fixes that work with a consent banner running inside Google Tag Manager: the GTM Kit consent bridge tag in the container, or a consent plugin that supports the WP Consent API. It no longer suggests turning on Consent Mode.
 
 = Earlier versions =
 For the changelog of earlier versions, please refer to [the changelog on gtmkit.com](https://gtmkit.com/changelog/).

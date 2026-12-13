@@ -10,9 +10,17 @@ import { parseKey, resolveOptions } from '../../../registry/controls';
 import { getTransform } from '../../../registry/transforms';
 import { NO_AUTOFILL } from '../../../constants/autofill';
 import { toBoolean } from '../../../utils/readBoolean';
+import {
+	EEA_UK_CH_REGION_CODES,
+	mergeRegionCodes,
+	parseRegionCodes,
+} from '../../../constants/consentRegions';
 
 export const BOX =
 	'gtmkit-h-[36px] gtmkit-border gtmkit-border-border-default gtmkit-rounded-md gtmkit-bg-white gtmkit-px-3 gtmkit-text-[13px] gtmkit-text-text-primary focus:gtmkit-border-brand-primary focus:gtmkit-outline-none disabled:gtmkit-opacity-50';
+
+const SECONDARY_BTN =
+	'gtmkit-inline-flex gtmkit-items-center gtmkit-gap-1 gtmkit-rounded-sm gtmkit-border gtmkit-border-border-default gtmkit-bg-white gtmkit-px-3 gtmkit-py-1.5 gtmkit-text-[13px] gtmkit-font-medium gtmkit-text-text-primary hover:gtmkit-bg-brand-surface-subtle disabled:gtmkit-opacity-50';
 
 /**
  * Pill toggle. Brand-colored when on, neutral when off.
@@ -172,24 +180,53 @@ const ShellRegionCodes = ( { field, disabled } ) => {
 		setText( toDisplay( value ) );
 	}, [ value ] );
 
+	// Typed text that has not been committed yet counts as part of the list, so
+	// the preset never discards it.
+	const addPreset = () => {
+		const merged = mergeRegionCodes(
+			parseRegionCodes( text ),
+			EEA_UK_CH_REGION_CODES
+		);
+		const stored = Array.isArray( value ) ? value : [];
+		if (
+			merged.length === stored.length &&
+			merged.every( ( code, i ) => code === stored[ i ] )
+		) {
+			setText( toDisplay( stored ) );
+			return;
+		}
+		setValue( merged );
+	};
+
 	return (
-		<input
-			type="text"
-			{ ...NO_AUTOFILL }
-			value={ text }
-			placeholder={ field.placeholder }
-			disabled={ disabled }
-			className={ `${ BOX } gtmkit-w-[320px] gtmkit-max-w-full` }
-			onChange={ ( e ) => setText( e.target.value ) }
-			onBlur={ () =>
-				setValue(
-					text
-						.split( ',' )
-						.map( ( code ) => code.trim().toUpperCase() )
-						.filter( ( code ) => code.length > 0 )
-				)
-			}
-		/>
+		<div className="gtmkit-flex gtmkit-flex-col gtmkit-gap-1.5">
+			<div className="gtmkit-flex gtmkit-flex-wrap gtmkit-items-center gtmkit-gap-2">
+				<input
+					type="text"
+					{ ...NO_AUTOFILL }
+					value={ text }
+					placeholder={ field.placeholder }
+					disabled={ disabled }
+					aria-label={ field.label }
+					className={ `${ BOX } gtmkit-w-[320px] gtmkit-max-w-full` }
+					onChange={ ( e ) => setText( e.target.value ) }
+					onBlur={ () => setValue( parseRegionCodes( text ) ) }
+				/>
+				<button
+					type="button"
+					className={ SECONDARY_BTN }
+					disabled={ disabled }
+					onClick={ addPreset }
+				>
+					{ __( 'Add EEA, UK and Switzerland', 'gtm-kit' ) }
+				</button>
+			</div>
+			{ field.help && (
+				<p className="gtmkit-m-0 gtmkit-text-xs gtmkit-text-text-secondary">
+					{ field.help }
+				</p>
+			) }
+		</div>
 	);
 };
 

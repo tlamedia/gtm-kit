@@ -2,21 +2,22 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: GTM Kit 2.25.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gtm-kit\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T17:16:22+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-11T09:25:07+00:00\n"
+"Project-Id-Version: GTM Kit 2.26.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gtm-kit\n"
 "X-Domain: gtm-kit\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: gtm-kit.php
+#: gtm-kit.php:5
+#: gtm-kit.php:9
 #: src/Abilities/Abilities.php:177
 #: src/Admin/MetaBox.php:64
 #: src/Admin/SiteHealth.php:414
@@ -28,25 +29,26 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: gtm-kit.php
+#: gtm-kit.php:7
+#: gtm-kit.php:10
 msgid "https://gtmkit.com/"
 msgstr ""
 
 #. Description of the plugin
-#: gtm-kit.php
+#: gtm-kit.php:8
 msgid "Google Tag Manager implementation focusing on flexibility and pagespeed."
 msgstr ""
 
-#: inc/main.php:114
+#: inc/main.php:112
 msgid "Go to GTM Kit Settings page"
 msgstr ""
 
-#: inc/main.php:115
+#: inc/main.php:113
 msgid "Settings"
 msgstr ""
 
 #. translators: %s is GTM Kit Add-On.
-#: inc/main.php:133
+#: inc/main.php:131
 #, php-format
 msgid "Required by %s"
 msgstr ""
@@ -342,18 +344,18 @@ msgid "This confirmation code has already been used. Preview the change again to
 msgstr ""
 
 #: src/Admin/AbstractOptionsPage.php:250
-#: src/Admin/SetupWizard.php:241
+#: src/Admin/SetupWizard.php:247
 msgid "Whoops, something's not working."
 msgstr ""
 
 #: src/Admin/AbstractOptionsPage.php:253
-#: src/Admin/SetupWizard.php:244
+#: src/Admin/SetupWizard.php:250
 msgid "It looks like something is preventing JavaScript from loading on your website. GTM Kit requires JavaScript in order to give you the best possible experience."
 msgstr ""
 
 #: src/Admin/AbstractOptionsPage.php:258
-#: src/Admin/SetupWizard.php:192
-#: src/Admin/SetupWizard.php:249
+#: src/Admin/SetupWizard.php:198
+#: src/Admin/SetupWizard.php:255
 msgid "Go back to the Dashboard"
 msgstr ""
 
@@ -361,23 +363,23 @@ msgstr ""
 msgid "The plugin is installed and activated"
 msgstr ""
 
-#: src/Admin/AdminAPI.php:288
+#: src/Admin/AdminAPI.php:285
 msgid "The support ticket was not found. Please check that you have entered the correct ticket."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:316
+#: src/Admin/AdminAPI.php:313
 msgid "Your site could not reach the GTM Kit support server, so your system data was not sent."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:330
+#: src/Admin/AdminAPI.php:327
 msgid "Thank you! We have received the data."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:338
+#: src/Admin/AdminAPI.php:335
 msgid "This support ticket is closed. If you still need to share your system data, ask the support team for a new ticket."
 msgstr ""
 
-#: src/Admin/AdminAPI.php:470
+#: src/Admin/AdminAPI.php:467
 msgid "Invalid input data."
 msgstr ""
 
@@ -1636,6 +1638,18 @@ msgstr ""
 msgid "Which GTM Kit settings are active"
 msgstr ""
 
+#: src/Frontend/EngagementEvents.php:605
+msgid "5 minutes"
+msgstr ""
+
+#: src/Frontend/EngagementEvents.php:606
+msgid "Carries a login, a sign-up or a search with a single result to the next page so it can be counted. It is removed as soon as that page has read it."
+msgstr ""
+
+#: src/Frontend/EngagementEvents.php:607
+msgid "The search term the visitor typed, for a search with a single result. Nothing for a login or a sign-up beyond the event name and how it happened."
+msgstr ""
+
 #: src/Integration/EasyDigitalDownloads.php:104
 #: src/Integration/WooCommerce.php:266
 msgid "Payment method not found"
@@ -1651,7 +1665,7 @@ msgstr ""
 
 #: src/Integration/WooCommerce.php:259
 #: src/Integration/WooCommerce.php:1147
-#: src/Integration/WooCommerceBlocks.php:804
+#: src/Integration/WooCommerceBlocks.php:800
 msgid "Product Category"
 msgstr ""
 
@@ -1669,7 +1683,7 @@ msgstr ""
 
 #: src/Integration/WooCommerce.php:263
 #: src/Integration/WooCommerce.php:1149
-#: src/Integration/WooCommerceBlocks.php:807
+#: src/Integration/WooCommerceBlocks.php:803
 msgid "Product Tag"
 msgstr ""
 
@@ -1692,11 +1706,11 @@ msgstr ""
 #: src/Integration/WooCommerce.php:1036
 #: src/Integration/WooCommerce.php:1081
 #: src/Integration/WooCommerce.php:1114
-#: src/Integration/WooCommerceBlocks.php:810
+#: src/Integration/WooCommerceBlocks.php:806
 msgid "General Product List"
 msgstr ""
 
-#: src/Integration/WooCommerceBlocks.php:688
+#: src/Integration/WooCommerceBlocks.php:684
 msgid "GTM Kit data."
 msgstr ""
 
@@ -2459,7 +2473,7 @@ msgstr ""
 #: assets/admin/434.js:1
 #: assets/admin/settings.js:1
 #: src/js/admin/registry/fields/consent.js:182
-msgid "Limit defaults to specific countries or regions (ISO codes, e.g. DK, DE-BY, US-CA). Leave empty to apply globally. Separate multiple codes with commas."
+msgid "Limit defaults to specific countries or regions (ISO codes, e.g. DK, DE-BY, US-CA). Leave empty to apply globally. Separate multiple codes with commas. The button adds the countries of the EEA, the UK and Switzerland to the list."
 msgstr ""
 
 #: assets/admin/434.js:1
@@ -4360,7 +4374,7 @@ msgstr ""
 #: assets/admin/settings.js:8
 #: src/js/admin/app/atoms/page-select-setting.js:49
 #: src/js/admin/app/atoms/select-setting.js:44
-#: src/js/admin/app/shell/fields/controls.js:144
+#: src/js/admin/app/shell/fields/controls.js:152
 msgid "(not set)"
 msgstr ""
 
@@ -4520,6 +4534,11 @@ msgstr ""
 #: assets/admin/settings.js:8
 #: src/js/admin/app/utils/get-gbv.js:38
 msgid "Custom"
+msgstr ""
+
+#: assets/admin/settings.js:8
+#: src/js/admin/app/shell/fields/controls.js:221
+msgid "Add EEA, UK and Switzerland"
 msgstr ""
 
 #. translators: %s: the product that unlocks this setting.

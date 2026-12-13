@@ -188,7 +188,10 @@ final class UrlExclusion {
 	 * @return string
 	 */
 	public static function current_request_path(): string {
-		$raw = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		// esc_url_raw() keeps percent-encoded octets, which normalize_path()
+		// decodes. sanitize_text_field() strips them, so a path with a space
+		// or a non-ASCII character could never match its exclusion.
+		$raw = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		if ( $raw === '' ) {
 			return '/';
 		}

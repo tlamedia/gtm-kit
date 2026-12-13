@@ -19,11 +19,11 @@
 #   bin/install-wp-tests.sh <db-name> <db-user> <db-pass> [db-host] [wp-version] [wc-version] [skip-database-creation]
 #
 # Examples:
-#   # Local (DBngin MySQL 8.0 on port 3308, WP 6.9, latest Woo)
-#   bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 6.9 latest
+#   # Local (DBngin MySQL 8.0 on port 3308, WP 7.0, latest Woo)
+#   bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 7.0 latest
 #
 #   # CI (mysql service container; skip db creation)
-#   bin/install-wp-tests.sh gtmkit_tests root root 127.0.0.1:3306 6.9 latest true
+#   bin/install-wp-tests.sh gtmkit_tests root root 127.0.0.1:3306 7.0 latest true
 
 if [ $# -lt 3 ]; then
 	echo "usage: $0 <db-name> <db-user> <db-pass> [db-host] [wp-version] [wc-version] [skip-database-creation]"

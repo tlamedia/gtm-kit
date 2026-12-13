@@ -46,6 +46,7 @@ final class FrontendNoscriptIframeTest extends TestCase {
 		Functions\stubs(
 			[
 				'sanitize_text_field' => null,
+				'esc_url_raw'         => null,
 				'wp_unslash'          => null,
 				'is_plugin_active'    => false,
 				'esc_attr'            => null,

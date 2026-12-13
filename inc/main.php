@@ -79,9 +79,7 @@ register_activation_hook( GTMKIT_FILE, 'TLA_Media\GTM_Kit\gtmkit_plugin_activati
  */
 function gtmkit_plugin_deactivation(): void {
 
-	if ( function_exists( 'wp_set_option_autoload' ) ) {
-		wp_set_option_autoload( 'gtmkit', false );
-	}
+	wp_set_option_autoload( 'gtmkit', false );
 
 	wp_clear_scheduled_hook( 'gtmkit_send_anonymous_data' );
 
@@ -166,6 +164,24 @@ function gtmkit_engagement_events_init(): void {
 	}
 
 	EngagementEvents::register( $options );
+}
+
+/**
+ * Declare the engagement-event cookie to the WP Consent API.
+ *
+ * Runs on `init` in every context, admin included, because consent
+ * plugins build their cookie lists in the admin as well as on the
+ * frontend. The WP Consent API sets itself up on `plugins_loaded`, and
+ * the text domain is loaded earlier on `init`, so both are ready here.
+ */
+function gtmkit_engagement_cookie_declaration(): void {
+	$options = OptionsFactory::get_instance();
+
+	if ( Options::to_boolean( $options->get( 'general', 'just_the_container' ) ) ) {
+		return;
+	}
+
+	EngagementEvents::declare_cookie( $options );
 }
 
 /**
@@ -358,6 +374,8 @@ if ( ! wp_installing() ) {
 	if ( ! is_admin() ) {
 		add_action( 'plugins_loaded', 'TLA_Media\GTM_Kit\gtmkit_engagement_events_init' );
 	}
+
+	add_action( 'init', 'TLA_Media\GTM_Kit\gtmkit_engagement_cookie_declaration' );
 
 	if ( is_admin() ) {
 		add_action( 'plugins_loaded', 'TLA_Media\GTM_Kit\gtmkit_admin_init' );
