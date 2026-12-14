@@ -106,7 +106,13 @@ final class ConsentGatedPurchaseOutputTest extends WP_UnitTestCase {
 		$this->assertSame( [ 'id' => 7 ], $event['ecommerce']['customer'] );
 		$this->assertSame( 'hashed-email', $held['user_data']['sha256_email_address'] );
 		$this->assertSame( 'ada@example.test', $held['ecommerce']['customer']['billing_email'] );
-		$this->assertSame( [ 'unknownConsent' => 'allow' ], json_decode( $call[3], true ) );
+		$this->assertSame(
+			[
+				'unknownConsent' => 'allow',
+				'containerId'    => 'GTM-TEST123',
+			],
+			json_decode( $call[3], true )
+		);
 	}
 
 	/**
@@ -121,14 +127,88 @@ final class ConsentGatedPurchaseOutputTest extends WP_UnitTestCase {
 		];
 
 		add_filter( 'gtmkit_consent_unknown', static fn() => 'deny' );
-		$this->assertStringContainsString( '{"unknownConsent":"deny"}', $this->printed() );
+		$this->assertStringContainsString( '{"unknownConsent":"deny","containerId":"GTM-TEST123"}', $this->printed() );
 
 		wp_scripts()->remove( 'gtmkit-datalayer' );
 		remove_all_filters( 'gtmkit_consent_unknown' );
 		add_filter( 'gtmkit_consent_unknown', static fn() => 'something else' );
-		$this->assertStringContainsString( '{"unknownConsent":"allow"}', $this->printed() );
+		$this->assertStringContainsString( '{"unknownConsent":"allow","containerId":"GTM-TEST123"}', $this->printed() );
 
 		remove_all_filters( 'gtmkit_consent_unknown' );
+	}
+
+	/**
+	 * Without a container id the gate is told nothing about the container.
+	 *
+	 * @return void
+	 */
+	public function test_no_container_id_is_printed_when_none_is_set(): void {
+		$this->payload = [
+			'event'     => 'purchase',
+			'user_data' => [ 'sha256_email_address' => 'hashed-email' ],
+		];
+
+		OptionsFactory::get_instance()->set_option( 'general', 'gtm_id', '' );
+
+		$this->assertStringContainsString( ', {"unknownConsent":"allow"} );', $this->printed() );
+	}
+
+	/**
+	 * Page-level data is pushed ahead of a held purchase, and stays on it.
+	 *
+	 * @return void
+	 */
+	public function test_page_data_is_pushed_ahead_of_a_held_purchase(): void {
+		$this->payload = [
+			'pageType'     => 'order-received',
+			'postTitle'    => 'Checkout',
+			'event'        => 'purchase',
+			'ecommerce'    => [
+				'transaction_id' => '837',
+				'customer'       => [
+					'id'            => 7,
+					'billing_email' => 'ada@example.test',
+				],
+			],
+			'new_customer' => true,
+			'event_id'     => 'shop_purchase_837',
+			'user_data'    => [ 'sha256_email_address' => 'hashed-email' ],
+		];
+
+		$filtered = '';
+		$capture  = static function ( $script ) use ( &$filtered ) {
+			$filtered = $script;
+			return $script;
+		};
+		add_filter( 'gtmkit_datalayer_script', $capture );
+		$script = $this->printed();
+		remove_filter( 'gtmkit_datalayer_script', $capture );
+
+		$early = 'window.gtmkit.events.push( {"pageType":"order-received","postTitle":"Checkout"}, "dataLayer" );' . "\n";
+		$gated = 'window.gtmkit.events.pushWhenConsented( {"pageType":"order-received","postTitle":"Checkout","event":"purchase","ecommerce":{"transaction_id":"837","customer":{"id":7}},"new_customer":true,"event_id":"shop_purchase_837"}, "dataLayer", {"user_data":{"sha256_email_address":"hashed-email"},"ecommerce":{"customer":{"billing_email":"ada@example.test"}}}, {"unknownConsent":"allow","containerId":"GTM-TEST123"} );' . "\n";
+
+		$this->assertStringEndsWith( $early . $gated, $filtered, 'The whole script reaches the filter, page data first.' );
+		$this->assertStringContainsString( $early . $gated, $script );
+		$this->assertSame( 1, substr_count( $script, 'window.gtmkit.events.push( {' ) );
+		$this->assertSame( 1, substr_count( $script, 'pushWhenConsented( {' ) );
+	}
+
+	/**
+	 * Page-level data without contact details makes no extra push.
+	 *
+	 * @return void
+	 */
+	public function test_page_data_is_not_pushed_twice_when_nothing_is_held(): void {
+		$this->payload = [
+			'pageType'  => 'order-received',
+			'event'     => 'purchase',
+			'ecommerce' => [ 'transaction_id' => '837' ],
+		];
+
+		$this->assertSame(
+			'window.gtmkit.events.push( {"pageType":"order-received","event":"purchase","ecommerce":{"transaction_id":"837"}}, "dataLayer" );',
+			trim( $this->printed() )
+		);
 	}
 
 	/**

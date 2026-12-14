@@ -118,4 +118,42 @@ final class ConsentGatedDataTest extends TestCase {
 
 		$this->assertSame( [ $page, [] ], ConsentGatedData::split( $page ) );
 	}
+
+	/**
+	 * Only known page-level keys count as page data; purchase fields and unknown keys do not.
+	 *
+	 * @return void
+	 */
+	public function test_page_data_holds_only_page_level_keys(): void {
+		$page = [
+			'pagePostType'       => 'page',
+			'pageType'           => 'order-received',
+			'pageCategory'       => [ 'shop' ],
+			'pageAttributes'     => [ 'a' ],
+			'postTitle'          => 'Checkout',
+			'postId'             => 8,
+			'postDate'           => '2026-01-01',
+			'authorName'         => 'ada',
+			'authorId'           => 1,
+			'userLoggedIn'       => false,
+			'user_id'            => 3,
+			'userRole'           => 'customer',
+			'permalinkStructure' => [ 'productBase' => '/p' ],
+			'pages'              => [ 'cart' => '/cart' ],
+		];
+
+		$purchase = $this->purchase() + [
+			'new_customer'  => true,
+			'event_id'      => 'shop_purchase_837',
+			'customer_type' => 'new',
+			'gross_profit'  => 5.0,
+			'margin_pct'    => 20.0,
+			'attribution'   => [ 'marketing_params' => [] ],
+			'debug'         => 'order-already-tracked',
+			'customKey'     => 'value',
+		];
+
+		$this->assertSame( $page, ConsentGatedData::page_data( $page + $purchase ) );
+		$this->assertSame( [], ConsentGatedData::page_data( $purchase ) );
+	}
 }

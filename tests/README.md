@@ -31,16 +31,16 @@ That runs, in order:
 
 1. `composer install` — installs PHP dev dependencies.
 2. `npm ci` — installs JS dev dependencies.
-3. `bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 6.9` — downloads WordPress 6.9, pulls the wordpress-develop test helpers, and creates the `gtmkit_tests` database.
+3. `bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 7.0` — downloads WordPress 7.0, pulls the wordpress-develop test helpers, and creates the `gtmkit_tests` database.
 
 If your database runs on a different host/port or you want a different WP version, call the installer directly:
 
 ```bash
 bash bin/install-wp-tests.sh <db-name> <db-user> <db-pass> <db-host> <wp-version>
 # e.g. MariaDB on the default 3306:
-bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1 6.9
-# e.g. WP 6.8 on DBngin MySQL:
-bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 6.8
+bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1 7.0
+# e.g. WP 7.1 on DBngin MySQL:
+bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 7.1
 ```
 
 The installer caches each requested WP version under `$TMPDIR/wordpress-<version>/` and `$TMPDIR/wordpress-tests-lib-<version>/`, so switching versions does not re-download.
@@ -54,17 +54,17 @@ composer test:integration # integration only
 npm test                 # JS (Vitest)
 ```
 
-The integration suite needs `WP_TESTS_DIR` to point at the WP test install. The setup script leaves it at `$TMPDIR/wordpress-tests-lib-6.9/` by default. Export it for your shell:
+The integration suite needs `WP_TESTS_DIR` to point at the WP test install. The setup script leaves it at `$TMPDIR/wordpress-tests-lib-7.0/` by default. Export it for your shell:
 
 ```bash
-export WP_TESTS_DIR="$TMPDIR/wordpress-tests-lib-6.9"
+export WP_TESTS_DIR="$TMPDIR/wordpress-tests-lib-7.0"
 ```
 
 Or set it once in a local-only `phpunit.xml` override (which `.gitignore` already excludes):
 
 ```xml
 <php>
-    <env name="WP_TESTS_DIR" value="/var/folders/.../wordpress-tests-lib-6.9"/>
+    <env name="WP_TESTS_DIR" value="/var/folders/.../wordpress-tests-lib-7.0"/>
 </php>
 ```
 
@@ -131,7 +131,7 @@ Mirror the `src/` namespace/path in the test file's directory so tests are trivi
 3. Run with the Xdebug trigger:
 
    ```bash
-   XDEBUG_TRIGGER=1 WP_TESTS_DIR="$TMPDIR/wordpress-tests-lib-6.9" composer test:integration
+   XDEBUG_TRIGGER=1 WP_TESTS_DIR="$TMPDIR/wordpress-tests-lib-7.0" composer test:integration
    ```
 
 4. For single-method debugging: `... --filter test_get_gtm_script_renders_container_id_and_datalayer_name`.
@@ -146,7 +146,7 @@ When the plugin's PHP floor eventually rises, bump PHPUnit in the same PR. Do no
 
 ### Why no PHP 8.0 in the matrix
 
-Plugin user telemetry shows under 4% of installs on PHP 8.0 and 92% on WP 6.9. The CI matrix is PHP 7.4, 8.1, 8.2, 8.3, 8.4 × WP 6.9 — five jobs instead of fifteen. PHP 8.0 is still permitted by `composer.json` (`^7.4`), it is just not actively tested. Do not add it back without fresh telemetry.
+Plugin user telemetry shows under 4% of installs on PHP 8.0. The full CI matrix is PHP 7.4, 8.1, 8.2, 8.3, 8.4, 8.5 × WP 7.0 and 7.1. PHP 8.0 is still permitted by `composer.json` (`^7.4`), it is just not actively tested. Do not add it back without fresh telemetry.
 
 ### Unit tests use BrainMonkey, not WP_Mock
 

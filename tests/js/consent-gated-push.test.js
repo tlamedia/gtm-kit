@@ -73,6 +73,14 @@ const purchases = () =>
 	window.dataLayer.filter( ( entry ) => entry && entry.event === 'purchase' );
 
 /**
+ * Put a loaded container on the page, the way Google Tag Manager registers
+ * itself once it runs.
+ */
+function containerHasLoaded() {
+	window.google_tag_manager = { 'GTM-TEST': { dataLayer: {} } };
+}
+
+/**
  * Report a visibility state and tell the page it changed.
  *
  * @param {string} state `hidden` or `visible`.
@@ -93,6 +101,7 @@ describe( 'consent-gated push', () => {
 		delete window.google_tag_data;
 		delete window.shopLayer;
 		window.dataLayer = [];
+		containerHasLoaded();
 		load();
 	} );
 
@@ -477,19 +486,119 @@ describe( 'consent-gated push', () => {
 		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
 	} );
 
-	it( 'does not count a default Google Tag Manager set on its own', () => {
+	/**
+	 * Give both required categories the same Google Tag Manager entry.
+	 *
+	 * Every entry Google Tag Manager holds is marked `implicit`, whoever set
+	 * the default, so the entries here carry the flag the way a live page
+	 * does.
+	 *
+	 * @param {Object} entry The entry for each category.
+	 */
+	const tagManagerEntries = ( entry ) => {
 		window.google_tag_data = {
 			ics: {
 				entries: {
-					ad_storage: { implicit: true, default: false },
-					ad_user_data: { implicit: true, default: false },
+					ad_storage: { ...entry },
+					ad_user_data: { ...entry },
+				},
+			},
+		};
+	};
+
+	it.each( [ 'allow', 'deny' ] )(
+		'withholds the details at the end of the wait on a denying Google Tag Manager default marked implicit, when unknown consent is set to %s',
+		( unknownConsent ) => {
+			tagManagerEntries( { implicit: true, default: false } );
+
+			window.gtmkit.events.pushWhenConsented(
+				purchase(),
+				'dataLayer',
+				held,
+				{ unknownConsent }
+			);
+
+			vi.advanceTimersByTime( 2900 );
+			expect( purchases() ).toHaveLength( 0 );
+
+			vi.advanceTimersByTime( 100 );
+			expect( purchases() ).toHaveLength( 1 );
+			expect( purchases()[ 0 ].user_data ).toBeUndefined();
+			expect( purchases()[ 0 ].ecommerce.customer.billing_email ).toBeUndefined();
+		}
+	);
+
+	it( 'pushes with the details at once on a granting Google Tag Manager default marked implicit', () => {
+		tagManagerEntries( { implicit: true, default: true } );
+
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+		expect( purchases()[ 0 ].ecommerce.customer.billing_email ).toBe(
+			'buyer@example.test'
+		);
+		expect( window.gtmkit.events.consentHold ).toBeUndefined();
+	} );
+
+	it.each( [
+		[ 'no default', { implicit: true } ],
+		[ 'an undefined default', { implicit: true, default: undefined } ],
+	] )(
+		'treats Google Tag Manager entries with %s as no consent state',
+		( _label, entry ) => {
+			tagManagerEntries( entry );
+			window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held );
+
+			vi.advanceTimersByTime( 2900 );
+			expect( purchases() ).toHaveLength( 0 );
+
+			vi.advanceTimersByTime( 100 );
+			expect( purchases() ).toHaveLength( 1 );
+			expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+
+			window.dataLayer = [];
+			tagManagerEntries( entry );
+			window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, {
+				unknownConsent: 'deny',
+			} );
+
+			vi.advanceTimersByTime( 3000 );
+			expect( purchases() ).toHaveLength( 1 );
+			expect( purchases()[ 0 ].user_data ).toBeUndefined();
+		}
+	);
+
+	it( 'does not take a granting Google Tag Manager default for one category as granted', () => {
+		window.google_tag_data = {
+			ics: {
+				entries: {
+					ad_storage: { implicit: true, default: true },
+					ad_user_data: { implicit: true },
 				},
 			},
 		};
 
 		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held );
-		vi.advanceTimersByTime( 3000 );
+		expect( purchases() ).toHaveLength( 0 );
 
+		vi.advanceTimersByTime( 3000 );
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+	} );
+
+	it( 'releases the event at the next check when a granting Google Tag Manager default turns up while it waits', () => {
+		tagManagerEntries( { implicit: true } );
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held );
+
+		vi.advanceTimersByTime( 500 );
+		expect( purchases() ).toHaveLength( 0 );
+
+		window.google_tag_data.ics.entries.ad_storage.default = true;
+		window.google_tag_data.ics.entries.ad_user_data.default = true;
+		vi.advanceTimersByTime( 100 );
+
+		expect( purchases() ).toHaveLength( 1 );
 		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
 	} );
 
@@ -572,6 +681,270 @@ describe( 'consent-gated push', () => {
 	} );
 } );
 
+describe( 'before Google Tag Manager has loaded', () => {
+	const site = { unknownConsent: 'allow', containerId: 'GTM-SITE' };
+
+	beforeEach( () => {
+		vi.useFakeTimers();
+		vi.setSystemTime( 1_700_000_000_000 );
+		delete window.gtmkit;
+		delete window.google_tag_data;
+		delete window.google_tag_manager;
+		delete window.shopLayer;
+		window.dataLayer = [];
+		load();
+	} );
+
+	afterEach( () => {
+		// Release any event still waiting, so its listeners do not reach
+		// the next test.
+		window.dispatchEvent( new Event( 'pagehide' ) );
+		delete window.google_tag_manager;
+		vi.useRealTimers();
+	} );
+
+	it( 'sends the purchase without the details at the end of the wait when there is no consent state', () => {
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		vi.advanceTimersByTime( 2900 );
+		expect( purchases() ).toHaveLength( 0 );
+
+		vi.advanceTimersByTime( 100 );
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+		expect( purchases()[ 0 ].ecommerce.customer.billing_email ).toBeUndefined();
+	} );
+
+	it( 'sends the purchase without the details when the page is left', () => {
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		window.dispatchEvent( new Event( 'pagehide' ) );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+	} );
+
+	it( 'sends the purchase without the details when the page is hidden', () => {
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		setVisibility( 'hidden' );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+	} );
+
+	it( 'sends the details when the container loads during the wait and sets no consent state', () => {
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		vi.advanceTimersByTime( 1500 );
+		window.google_tag_manager = { 'GTM-SITE': { dataLayer: {} } };
+		vi.advanceTimersByTime( 1500 );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'counts only this site\'s container when the container id is known', () => {
+		window.google_tag_manager = { 'GTM-OTHER': { dataLayer: {} } };
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+	} );
+
+	it.each( [
+		[ 'at the end of the wait', () => vi.advanceTimersByTime( 3000 ) ],
+		[
+			'when the page is left',
+			() => window.dispatchEvent( new Event( 'pagehide' ) ),
+		],
+	] )(
+		'withholds the details %s on a bridge grant another container reported before this site\'s container loaded',
+		( _label, end ) => {
+			loadReceiver();
+			window.google_tag_manager = { 'GTM-OTHER': { dataLayer: {} } };
+			window.gtmkit.consentBridge.report( 'ad_storage', true, 'initial' );
+			window.gtmkit.consentBridge.report( 'ad_user_data', true, 'initial' );
+
+			window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+			expect( purchases() ).toHaveLength( 0 );
+
+			end();
+
+			expect( purchases() ).toHaveLength( 1 );
+			expect( purchases()[ 0 ].user_data ).toBeUndefined();
+			expect( purchases()[ 0 ].ecommerce.customer.billing_email ).toBeUndefined();
+		}
+	);
+
+	it( 'counts a bridge grant reported before any consent state once this site\'s container has loaded', () => {
+		loadReceiver();
+		window.google_tag_manager = { 'GTM-SITE': { dataLayer: {} } };
+		window.gtmkit.consentBridge.report( 'ad_storage', true, 'initial' );
+		window.gtmkit.consentBridge.report( 'ad_user_data', true, 'initial' );
+
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'still sends the details on an answer that grants before this site\'s container has loaded', () => {
+		loadReceiver();
+		window.google_tag_manager = { 'GTM-OTHER': { dataLayer: {} } };
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		window.gtmkit.consentBridge.report( 'ad_storage', true, 'change' );
+		window.gtmkit.consentBridge.report( 'ad_user_data', true, 'change' );
+		vi.advanceTimersByTime( 0 );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'counts any container when the container id is not known', () => {
+		window.google_tag_manager = { 'GTM-OTHER': { dataLayer: {} } };
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, {
+			unknownConsent: 'allow',
+		} );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it.each( [
+		[ 'a debug group id', { debugGroupId: '123' } ],
+		[ 'a Google tag', { 'G-ABC123': { dataLayer: {} } } ],
+		[ 'an empty container entry', { 'GTM-SITE': null } ],
+	] )(
+		'does not count %s as a loaded container',
+		( label, gtm ) => {
+			window.google_tag_manager = gtm;
+			window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, {
+				unknownConsent: 'allow',
+			} );
+			vi.advanceTimersByTime( 3000 );
+
+			expect( purchases()[ 0 ].user_data ).toBeUndefined();
+		}
+	);
+
+	it.each( [
+		[ 'a string', () => ( window.google_tag_manager = 'GTM-SITE' ) ],
+		[ 'a number', () => ( window.google_tag_manager = 1 ) ],
+		[
+			'a getter that throws',
+			() =>
+				Object.defineProperty( window, 'google_tag_manager', {
+					configurable: true,
+					get() {
+						throw new Error( 'unreadable' );
+					},
+				} ),
+		],
+		[
+			'an object whose entries throw',
+			() =>
+				( window.google_tag_manager = new Proxy(
+					{},
+					{
+						get() {
+							throw new Error( 'unreadable' );
+						},
+						ownKeys() {
+							throw new Error( 'unreadable' );
+						},
+					}
+				) ),
+		],
+	] )( 'counts %s as no container', ( label, install ) => {
+		install();
+
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+
+		window.dataLayer = [];
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, {
+			unknownConsent: 'allow',
+		} );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+	} );
+
+	it( 'still sends the details when the visitor grants', () => {
+		consent( 'default', both( 'denied' ) );
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		consent( 'update', both( 'granted' ) );
+		vi.advanceTimersByTime( 100 );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'still sends the details on a grant that arrives as the page is left', () => {
+		consent( 'default', both( 'denied' ) );
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		consent( 'update', both( 'granted' ) );
+		window.dispatchEvent( new Event( 'pagehide' ) );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'still sends the details at once when consent is already granted', () => {
+		consent( 'default', both( 'granted' ) );
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'changes nothing on a site that withholds the details on unknown consent', () => {
+		const withholds = { unknownConsent: 'deny', containerId: 'GTM-SITE' };
+
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, withholds );
+		vi.advanceTimersByTime( 3000 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+
+		window.dataLayer = [];
+		window.google_tag_manager = { 'GTM-SITE': { dataLayer: {} } };
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, withholds );
+		vi.advanceTimersByTime( 3000 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+
+		window.dataLayer = [];
+		delete window.google_tag_manager;
+		consent( 'default', both( 'denied' ) );
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, withholds );
+		consent( 'update', both( 'granted' ) );
+		vi.advanceTimersByTime( 100 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'holds the event for the same time as before', () => {
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+
+		expect( window.gtmkit.events.consentHold ).toEqual( {
+			pending: true,
+			until: 1_700_000_000_000 + 3000,
+		} );
+
+		vi.advanceTimersByTime( 3000 );
+		expect( window.gtmkit.events.consentHold ).toEqual( {
+			pending: false,
+			until: 1_700_000_000_000 + 3000,
+		} );
+	} );
+} );
+
 describe( 'the hold other scripts can read', () => {
 	const hold = () => window.gtmkit.events.consentHold;
 
@@ -580,6 +953,7 @@ describe( 'the hold other scripts can read', () => {
 		vi.setSystemTime( 1_700_000_000_000 );
 		delete window.gtmkit;
 		window.dataLayer = [];
+		containerHasLoaded();
 		load();
 	} );
 
@@ -701,6 +1075,7 @@ describe.each( [ 'dataLayer', 'shopLayer' ] )(
 			delete window.google_tag_data;
 			delete window.shopLayer;
 			window.dataLayer = [];
+			containerHasLoaded();
 			load();
 			loadReceiver();
 		} );
@@ -919,12 +1294,30 @@ describe.each( [ 'dataLayer', 'shopLayer' ] )(
 			expect( window.gtmkit.events.consentHold ).toBeUndefined();
 		} );
 
-		it( 'waits for the end of the wait when Google Tag Manager holds only defaults it set on its own', () => {
+		it( 'pushes with the details at once on a granting initial state that a Google Tag Manager default marked implicit confirms', () => {
 			window.google_tag_data = {
 				ics: {
 					entries: {
-						ad_storage: { default: true, implicit: true },
-						ad_user_data: { default: true, implicit: true },
+						ad_storage: { implicit: true, default: true },
+						ad_user_data: { implicit: true, default: true },
+					},
+				},
+			};
+			reportBoth( true, 'initial' );
+
+			window.gtmkit.events.pushWhenConsented( purchase(), layerName, held );
+
+			expect( sent() ).toHaveLength( 1 );
+			expect( sent()[ 0 ].user_data ).toEqual( held.user_data );
+			expect( window.gtmkit.events.consentHold ).toBeUndefined();
+		} );
+
+		it( 'waits for the end of the wait when Google Tag Manager holds entries without a default', () => {
+			window.google_tag_data = {
+				ics: {
+					entries: {
+						ad_storage: { implicit: true },
+						ad_user_data: { implicit: true },
 					},
 				},
 			};
@@ -1031,6 +1424,7 @@ describe( 'the built script printed on the page', () => {
 		delete window.google_tag_data;
 		delete window.shopLayer;
 		window.dataLayer = [];
+		containerHasLoaded();
 		new vm.Script( BUILT ).runInThisContext();
 	} );
 
@@ -1059,6 +1453,48 @@ describe( 'the built script printed on the page', () => {
 		vi.advanceTimersByTime( 3000 );
 
 		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'leaves the details out at the end of the wait while the container has not loaded', () => {
+		delete window.google_tag_manager;
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, {
+			unknownConsent: 'allow',
+			containerId: 'GTM-SITE',
+		} );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+
+		window.dataLayer = [];
+		window.google_tag_manager = { 'GTM-SITE': { dataLayer: {} } };
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, {
+			unknownConsent: 'allow',
+			containerId: 'GTM-SITE',
+		} );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
+	} );
+
+	it( 'leaves the details out on a bridge grant from another container while this site\'s container has not loaded', () => {
+		loadReceiver();
+		window.google_tag_manager = { 'GTM-OTHER': { dataLayer: {} } };
+		window.gtmkit.consentBridge.report( 'ad_storage', true, 'initial' );
+		window.gtmkit.consentBridge.report( 'ad_user_data', true, 'initial' );
+		const site = { unknownConsent: 'allow', containerId: 'GTM-SITE' };
+
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+
+		window.dataLayer = [];
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held, site );
+		window.dispatchEvent( new Event( 'pagehide' ) );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
 	} );
 
 	it( 'reads consent outside the data layer the event goes to', () => {
@@ -1093,6 +1529,29 @@ describe( 'the built script printed on the page', () => {
 
 		vi.advanceTimersByTime( 3000 );
 		expect( window.gtmkit.events.consentHold.pending ).toBe( false );
+	} );
+
+	it( 'counts a Google Tag Manager default marked implicit as consent state', () => {
+		window.google_tag_data = {
+			ics: {
+				entries: {
+					ad_storage: { implicit: true, default: false },
+					ad_user_data: { implicit: true, default: false },
+				},
+			},
+		};
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held );
+		vi.advanceTimersByTime( 3000 );
+
+		expect( purchases()[ 0 ].user_data ).toBeUndefined();
+
+		window.dataLayer = [];
+		window.google_tag_data.ics.entries.ad_storage.default = true;
+		window.google_tag_data.ics.entries.ad_user_data.default = true;
+		window.gtmkit.events.pushWhenConsented( purchase(), 'dataLayer', held );
+
+		expect( purchases() ).toHaveLength( 1 );
+		expect( purchases()[ 0 ].user_data ).toEqual( held.user_data );
 	} );
 
 	it( 'reads consent reported through the bridge', () => {

@@ -83,6 +83,12 @@ final class SetupWizard {
 			return;
 		}
 
+		// WP-CLI can run admin_init, and redirecting there ends the command
+		// before it has done its work, while still reporting success.
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			return;
+		}
+
 		// Check if we should consider redirection.
 		if ( ! get_transient( 'gtmkit_activation_redirect' ) ) {
 			return;

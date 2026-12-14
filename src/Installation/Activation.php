@@ -82,8 +82,6 @@ final class Activation {
 	 */
 	public function set_autoload_on_options(): void {
 
-		if ( function_exists( 'wp_set_option_autoload' ) ) {
-			wp_set_option_autoload( 'gtmkit', true );
-		}
+		wp_set_option_autoload( 'gtmkit', true );
 	}
 }

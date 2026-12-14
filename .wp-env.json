@@ -1,9 +1,9 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
-	"core": "WordPress/WordPress#7.1.5",
+	"core": "WordPress/WordPress#7.2",
 	"plugins": [
 		".",
-		"https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip",
+		"https://downloads.wordpress.org/plugin/woocommerce.11.3.2.zip",
 		"https://downloads.wordpress.org/plugin/wp-consent-api.2.0.1.zip"
 	],
 	"env": {
@@ -19,7 +19,8 @@
 			"config": {
 				"WP_DEBUG": true,
 				"SCRIPT_DEBUG": true,
-				"DISABLE_WP_CRON": true
+				"DISABLE_WP_CRON": true,
+				"WP_MEMORY_LIMIT": "256M"
 			},
 			"mappings": {
 				"wp-content/mu-plugins/gtmkit-blocks-deferral-sink.php": "./tests/e2e/blocks/fixtures/deferral-sink/mu-plugin-sink.php"

@@ -137,6 +137,12 @@ final class UrlExclusion {
 	 * same way the path is, so `/checkout/` and `/checkout` produce the
 	 * same regex.
 	 *
+	 * Percent-encoded octets are decoded, because the path is decoded
+	 * before it is matched: a pattern copied from the address bar, such
+	 * as `/%C3%A6ble/`, then matches the same page as `/æble/`. An
+	 * encoded `*` or `?` stands for that literal character, not a
+	 * wildcard.
+	 *
 	 * @param string $glob Glob expression.
 	 * @return string Compiled regex including delimiters and flags.
 	 */
@@ -153,8 +159,12 @@ final class UrlExclusion {
 		$length    = strlen( $glob );
 		$converted = '';
 		for ( $i = 0; $i < $length; $i++ ) {
-			$char = $glob[ $i ];
-			if ( $char === '*' ) {
+			$char  = $glob[ $i ];
+			$octet = $char === '%' ? substr( $glob, $i + 1, 2 ) : '';
+			if ( preg_match( '/^[0-9a-f]{2}$/', $octet ) === 1 ) {
+				$converted .= preg_quote( chr( (int) hexdec( $octet ) ), '~' );
+				$i         += 2;
+			} elseif ( $char === '*' ) {
 				$converted .= '.*';
 			} elseif ( $char === '?' ) {
 				$converted .= '.';
@@ -188,7 +198,10 @@ final class UrlExclusion {
 	 * @return string
 	 */
 	public static function current_request_path(): string {
-		$raw = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		// esc_url_raw() keeps percent-encoded octets, which normalize_path()
+		// decodes. sanitize_text_field() strips them, so a path with a space
+		// or a non-ASCII character could never match its exclusion.
+		$raw = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		if ( $raw === '' ) {
 			return '/';
 		}

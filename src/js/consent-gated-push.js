@@ -23,15 +23,18 @@
  *   initial before any consent state exists cannot be told apart from a site
  *   with no consent platform at all, because the template reads "no state"
  *   as granted, so such a grant only shortens the wait when Google Tag
- *   Manager's own state confirms the site set consent for that category;
+ *   Manager's own state holds an answer or a default for that category,
+ *   which it does only once the site set one that applies to this visitor;
  *   otherwise it counts as no consent state, and at the end of the wait it
  *   counts as a grant only where the site treats unknown consent as allowed
  *   and no denying default that applies to every region opposes it;
  * - the consent state Google Tag Manager holds once it has loaded, the
  *   fallback for a container without the bridge template, where it is the
- *   only place consent set through a GTM template is visible. This is not a
- *   published interface, so it is read defensively and anything unexpected
- *   counts as no consent state;
+ *   only place consent set through a GTM template is visible. A default
+ *   there counts whenever GTM holds one for this visitor, because GTM marks
+ *   every entry `implicit`, whoever set it. This is not a published
+ *   interface, so it is read defensively and anything unexpected counts as
+ *   no consent state;
  * - `window.gtmkit.consent`: answers announced with the
  *   `gtmkit:consent:updated` event, and a denial in its state. A grant there
  *   is not enough on its own, because the state starts from GTM Kit's
@@ -52,11 +55,16 @@
  * hides the page without ever reporting that it was left, then stops its
  * timers and may discard it, and a held event would be lost with it.
  *
- * No consent state for these categories anywhere means the site does not use
- * Consent Mode for them, and consent is unknown rather than denied. Unknown
- * consent sends the details, unless the site asks for it to withhold them.
- * The full wait still applies first, so a consent platform that loads late
- * can still set its defaults.
+ * Once Google Tag Manager has loaded, no consent state for these categories
+ * anywhere means the site does not use Consent Mode for them, and consent is
+ * unknown rather than denied. Unknown consent sends the details, unless the
+ * site asks for it to withhold them. The full wait still applies first, so a
+ * consent platform that loads late can still set its defaults. Before Google
+ * Tag Manager has loaded, the missing state says nothing: a consent platform
+ * that runs inside the container cannot have set anything yet. When the wait
+ * ends then, the event is pushed without the details. Google Tag Manager
+ * counts as loaded when it holds this site's container, or, when GTM Kit has
+ * no container id, any container.
  *
  * A default is only a starting point, so a denying default alone keeps the
  * event waiting for the visitor's answer. A default scoped to regions cannot
@@ -180,8 +188,10 @@
 	 *
 	 * GTM keeps it per category with `default` and `update` as booleans, true
 	 * for granted. Its default already accounts for the visitor's region, and
-	 * it is what GTM's own tags go by. A default GTM marks `implicit` was not
-	 * set by the site, so it does not count as consent state.
+	 * it is what GTM's own tags go by. GTM marks every entry `implicit`,
+	 * whoever set it, so that flag says nothing. A boolean `default` exists
+	 * only when a default applies to this visitor, region included, and
+	 * anything else in its place counts as no consent state.
 	 *
 	 * @param {Object} found Defaults, regional flags and updates found so far.
 	 */
@@ -213,7 +223,7 @@
 				found.signal = true;
 				note( found.updates, category, entry.update ? 'granted' : 'denied' );
 			}
-			if ( typeof entry.default === 'boolean' && entry.implicit !== true ) {
+			if ( typeof entry.default === 'boolean' ) {
 				found.signal = true;
 				note(
 					found.resolved,
@@ -226,7 +236,9 @@
 
 	/**
 	 * Whether Google Tag Manager holds a consent state the site set for a
-	 * category: an answer, or a default it does not mark as its own.
+	 * category: an answer, or a default that applies to this visitor. GTM
+	 * holds a boolean `default` only when a default applies to the visitor,
+	 * region included, whatever its `implicit` flag says.
 	 *
 	 * Read as defensively as `readTagManager()`: this is not a published
 	 * interface, and anything unexpected counts as no state.
@@ -253,8 +265,47 @@
 
 		return (
 			typeof entry.update === 'boolean' ||
-			( typeof entry.default === 'boolean' && entry.implicit !== true )
+			typeof entry.default === 'boolean'
 		);
+	}
+
+	/**
+	 * Whether Google Tag Manager has loaded the container.
+	 *
+	 * GTM adds an entry per container id to `window.google_tag_manager` once
+	 * the container runs. Other tools put unrelated entries on the same
+	 * object, so with a container id only that entry counts. Without one,
+	 * any container counts. Read as defensively as `readTagManager()`:
+	 * anything unexpected counts as not loaded.
+	 *
+	 * @param {string} containerId The site's container id, or an empty string.
+	 * @return {boolean} Whether the container has loaded.
+	 */
+	function containerLoaded( containerId ) {
+		try {
+			var gtm = window.google_tag_manager;
+			var key;
+
+			if ( ! gtm || typeof gtm !== 'object' ) {
+				return false;
+			}
+			if ( containerId ) {
+				return !! gtm[ containerId ];
+			}
+			for ( key in gtm ) {
+				if (
+					Object.prototype.hasOwnProperty.call( gtm, key ) &&
+					key.indexOf( 'GTM-' ) === 0 &&
+					gtm[ key ]
+				) {
+					return true;
+				}
+			}
+		} catch ( e ) { // eslint-disable-line no-unused-vars -- This script stays ES5, which has no optional catch binding.
+			return false;
+		}
+
+		return false;
 	}
 
 	/**
@@ -479,6 +530,7 @@
 	 * @param {Object} held    The details that need consent, shaped like the event.
 	 * @param {Object} options Site-wide settings. `unknownConsent` is `deny`
 	 *                         when unknown consent withholds the details.
+	 *                         `containerId` is the site's container id.
 	 */
 	window.gtmkit.events.pushWhenConsented = function (
 		event,
@@ -487,11 +539,12 @@
 		options
 	) {
 		var layerName = typeof name === 'string' && name ? name : 'dataLayer';
-		var unknownAllows = ! (
-			options &&
-			typeof options === 'object' &&
-			options.unknownConsent === 'deny'
-		);
+		var settings = options && typeof options === 'object' ? options : {};
+		var unknownAllows = settings.unknownConsent !== 'deny';
+		var containerId =
+			typeof settings.containerId === 'string'
+				? settings.containerId
+				: '';
 		var done = false;
 		var deadline = new Date().getTime() + WAIT_MS;
 		var hold = null;
@@ -545,7 +598,11 @@
 		// state existed also counts where it stands unopposed. Such a grant
 		// cannot be told apart from no consent state, so a site that withholds
 		// the details on unknown consent ignores it. An answer that arrived
-		// since the last check still counts.
+		// since the last check still counts. No consent state is unknown
+		// consent only once the container has loaded: before that, a consent
+		// platform inside it has had no chance to set one. The same holds for
+		// a bridge grant, which another container on the page can report
+		// before this site's container has loaded.
 		function giveUp() {
 			check();
 
@@ -553,9 +610,10 @@
 				return;
 			}
 
-			var consent = readConsent( layerName, announced, unknownAllows );
+			var allowUnknown = unknownAllows && containerLoaded( containerId );
+			var consent = readConsent( layerName, announced, allowUnknown );
 
-			finish( consent.granted || ( ! consent.signal && unknownAllows ) );
+			finish( consent.granted || ( ! consent.signal && allowUnknown ) );
 		}
 
 		// The event can carry the answer itself, from a consent platform that

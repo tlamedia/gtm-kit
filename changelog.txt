@@ -1,5 +1,18 @@
 *** GTM Kit ***
 
+2026-12-15 - version 2.26.0
+* Add: GTM Kit now declares the short-lived cookie it uses to count logins, sign-ups and single-result searches to the WP Consent API, so consent plugins can list it.
+* Add: A button on the Consent Mode region setting fills in the countries of the EEA plus the United Kingdom and Switzerland, so they no longer have to be typed one by one.
+* Fix: On the order confirmation page, GTM Kit now recognises a consent default set by a consent platform that runs as a Google Tag Manager template. A granted default sends the purchase as soon as Google Tag Manager has loaded, instead of after 3 seconds. A denied default means the purchase is sent without the customer's contact details when the visitor has not answered. Shops with such a consent platform will see fewer purchases carrying contact details after this update, because before it they were also sent for visitors who had not consented.
+* Fix: On the order confirmation page, the purchase is now sent without the customer's contact details when Google Tag Manager has not loaded by the end of the 3 second consent wait. Before, they were sent, although a consent platform running inside Google Tag Manager had not yet had the chance to say no. A shop without a consent platform whose container loads later than that, for example because a performance plugin delays it until the visitor interacts, will see purchases without contact details.
+* Fix: The page type and other page data on the order confirmation page are available immediately again when the purchase waits for consent, so triggers and exceptions that depend on them work.
+* Fix: With WP-CLI 3, the first plugin or theme command after installing GTM Kit no longer stops without doing anything while reporting success.
+* Fix: Settings sections with a help panel no longer squeeze their controls on mid-size screens. When there is not enough room beside the controls, the help panel moves below them, and the list of user roles to exclude no longer shows overlapping names.
+* Fix: A page excluded by a URL pattern that contains a space or a character such as æ, ø or å is now excluded as intended. Before, the container and data layer still loaded on it.
+* Changed: GTM Kit now requires WordPress 7.0 or newer. A site on WordPress 6.9 keeps running the version it has, and is offered updates again once WordPress is updated. The minimum supported WooCommerce is now 10.7.
+* Changed: The short-lived cookie GTM Kit uses to count a login, a sign-up or a search with a single result on the next page is no longer set for a visitor who has declined statistics cookies in a consent plugin that supports the WP Consent API. Those three events are not counted for such visitors, even if they consent later in the visit. Sites without such a consent plugin are not affected.
+* Dev: New filter `gtmkit_consent_default_payload` over the Consent Mode default GTM Kit sends, so a parameter can be added or changed before the default is printed.
+
 2026-12-01 - version 2.25.0
 * Add: GTM Kit now tells you when your CDN or host adds its own Google tag loader for your container, as Cloudflare's Google tag gateway does.
 * Fix: Saving the settings no longer fails because of a switch stored in an older format, such as "on" or "yes", and such a switch no longer locks the WooCommerce settings or shows the wrong state. GTM Kit converts it and saves, converts such switches once when you update, and a refused save now names each setting the way the settings screen shows it.

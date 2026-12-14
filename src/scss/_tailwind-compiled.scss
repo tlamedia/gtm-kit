@@ -1140,6 +1140,14 @@ video {
   grid-template-columns: 1fr 140px auto;
 }
 
+.gtmkit-grid-cols-\[repeat\(auto-fit\,minmax\(max\(10rem\,calc\(\(100\%_-_1\.5rem\)\/2\)\)\,1fr\)\)\] {
+  grid-template-columns: repeat(auto-fit,minmax(max(10rem, calc((100% - 1.5rem) / 2)),1fr));
+}
+
+.gtmkit-flex-row {
+  flex-direction: row;
+}
+
 .gtmkit-flex-col {
   flex-direction: column;
 }
@@ -2199,6 +2207,10 @@ video {
   transition-duration: 500ms;
 }
 
+.\[container-type\:inline-size\] {
+  container-type: inline-size;
+}
+
 .first\:gtmkit-border-t-0:first-child {
   border-top-width: 0px;
 }
@@ -2391,5 +2403,19 @@ video {
 
   .min-\[1440px\]\:gtmkit-self-start {
     align-self: flex-start;
+  }
+}
+
+@container(min-width:720px) {
+  .\[\@container\(min-width\:720px\)\]\:gtmkit-w-\[340px\] {
+    width: 340px;
+  }
+
+  .\[\@container\(min-width\:720px\)\]\:gtmkit-shrink-0 {
+    flex-shrink: 0;
+  }
+
+  .\[\@container\(min-width\:720px\)\]\:gtmkit-flex-row {
+    flex-direction: row;
   }
 }
