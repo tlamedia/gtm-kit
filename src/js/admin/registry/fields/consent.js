@@ -180,7 +180,7 @@ export const CONSENT_FIELDS = [
 		label: __( 'Region', 'gtm-kit' ),
 		placeholder: __( 'e.g. DK, DE, US-CA', 'gtm-kit' ),
 		help: __(
-			'Limit defaults to specific countries or regions (ISO codes, e.g. DK, DE-BY, US-CA). Leave empty to apply globally. Separate multiple codes with commas.',
+			'Limit defaults to specific countries or regions (ISO codes, e.g. DK, DE-BY, US-CA). Leave empty to apply globally. Separate multiple codes with commas. The button adds the countries of the EEA, the UK and Switzerland to the list.',
 			'gtm-kit'
 		),
 		tier: 'free',

@@ -77,7 +77,7 @@ const HelpCard = ( { aside } ) => {
 	const badge = asideBadge( aside );
 
 	return (
-		<aside className="gtmkit-relative gtmkit-w-[340px] gtmkit-shrink-0 gtmkit-self-start gtmkit-rounded-lg gtmkit-border gtmkit-border-border-default gtmkit-bg-white gtmkit-p-4">
+		<aside className="gtmkit-relative gtmkit-w-full gtmkit-self-start gtmkit-rounded-lg gtmkit-border gtmkit-border-border-default gtmkit-bg-white gtmkit-p-4 [@container(min-width:720px)]:gtmkit-w-[340px] [@container(min-width:720px)]:gtmkit-shrink-0">
 			{ badge && (
 				<span
 					className={ `gtmkit-absolute gtmkit-right-4 gtmkit-top-4 ${ BADGE_CLASS } ${ badge.className }` }
@@ -101,7 +101,11 @@ const HelpCard = ( { aside } ) => {
 /**
  * Render a section as a card. Single-layout sections stack their items; two
  * column sections place items in the left column and the aside blocks in a
- * bordered help panel on the right, mirroring the bespoke pages.
+ * bordered help panel on the right, mirroring the bespoke pages. The switch to
+ * side by side is a container query on the card body, not a viewport
+ * breakpoint: the space left for the section depends on the WordPress admin
+ * menu and the context pane, so the help panel drops below the fields whenever
+ * the card is too narrow to give the fields a usable width.
  *
  * @param {Object} props         Component props.
  * @param {Object} props.section The section definition.
@@ -136,11 +140,13 @@ const Section = memo( ( { section, filter = null } ) => {
 	) {
 		return (
 			<Card title={ section.label } disabled={ disabled }>
-				<div className="gtmkit-flex gtmkit-gap-6">
-					<div className="gtmkit-flex gtmkit-min-w-0 gtmkit-flex-1 gtmkit-flex-col gtmkit-gap-6">
-						{ main }
+				<div className="[container-type:inline-size]">
+					<div className="gtmkit-flex gtmkit-flex-col gtmkit-gap-6 [@container(min-width:720px)]:gtmkit-flex-row">
+						<div className="gtmkit-flex gtmkit-min-w-0 gtmkit-flex-1 gtmkit-flex-col gtmkit-gap-6">
+							{ main }
+						</div>
+						<HelpCard aside={ aside } />
 					</div>
-					<HelpCard aside={ aside } />
 				</div>
 			</Card>
 		);

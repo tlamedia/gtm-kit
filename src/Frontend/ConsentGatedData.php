@@ -64,6 +64,32 @@ final class ConsentGatedData {
 	];
 
 	/**
+	 * Top-level keys that describe the page or its visitor, not the purchase.
+	 *
+	 * A fixed list rather than everything but the purchase: Google Tag Manager
+	 * keeps a pushed value for every later event, so a purchase field printed
+	 * ahead of the purchase, such as an event id, would end up on page events.
+	 *
+	 * @var array<int, string>
+	 */
+	private const PAGE_KEYS = [
+		'pageType',
+		'pagePostType',
+		'pageCategory',
+		'pageAttributes',
+		'postTitle',
+		'postId',
+		'postDate',
+		'authorName',
+		'authorId',
+		'userLoggedIn',
+		'user_id',
+		'userRole',
+		'permalinkStructure',
+		'pages',
+	];
+
+	/**
 	 * Split the contact details off a purchase event.
 	 *
 	 * Any other payload is returned unchanged with nothing held.
@@ -97,5 +123,16 @@ final class ConsentGatedData {
 		}
 
 		return [ $data, $held ];
+	}
+
+	/**
+	 * The page-level data of a payload, which does not wait for consent.
+	 *
+	 * @param array<string, mixed> $data The data layer payload.
+	 *
+	 * @return array<string, mixed> The page-level keys the payload holds.
+	 */
+	public static function page_data( array $data ): array {
+		return array_intersect_key( $data, array_flip( self::PAGE_KEYS ) );
 	}
 }

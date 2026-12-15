@@ -19,6 +19,21 @@ use TLA_Media\GTM_Kit\Options\OptionSchema;
 final class Frontend {
 
 	/**
+	 * The seven Consent Mode categories, in the order they are printed.
+	 *
+	 * @var array<int, string>
+	 */
+	private const CONSENT_CATEGORIES = [
+		'ad_personalization',
+		'ad_storage',
+		'ad_user_data',
+		'analytics_storage',
+		'personalization_storage',
+		'functionality_storage',
+		'security_storage',
+	];
+
+	/**
 	 * Plugin options.
 	 *
 	 * @var Options
@@ -288,23 +303,23 @@ final class Frontend {
 		// whitespace into the rendered script. Also build a categories-only
 		// body for the window.gtmkit.consent.state surface, which holds the
 		// seven Consent Mode v2 categories and nothing else.
+		$categories = [];
+		foreach ( self::CONSENT_CATEGORIES as $category ) {
+			$categories[ $category ] = (string) ( $consent_defaults[ $category ] ?? 'denied' );
+		}
+
+		$extra_lines = [];
+		if ( $consent_enabled && has_filter( 'gtmkit_consent_default_payload' ) ) {
+			$filtered        = $this->filter_consent_default_payload( $categories, $wait_for_update, $consent_region );
+			$categories      = $filtered['categories'];
+			$wait_for_update = $filtered['wait_for_update'];
+			$consent_region  = $filtered['region'];
+			$extra_lines     = $filtered['extra_lines'];
+		}
+
 		$category_lines = [];
-		foreach (
-			[
-				'ad_personalization',
-				'ad_storage',
-				'ad_user_data',
-				'analytics_storage',
-				'personalization_storage',
-				'functionality_storage',
-				'security_storage',
-			] as $category
-		) {
-			$category_lines[] = sprintf(
-				"'%s': '%s'",
-				$category,
-				esc_js( (string) ( $consent_defaults[ $category ] ?? 'denied' ) )
-			);
+		foreach ( $categories as $category => $state ) {
+			$category_lines[] = sprintf( "'%s': '%s'", $category, esc_js( $state ) );
 		}
 		$consent_state_body = implode( ",\n\t\t\t\t", $category_lines );
 
@@ -315,7 +330,7 @@ final class Frontend {
 		if ( ! empty( $consent_region ) ) {
 			$consent_lines[] = "'region': " . (string) wp_json_encode( array_values( $consent_region ) );
 		}
-		$consent_body = implode( ",\n\t\t\t\t", $consent_lines );
+		$consent_body = implode( ",\n\t\t\t\t", array_merge( $consent_lines, $extra_lines ) );
 
 		ob_start();
 		?>
@@ -328,7 +343,7 @@ final class Frontend {
 			function gtag(){<?php echo esc_attr( $this->datalayer_name ); ?>.push(arguments);}
 			gtag('consent', 'default', {
 				<?php
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $consent_body is composed entirely of hardcoded category keys, esc_js()-escaped 'granted'/'denied' literals, an integer cast, and JSON of ISO region codes already sanitized by OptionSchema::sanitize_region_codes(). Re-escaping would corrupt the JSON and the double quotes it contains.
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $consent_body is composed entirely of hardcoded category keys, esc_js()-escaped 'granted'/'denied' literals, an integer cast, JSON of ISO region codes already sanitized by OptionSchema::sanitize_region_codes(), and extra parameters whose keys match [a-z0-9_]+ and whose values are wp_json_encode() output. Re-escaping would corrupt the JSON and the double quotes it contains.
 				echo $consent_body;
 				?>
 
@@ -449,7 +464,21 @@ final class Frontend {
 		// the cached HTML and drop the event for every visitor.
 		// Passing the payload inline avoids a top-level `const`, which would create a global lexical binding that throws a SyntaxError if an optimizer duplicates or concatenates this inline block.
 		if ( '' !== $gate ) {
-			$script = $gate . "\n" . 'window.gtmkit.events.pushWhenConsented( ' . wp_json_encode( $datalayer_data ) . ', ' . wp_json_encode( $this->datalayer_name ) . ', ' . wp_json_encode( $held ) . ', ' . wp_json_encode( [ 'unknownConsent' => self::get_unknown_consent() ] ) . ' );' . "\n";
+			// The purchase may wait, but triggers on the page itself cannot: the
+			// page-level data goes ahead in a message without an event, and
+			// stays on the purchase as well.
+			$page_data = ConsentGatedData::page_data( $datalayer_data );
+			$page_push = empty( $page_data ) ? '' : 'window.gtmkit.events.push( ' . wp_json_encode( $page_data ) . ', ' . wp_json_encode( $this->datalayer_name ) . ' );' . "\n";
+
+			// The container id lets the gate tell whether this site's container
+			// has loaded, before which a missing consent state proves nothing.
+			$gate_settings = [ 'unknownConsent' => self::get_unknown_consent() ];
+			$container_id  = (string) $this->options->get( 'general', 'gtm_id' );
+			if ( '' !== $container_id ) {
+				$gate_settings['containerId'] = $container_id;
+			}
+
+			$script = $gate . "\n" . $page_push . 'window.gtmkit.events.pushWhenConsented( ' . wp_json_encode( $datalayer_data ) . ', ' . wp_json_encode( $this->datalayer_name ) . ', ' . wp_json_encode( $held ) . ', ' . wp_json_encode( $gate_settings ) . ' );' . "\n";
 		} else {
 			$script = 'window.gtmkit.events.push( ' . wp_json_encode( $datalayer_data ) . ', ' . wp_json_encode( $this->datalayer_name ) . ' );' . "\n";
 		}
@@ -460,6 +489,100 @@ final class Frontend {
 		wp_register_script( 'gtmkit-datalayer', '', $dependency, GTMKIT_VERSION, [ 'in_footer' => false ] );
 		wp_enqueue_script( 'gtmkit-datalayer' );
 		wp_add_inline_script( 'gtmkit-datalayer', apply_filters( 'gtmkit_datalayer_script', $script ), 'before' );
+	}
+
+	/**
+	 * Pass the assembled Consent Mode default through the payload filter and validate the result.
+	 *
+	 * The printed default is a script, so only values that are safe to print and
+	 * meaningful to Consent Mode survive: a category keeps its value unless the
+	 * filter returns `granted` or `denied`, `wait_for_update` and `region` are
+	 * removed when the key is gone and kept when the new value is unusable, and
+	 * an extra parameter needs a snake_case key and a scalar or a flat list of strings.
+	 *
+	 * @param array<string, string> $categories      The seven categories and their state.
+	 * @param int                   $wait_for_update Milliseconds to wait for an update; 0 for none.
+	 * @param array<mixed>          $region          Region codes the default applies to.
+	 *
+	 * @return array{categories: array<string, string>, wait_for_update: int, region: array<mixed>, extra_lines: array<int, string>}
+	 */
+	private function filter_consent_default_payload( array $categories, int $wait_for_update, array $region ): array {
+		$payload = $categories;
+		if ( $wait_for_update > 0 ) {
+			$payload['wait_for_update'] = $wait_for_update;
+		}
+		if ( ! empty( $region ) ) {
+			$payload['region'] = array_values( $region );
+		}
+
+		/**
+		 * The Consent Mode default GTM Kit prints, as one array.
+		 *
+		 * Runs after `gtmkit_consent_region`, `gtmkit_consent_default_settings_enabled`
+		 * and the consent signal sources, and only while the consent default is printed.
+		 * Holds the seven categories, then `wait_for_update` when above 0, then
+		 * `region` when not empty. Return the array with parameters added, changed
+		 * or removed.
+		 *
+		 * @param array<string, mixed> $payload The object passed to gtag('consent', 'default', ...).
+		 */
+		$filtered = apply_filters( 'gtmkit_consent_default_payload', $payload );
+
+		$result = [
+			'categories'      => $categories,
+			'wait_for_update' => $wait_for_update,
+			'region'          => $region,
+			'extra_lines'     => [],
+		];
+		if ( ! is_array( $filtered ) ) {
+			return $result;
+		}
+
+		foreach ( self::CONSENT_CATEGORIES as $category ) {
+			$state = $filtered[ $category ] ?? null;
+			if ( 'granted' === $state || 'denied' === $state ) {
+				$result['categories'][ $category ] = $state;
+			}
+		}
+
+		if ( ! array_key_exists( 'wait_for_update', $filtered ) ) {
+			$result['wait_for_update'] = 0;
+		} elseif ( is_int( $filtered['wait_for_update'] ) && $filtered['wait_for_update'] >= 0 ) {
+			$result['wait_for_update'] = $filtered['wait_for_update'];
+		}
+
+		if ( ! array_key_exists( 'region', $filtered ) ) {
+			$result['region'] = [];
+		} elseif ( is_array( $filtered['region'] ) ) {
+			// A list with no usable code is unusable, not empty: dropping the
+			// region would apply a default meant for some countries everywhere.
+			$codes = OptionSchema::sanitize_region_codes( $filtered['region'] );
+			if ( ! empty( $codes ) || empty( $filtered['region'] ) ) {
+				$result['region'] = $codes;
+			}
+		}
+
+		$known = array_merge( self::CONSENT_CATEGORIES, [ 'wait_for_update', 'region' ] );
+		foreach ( $filtered as $key => $value ) {
+			if ( ! is_string( $key ) || in_array( $key, $known, true ) || preg_match( '/^[a-z0-9_]+$/', $key ) !== 1 ) {
+				continue;
+			}
+			if ( is_array( $value ) ) {
+				if ( count( array_filter( $value, 'is_string' ) ) !== count( $value ) ) {
+					continue;
+				}
+				$value = array_values( $value );
+			} elseif ( ! is_scalar( $value ) ) {
+				continue;
+			}
+			$json = wp_json_encode( $value );
+			if ( false === $json ) {
+				continue;
+			}
+			$result['extra_lines'][] = "'" . $key . "': " . $json;
+		}
+
+		return $result;
 	}
 
 	/**

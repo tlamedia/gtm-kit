@@ -638,6 +638,7 @@ final class WooCommerceBlocksTest extends TestCase {
 		Functions\when( 'has_block' )->alias( $this->content_aware_has_block() );
 		Functions\when( 'wp_is_block_theme' )->justReturn( true );
 		Functions\when( 'get_stylesheet' )->justReturn( 'twentytwentyfour' );
+		Functions\when( 'apply_block_hooks_to_content' )->returnArg();
 		Functions\when( 'get_block_template' )->alias(
 			static function ( string $id ): ?object {
 				if ( 'twentytwentyfour//header' === $id ) {
@@ -670,6 +671,7 @@ final class WooCommerceBlocksTest extends TestCase {
 		);
 		Functions\when( 'wp_is_block_theme' )->justReturn( true );
 		Functions\when( 'get_stylesheet' )->justReturn( 'twentytwentyfour' );
+		Functions\when( 'apply_block_hooks_to_content' )->returnArg();
 		Functions\when( 'get_block_template' )->alias(
 			static function ( string $id ): ?object {
 				if ( 'twentytwentyfour//footer' === $id ) {
@@ -700,6 +702,7 @@ final class WooCommerceBlocksTest extends TestCase {
 		Functions\when( 'parse_blocks' )->justReturn( [ [ 'blockName' => 'core/paragraph' ] ] );
 		Functions\when( 'wp_is_block_theme' )->justReturn( true );
 		Functions\when( 'get_stylesheet' )->justReturn( 'twentytwentyfour' );
+		Functions\when( 'apply_block_hooks_to_content' )->returnArg();
 		Functions\when( 'get_block_template' )->alias(
 			static function (): object {
 				$part          = new \stdClass();

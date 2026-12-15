@@ -414,7 +414,7 @@ final class WooCommerceBlocks {
 	 */
 	private function is_woocommerce_route(): bool {
 
-		if ( ! function_exists( 'wp_is_block_theme' ) || ! wp_is_block_theme() ) {
+		if ( ! wp_is_block_theme() ) {
 			return false;
 		}
 
@@ -463,7 +463,7 @@ final class WooCommerceBlocks {
 	 */
 	private function has_supported_block_in_template_parts( array $supported ): bool {
 
-		if ( ! function_exists( 'wp_is_block_theme' ) || ! wp_is_block_theme() ) {
+		if ( ! wp_is_block_theme() ) {
 			return false;
 		}
 
@@ -505,14 +505,10 @@ final class WooCommerceBlocks {
 
 			$content = (string) $part->content;
 
-			// Fold in blocks auto-inserted via the Block Hooks API (WP 6.6+),
+			// Fold in blocks auto-inserted via the Block Hooks API,
 			// which a Mini Cart can use to attach to the header without being
 			// stored in the part content.
-			if ( function_exists( 'apply_block_hooks_to_content' ) ) {
-				$content = (string) apply_block_hooks_to_content( $content, $part );
-			}
-
-			$contents[] = $content;
+			$contents[] = (string) apply_block_hooks_to_content( $content, $part );
 		}
 
 		$this->template_part_contents = $contents;

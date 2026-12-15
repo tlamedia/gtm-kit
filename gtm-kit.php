@@ -3,7 +3,7 @@
  * GTM Kit Plugin
  *
  * Plugin Name: GTM Kit
- * Version:     2.25.0
+ * Version:     2.26.0
  * Plugin URI:  https://gtmkit.com/
  * Description: Google Tag Manager implementation focusing on flexibility and pagespeed.
  * Author:      GTM Kit
@@ -11,10 +11,10 @@
  * Text Domain: gtm-kit
  * Domain Path: /languages/
  * License:     GPLv3
- * Requires at least: 6.9
+ * Requires at least: 7.0
  * Requires PHP: 7.4
  *
- * WC requires at least: 10.3
+ * WC requires at least: 10.7
  * WC tested up to: 11.3
  * Woo Stubs: public
  *
@@ -28,7 +28,7 @@ if ( ! function_exists( 'add_filter' ) ) {
 	exit();
 }
 
-const GTMKIT_VERSION = '2.25.0';
+const GTMKIT_VERSION = '2.26.0';
 
 if ( ! defined( 'GTMKIT_FILE' ) ) {
 	define( 'GTMKIT_FILE', __FILE__ );

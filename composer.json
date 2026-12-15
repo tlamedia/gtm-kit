@@ -64,7 +64,7 @@
       "npm ci",
       "@setup-wp-tests"
     ],
-    "setup-wp-tests": "bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 6.9 latest",
+    "setup-wp-tests": "bash bin/install-wp-tests.sh gtmkit_tests root '' 127.0.0.1:3308 7.0 latest",
     "test": [
       "@test:unit",
       "@test:integration",

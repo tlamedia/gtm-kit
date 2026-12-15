@@ -23,6 +23,14 @@ use WP_User;
  * a search redirected to its single result, which takes the cookie. The
  * `generate_lead` event ships from the existing CF7 integration's
  * client-side hook.
+ *
+ * The cookie serves analytics, so it is not stored for a visitor who has
+ * declined statistics in a consent plugin that supports the WP Consent
+ * API. The consent read happens only on the response that would set the
+ * cookie (a login, a registration, a single-result search redirect),
+ * never in rendered markup, so cached pages stay identical for every
+ * visitor. The cookie is also declared to the WP Consent API so consent
+ * plugins can list it.
  */
 class EngagementEvents {
 
@@ -43,6 +51,13 @@ class EngagementEvents {
 	 * @var int
 	 */
 	public const COOKIE_MAX_AGE = 300;
+
+	/**
+	 * WP Consent API category the cookie belongs to, unless filtered.
+	 *
+	 * @var string
+	 */
+	public const CONSENT_CATEGORY = 'statistics';
 
 	/**
 	 * Optional cookie writer. When null, the module writes through
@@ -381,8 +396,15 @@ class EngagementEvents {
 	}
 
 	/**
-	 * Write the engagement-event cookie if the final-veto filter
-	 * permits and headers have not yet been sent.
+	 * Write the engagement-event cookie if the visitor allows it, the
+	 * final-veto filter permits, and headers have not yet been sent.
+	 *
+	 * The cookie serves analytics, so it is not stored for a visitor who
+	 * has declined statistics in a consent plugin that supports the WP
+	 * Consent API. Without the WP Consent API there is no per-visitor
+	 * answer the server can read, and the cookie is written. The consent
+	 * result is the default handed to the veto filter, which keeps the
+	 * last word.
 	 *
 	 * @param string               $event_name Event name (used by filters and logging only).
 	 * @param array<string, mixed> $payload    Cookie payload.
@@ -391,13 +413,14 @@ class EngagementEvents {
 		/**
 		 * Final veto applied just before the cookie is written. Lets
 		 * a site drop any engagement event for any reason without
-		 * touching the admin toggles.
+		 * touching the admin toggles, or return `true` to write the
+		 * cookie even for a visitor who declined.
 		 *
-		 * @param bool                  $should_emit Current decision.
+		 * @param bool                  $should_emit Whether the visitor allows the cookie: the WP Consent API answer for the consent category, or `true` without the WP Consent API.
 		 * @param string                $event_name  Event name.
 		 * @param array<string, mixed>  $payload     Event payload that will be written.
 		 */
-		$should_emit = (bool) apply_filters( 'gtmkit_engagement_event_should_emit', true, $event_name, $payload );
+		$should_emit = (bool) apply_filters( 'gtmkit_engagement_event_should_emit', $this->visitor_allows_cookie( $event_name ), $event_name, $payload );
 		if ( ! $should_emit ) {
 			return;
 		}
@@ -423,6 +446,70 @@ class EngagementEvents {
 	 */
 	protected function headers_already_sent(): bool {
 		return headers_sent();
+	}
+
+	/**
+	 * Whether the visitor allows the engagement-event cookie.
+	 *
+	 * Asks the WP Consent API when it is active, and allows the cookie
+	 * when it is not.
+	 *
+	 * @param string $event_name Event name, passed to the category filter.
+	 * @return bool
+	 */
+	private function visitor_allows_cookie( string $event_name ): bool {
+		if ( ! $this->consent_api_available() ) {
+			return true;
+		}
+
+		/**
+		 * WP Consent API category the engagement-event cookie is
+		 * checked against. Change it when the site's consent plugin
+		 * files analytics under another category.
+		 *
+		 * @param string $category   Consent category. Default `statistics`.
+		 * @param string $event_name Event name: `login`, `sign_up` or `search`.
+		 */
+		$category = apply_filters( 'gtmkit_engagement_event_consent_category', self::CONSENT_CATEGORY, $event_name );
+		if ( ! is_string( $category ) || '' === $category ) {
+			$category = self::CONSENT_CATEGORY;
+		}
+
+		// The WP Consent API reads an unknown category as `functional`, which
+		// is normally always allowed, so a mistyped category would set the
+		// cookie for a visitor who declined statistics.
+		if ( ! $this->is_known_consent_category( $category ) ) {
+			$category = self::CONSENT_CATEGORY;
+		}
+
+		return (bool) wp_has_consent( $category );
+	}
+
+	/**
+	 * Test seam: whether the WP Consent API knows the category.
+	 *
+	 * @param string $category Consent category.
+	 * @return bool
+	 */
+	protected function is_known_consent_category( string $category ): bool {
+		if ( ! function_exists( 'wp_validate_consent_category' ) ) {
+			return true;
+		}
+
+		return wp_validate_consent_category( $category ) === $category;
+	}
+
+	/**
+	 * Test seam: whether the WP Consent API is active.
+	 *
+	 * A function defined in one unit test stays defined for the rest of
+	 * the process, so tests override this method instead of relying on
+	 * whether `wp_has_consent()` happens to exist.
+	 *
+	 * @return bool
+	 */
+	protected function consent_api_available(): bool {
+		return function_exists( 'wp_has_consent' );
 	}
 
 	/**
@@ -490,20 +577,49 @@ class EngagementEvents {
 	}
 
 	/**
+	 * Declare the engagement-event cookie to the WP Consent API, so
+	 * consent plugins can list and classify it.
+	 *
+	 * Declared only when at least one of the events that write the
+	 * cookie is enabled. Does nothing without the WP Consent API.
+	 *
+	 * @param Options $options An instance of Options.
+	 */
+	public static function declare_cookie( Options $options ): void {
+		if ( ! function_exists( 'wp_add_cookie_info' ) ) {
+			return;
+		}
+
+		$enabled =
+			Options::to_boolean( $options->get( 'general', 'engagement_event_login_enabled' ) )
+			|| Options::to_boolean( $options->get( 'general', 'engagement_event_signup_enabled' ) )
+			|| Options::to_boolean( $options->get( 'general', 'engagement_event_search_enabled' ) );
+		if ( ! $enabled ) {
+			return;
+		}
+
+		wp_add_cookie_info(
+			self::cookie_name(),
+			'GTM Kit',
+			self::CONSENT_CATEGORY,
+			__( '5 minutes', 'gtm-kit' ),
+			__( 'Carries a login, a sign-up or a search with a single result to the next page so it can be counted. It is removed as soon as that page has read it.', 'gtm-kit' ),
+			__( 'The search term the visitor typed, for a search with a single result. Nothing for a login or a sign-up beyond the event name and how it happened.', 'gtm-kit' ),
+			false,
+			false,
+			'HTTP'
+		);
+	}
+
+	/**
 	 * Site-relative cookie path so subdirectory installs scope the
 	 * cookie correctly.
 	 *
 	 * @return string
 	 */
 	public static function cookie_path(): string {
-		$path = '/';
-		if ( function_exists( 'wp_parse_url' ) ) {
-			$parsed = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
-			if ( is_string( $parsed ) && '' !== $parsed ) {
-				$path = $parsed;
-			}
-		}
+		$path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 
-		return $path;
+		return is_string( $path ) && '' !== $path ? $path : '/';
 	}
 }
